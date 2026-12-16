@@ -59,9 +59,15 @@ export type AsOfResult = {
 };
 
 /** First stated amount: >= 100, not a year, not the article's own number. Null if none. */
+// "article 1466 A", "articles 1464 A, 1464 F et 1465", "art. L. 136-1": references, never the answer's value.
+const SUFFIX = String.raw`(?:[\s-]*(?:[A-Z]{1,2}\b|bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies|undecies|duodecies))*`;
+const REF = String.raw`(?:[LRD]\.?\s*)?\d+(?:-\d+)*` + SUFFIX;
+const ARTICLE_REFS = new RegExp(String.raw`\b(?:[Aa]rticles?|[Aa]rt\.)\s+` + REF + String.raw`(?:\s*(?:,|et|ou|à)\s*` + REF + ")*", "g");
+
 export function firstValue(text: string, articleNum?: string): number | null {
   const skip = new Set(parseNumbers(normalize(articleNum ?? "")));
-  const ns = parseNumbers(normalize(text)).filter((n) => n >= 100 && !(n >= 1900 && n <= 2030) && !skip.has(n));
+  const ns = parseNumbers(normalize(text.replace(ARTICLE_REFS, " ")))
+    .filter((n) => n >= 100 && !(n >= 1900 && n <= 2030) && !skip.has(n));
   return ns.length ? ns[0] : null;
 }
 
