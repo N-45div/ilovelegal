@@ -89,6 +89,16 @@ export function decide(readText: string, locateText: string, picked: string | nu
   return { status, answeredBy, versionInForce, sameArticle, readOk, locateOk, readValue, locateValue };
 }
 
+/** What the user sees: the verified reading with its source line, or both readings marked "À vérifier". */
+export function composeAnswer(d: ReturnType<typeof decide>, readText: string, locateText: string, picked: string | null) {
+  const v = picked ? corpus().versions[picked] : undefined;
+  if (d.status !== "verified")
+    return `À vérifier : les deux lectures ne concordent pas avec une version en vigueur à cette date.\n\n` +
+      `Lecture 1 : ${readText.trim()}\n\nLecture 2 : ${locateText.trim()}`;
+  const source = v ? `Source : article ${v.num} ${v.code}, version en vigueur du ${v.debut} au ${showEnd(v.fin)} [${picked}].` : "";
+  return `${(d.answeredBy === "read" ? readText : locateText).trim()}\n\n${source}`;
+}
+
 export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
   const { versions, bodies } = corpus();
   const q = (input.questionHasDate ? input.question : `D'après le texte en vigueur au ${frDate(input.date)}, ${input.question}`) + FORMAT;
@@ -117,12 +127,7 @@ export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
   const { status, answeredBy, versionInForce, sameArticle, readOk, locateOk, readValue, locateValue } = d;
   const v = picked ? versions[picked] : undefined;
 
-  const source = v ? `Source : article ${v.num} ${v.code}, version en vigueur du ${v.debut} au ${showEnd(v.fin)} [${picked}].` : "";
-  const answer =
-    status === "verified"
-      ? `${(answeredBy === "read" ? r.text : l.text).trim()}\n\n${source}`
-      : `À vérifier : les deux lectures ne concordent pas avec une version en vigueur à cette date.\n\n` +
-        `Lecture 1 : ${r.text.trim()}\n\nLecture 2 : ${l.text.trim()}`;
+  const answer = composeAnswer(d, r.text, l.text, picked);
 
   const u = [r, l0, ...(reasked ? [l] : [])].map((x) => x.usage);
   return {

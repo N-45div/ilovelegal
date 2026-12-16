@@ -1,13 +1,14 @@
 // Run a benchmark set through the shipped AsOf pipeline and score it with FiscalQA Pro's strict check.
-//   npx tsx scripts/eval.ts <paper_r3|heldout|fresh> [workers=3]
+//   npx tsx scripts/eval.ts <paper_r3|heldout|fresh> [workers=3] [--score]   (--score: rescore saved rows, no calls)
 // Resumable: finished questions are kept in eval/runs/<set>.jsonl. Summary -> eval/results/<set>.json
 import { readFileSync, writeFileSync, existsSync, appendFileSync, mkdirSync } from "node:fs";
-import { askAsOf, type AsOfResult } from "../src/lib/asof/pipeline";
+import { askAsOf, composeAnswer, decide, type AsOfResult } from "../src/lib/asof/pipeline";
 import { strictHit } from "../src/lib/asof/numbers";
 
 type Q = { qid: string; set: string; prompt: string; date: string; gold_label: string; art_pattern: string; target: number; tol: number };
 const set = process.argv[2];
-const workers = Number(process.argv[3] ?? 3);
+const scoreOnly = process.argv.includes("--score");
+const workers = Number(process.argv.slice(3).find((a) => /^\d+$/.test(a)) ?? 3);
 const qs: Q[] = JSON.parse(readFileSync(`bench/${set}.json`, "utf8"));
 mkdirSync("eval/runs", { recursive: true });
 mkdirSync("eval/results", { recursive: true });
@@ -20,7 +21,7 @@ if (existsSync(runFile))
     const row: Row = JSON.parse(line);
     if (!row.result.read.error && !row.result.locate.error) done.set(row.qid, row);
   }
-const todo = qs.filter((q) => !done.has(q.qid));
+const todo = scoreOnly ? [] : qs.filter((q) => !done.has(q.qid));
 console.log(`${set}: ${todo.length} to run, ${done.size} kept`);
 
 let i = 0;
@@ -38,14 +39,17 @@ async function worker() {
 await Promise.all(Array.from({ length: workers }, worker));
 
 // ---- score --------------------------------------------------------------------------------------------
+// Re-decide every row from its saved raw answers, so the whole set is judged by the current checks.
 const byQ = new Map(qs.map((q) => [q.qid, q]));
 const rows = qs.map((q) => done.get(q.qid)).filter((r): r is Row => !!r);
 const hit = (text: string, q: Q) => strictHit(text, q.art_pattern, q.target, q.tol);
 const per = rows.map((r) => {
   const q = byQ.get(r.qid)!;
+  const { read, locate } = r.result;
+  const d = decide(read.text, locate.text, locate.picked, r.date);
   return {
-    qid: r.qid, set: r.set, status: r.result.status, answeredBy: r.result.answeredBy,
-    final: hit(r.result.answer, q), read: hit(r.result.read.text, q), locate: hit(r.result.locate.text, q),
+    qid: r.qid, set: r.set, status: d.status, answeredBy: d.answeredBy,
+    final: hit(composeAnswer(d, read.text, locate.text, locate.picked), q), read: hit(r.result.read.text, q), locate: hit(r.result.locate.text, q),
     pickOk: r.result.locate.picked === q.gold_label, reasked: r.result.locate.reasked,
     error: r.result.read.error ?? r.result.locate.error ?? null,
   };
