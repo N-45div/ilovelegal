@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.cache/
+bench/
+eval/runs/*.jsonl.tmp
+.env*
+!.env.example
+__pycache__/
