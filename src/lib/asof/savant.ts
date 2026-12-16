@@ -23,7 +23,8 @@ export async function chat(system: string, user: string, opts: { maxTokens?: num
       { role: "user", content: user },
     ],
   });
-  const retries = opts.retries ?? 4;
+  // Batch jobs (evals) can set SAVANT_RETRIES high to ride out capacity limits on long requests.
+  const retries = opts.retries ?? Number(process.env.SAVANT_RETRIES ?? 4);
   let error = "";
   const t0 = Date.now();
   for (let attempt = 0; attempt <= retries; attempt++) {
@@ -46,7 +47,7 @@ export async function chat(system: string, user: string, opts: { maxTokens?: num
     }
     if (attempt < retries) {
       console.warn(`[savant] attempt ${attempt + 1} failed after ${Math.round((Date.now() - t) / 1000)}s: ${error.slice(0, 160)}`);
-      await new Promise((r) => setTimeout(r, 30_000 * (attempt + 1)));
+      await new Promise((r) => setTimeout(r, Math.min(30_000 * (attempt + 1), 300_000)));
     }
   }
   return { text: "", usage: {}, seconds: (Date.now() - t0) / 1000, error };
