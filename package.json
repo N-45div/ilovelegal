@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "data:fetch": "bash scripts/fetch_fiscalqa.sh",
+    "data:build": "python scripts/build_data.py .cache/fiscal-fr-bench",
+    "eval": "tsx scripts/eval.ts"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -21,6 +24,8 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }
