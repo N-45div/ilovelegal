@@ -44,7 +44,10 @@ export async function chat(system: string, user: string, opts: { maxTokens?: num
     } catch (e) {
       error = `${(e as Error).name}: ${(e as Error).message}`;
     }
-    if (attempt < retries) await new Promise((r) => setTimeout(r, 30_000 * (attempt + 1)));
+    if (attempt < retries) {
+      console.warn(`[savant] attempt ${attempt + 1} failed after ${Math.round((Date.now() - t) / 1000)}s: ${error.slice(0, 160)}`);
+      await new Promise((r) => setTimeout(r, 30_000 * (attempt + 1)));
+    }
   }
   return { text: "", usage: {}, seconds: (Date.now() - t0) / 1000, error };
 }
