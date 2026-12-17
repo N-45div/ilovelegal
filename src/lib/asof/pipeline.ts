@@ -32,7 +32,7 @@ export const frDate = (iso: string) => {
 };
 
 let prefix: string | null = null;
-function historyPrefix() {
+export function historyPrefix() {
   prefix ??=
     "Voici toutes les versions successives des articles concernés du Code général des impôts et de ses annexes, " +
     'chacune avec sa période de vigueur :\n"""\n' + corpus().history + '\n"""\n\n';
@@ -44,6 +44,8 @@ export type AsOfInput = {
   date: string; // YYYY-MM-DD
   /** true when the question text already says "d'après le texte en vigueur au …" (benchmark questions) */
   questionHasDate?: boolean;
+  /** retries per Savant call; the web app keeps this low to fit a request, evals set it high */
+  retries?: number;
 };
 
 export type Reading = { text: string; value: number | null; seconds: number; error?: string };
@@ -110,7 +112,8 @@ export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
   const q = (input.questionHasDate ? input.question : `D'après le texte en vigueur au ${frDate(input.date)}, ${input.question}`) + FORMAT;
   const user = historyPrefix() + "Question : " + q;
 
-  const [r, l0] = await Promise.all([chat(SYSTEM, user), chat(SYSTEM, user + LOCATE)]);
+  const opts = { retries: input.retries };
+  const [r, l0] = await Promise.all([chat(SYSTEM, user, opts), chat(SYSTEM, user + LOCATE, opts)]);
   let l: ChatResult = l0;
   let picked = pickedLabel(l0.text);
   let reasked = false;
@@ -120,7 +123,7 @@ export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
       const note =
         `\n\nVérification de date : la version ${picked} n'était pas en vigueur au ${input.date}. ` +
         `Version de cet article en vigueur à cette date : ${header(right)}. Reprends la méthode avec cette version.`;
-      const l1 = await chat(SYSTEM, user + LOCATE + "\n\n--- Ta première réponse ---\n" + l0.text + note);
+      const l1 = await chat(SYSTEM, user + LOCATE + "\n\n--- Ta première réponse ---\n" + l0.text + note, opts);
       if (!l1.error && l1.text.trim()) {
         l = l1;
         picked = right;
