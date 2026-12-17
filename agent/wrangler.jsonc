@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ilovelegal-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ilovelegal-kb", "database_id": "acbefba2-b77f-4ff6-ae13-5eb826de6cd8" }
+  ],
+  "workflows": [
+    { "name": "build-country", "binding": "BUILD", "class_name": "BuildCountry" }
+  ],
+  "triggers": { "crons": ["0 3 * * *"] }
+}

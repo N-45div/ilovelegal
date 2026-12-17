@@ -1,0 +1,16 @@
+{
+  "name": "ilovelegal-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "types": "wrangler types",
+    "schema": "wrangler d1 execute ilovelegal-kb --remote --file=schema.sql"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "typescript": "^5",
+    "wrangler": "4.175.0"
+  }
+}
