@@ -1,4 +1,4 @@
-// Recorded Savant runs served instantly for the site's examples (built by scripts/build_demo.ts and
+// France only for now. Recorded Savant runs served instantly for the site's examples (built by scripts/build_demo.ts and
 // scripts/record_changes.ts). A record answers another date only when the same version was in force on both
 // dates, so the text Savant read is identical; the UI says which date it was recorded for.
 import { readFileSync, existsSync } from "node:fs";

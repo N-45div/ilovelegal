@@ -4,7 +4,9 @@
 //   npx tsx scripts/build_demo.ts   ->  data/demo/recorded.json
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { composeAnswer, decide } from "../src/lib/asof/pipeline";
-import { corpus } from "../src/lib/asof/corpus";
+import { corpus, loadCorpus } from "../src/lib/asof/corpus";
+
+await loadCorpus("fr");
 
 type Q = { qid: string; prompt: string; date: string; gold_label: string };
 const EXAMPLES = [

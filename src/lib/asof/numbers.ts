@@ -1,9 +1,13 @@
 // Number normalization ported from FiscalQA Pro's scorer (scripts/score_nuggets.py, MIT, (c) 2026 The
 // FiscalQA Pro Authors), so the pipeline reads numbers exactly the way the benchmark scores them.
 
-export function normalize(text: string): string {
+export type Lang = "fr" | "en";
+
+export function normalize(text: string, lang: Lang = "fr"): string {
   if (!text) return "";
   let t = text.normalize("NFKC").toLowerCase();
+  // English: "1,000" and "$2,500,000" use commas for thousands and a dot for decimals.
+  if (lang === "en") return t.replace(/(?<=\d),(?=\d{3}\b)/g, "");
   // "33 1/3" -> "33.3333"
   t = t.replace(/(\d+)\s*(?:1\/3|⅓)/g, (_, n) => (parseInt(n, 10) + 1 / 3).toFixed(4));
   // French thousands separators: "60 000", "60.000" -> "60000"
@@ -21,4 +25,19 @@ export function parseNumbers(text: string): number[] {
 export function strictHit(text: string, artPattern: string, target: number, tol: number): boolean {
   const t = normalize(text);
   return new RegExp(artPattern, "i").test(t) && parseNumbers(t).some((n) => Math.abs(n - target) <= tol);
+}
+
+/**
+ * Amounts a statute states, as the checks read them. French: every number (as FiscalQA Pro scores). English:
+ * dollar amounts, numbers followed by "percent" or "%", and bare table cells (a line holding only a number,
+ * as in the old § 24 table). Plain numbers are left out: "$2,000" must not match the year 2000.
+ */
+export function amountsIn(text: string, lang: Lang = "fr"): number[] {
+  const t = normalize(text, lang);
+  if (lang === "fr") return parseNumbers(t);
+  return [
+    ...[...t.matchAll(/\$\s*(\d+(?:\.\d+)?)/g)].map((m) => Number(m[1])),
+    ...[...t.matchAll(/(\d+(?:\.\d+)?)\s*(?:percent\b|%)/g)].map((m) => Number(m[1])),
+    ...[...t.matchAll(/^\s*\$?(\d+(?:\.\d+)?)\.?\s*$/gm)].map((m) => Number(m[1])),
+  ];
 }

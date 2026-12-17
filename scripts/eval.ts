@@ -4,6 +4,9 @@
 import { readFileSync, writeFileSync, existsSync, appendFileSync, mkdirSync } from "node:fs";
 import { askAsOf, composeAnswer, decide, type AsOfResult } from "../src/lib/asof/pipeline";
 import { strictHit } from "../src/lib/asof/numbers";
+import { loadCorpus } from "../src/lib/asof/corpus";
+
+await loadCorpus("fr"); // the benchmark sets are French
 
 type Q = { qid: string; set: string; prompt: string; date: string; gold_label: string; art_pattern: string; target: number; tol: number };
 const set = process.argv[2];
