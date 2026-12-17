@@ -37,7 +37,6 @@
     "199A": ["A", "chap1-subchapB-partVI-sec199A", "Qualified business income deduction"],
     "219": ["A", "chap1-subchapB-partVII-sec219", "Retirement savings (IRA deduction)"],
     "223": ["A", "chap1-subchapB-partVII-sec223", "Health savings accounts"],
-    "401": ["A", "chap1-subchapD-partI-subpartA-sec401", "Qualified pension, profit-sharing and stock bonus plans"],
     "402": ["A", "chap1-subchapD-partI-subpartA-sec402", "Taxability of beneficiary of employees' trust (incl. elective deferral limits)"],
     "408": ["A", "chap1-subchapD-partI-subpartA-sec408", "Individual retirement accounts"],
     "529": ["A", "chap1-subchapF-partVIII-sec529", "Qualified tuition programs"],
@@ -50,6 +49,7 @@
   "notes": [
     "GovInfo has no 2004 edition of Title 26: the 2003 edition's text stands until the 2005 edition.",
     "Page names include the subtitle (\"subtitleA-\") in some editions and not in others: try both.",
+    "§ 401 (qualified plans) was dropped: 26 versions are ~817k tokens on their own and pushed the corpus past what fits in one Savant read with room to reason.",
     "Keep the statute and source credit only; editorial notes (amendments, effective dates) are excluded to fit the context.",
     "Many dollar amounts in the text are adjusted for inflation each year by IRS revenue procedures. Answers report what the statute's text says, which can differ from the adjusted figure.",
     "Some provisions state their own taxable-year limits in the text (e.g. § 24(h): taxable years 2018 through 2025): read them, not only the snapshot date."

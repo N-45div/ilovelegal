@@ -17,7 +17,7 @@ export interface Env {
 
 type Params = { iso: string };
 type FetchParams = { iso: string; article: string; editions: number[] };
-const CHUNK = 15; // editions per child run: at most 2 tries each stays under the free plan's ~50 outside requests per run
+const CHUNK = 6; // editions per child run: a missing page costs up to 4 requests (2 names × redirect), so 6 stays under the free plan's ~50 per run
 
 /** Child run: fetch some editions of one article into snapshots (skips what is stored: editions never change). */
 export class FetchArticle extends WorkflowEntrypoint<Env, FetchParams> {
@@ -63,6 +63,8 @@ export class BuildCountry extends WorkflowEntrypoint<Env, Params> {
         ).bind(iso, c.name, c.tier, JSON.stringify(c), now()),
         this.env.DB.prepare("DELETE FROM notes WHERE iso = ? AND origin = 'kb'").bind(iso),
         ...c.notes.map((n) => this.env.DB.prepare("INSERT INTO notes (iso, text, origin, created_at) VALUES (?, ?, 'kb', ?)").bind(iso, n, now())),
+        // Sections dropped from the kb leave the corpus too.
+        this.env.DB.prepare(`DELETE FROM versions WHERE iso = ? AND article NOT IN (${Object.keys(sections).map(() => "?").join(",")})`).bind(iso, ...Object.keys(sections)),
       ]);
       return true;
     });
