@@ -12,6 +12,7 @@
     "eval": "tsx scripts/eval.ts"
   },
   "dependencies": {
+    "diff": "^8.0.4",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
