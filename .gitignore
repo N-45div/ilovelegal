@@ -45,3 +45,6 @@ eval/runs/*.jsonl.tmp
 .env*
 !.env.example
 __pycache__/
+
+# Corpora live in the agent (Cloudflare D1); data/corpus is only the local input to POST /import/fr.
+/data/corpus/
