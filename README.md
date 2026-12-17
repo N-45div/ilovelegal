@@ -68,9 +68,13 @@ in [`eval/README.md`](eval/README.md).
 
 ```bash
 npm install
+cp .env.example .env.local   # add SUBQ_API_KEY from console.subq.ai
+npm run dev                  # http://localhost:3000 — corpora load from the agent (Cloudflare D1)
+npx tsx scripts/ask.ts us 2019-01-01 "How much was the child tax credit per child?"   # one live answer
+
+# Benchmark (France): rebuild the questions locally, then run or rescore
 npm run data:fetch        # FiscalQA Pro at a pinned commit (checksum-verified)
 pip install -r scripts/requirements.txt && npm run data:build
-cp .env.example .env.local   # add AI_GATEWAY_API_KEY
 npm run eval -- fresh        # or paper_r3 / heldout
 ```
 
@@ -81,9 +85,11 @@ npm run eval -- fresh        # or paper_r3 / heldout
   ICML 2026 Workshop on AI for Law. <https://github.com/rosecymbler/fiscal-fr-bench>
 - **Legislation:** Légifrance (DILA), Licence Ouverte / Open Licence Etalab 2.0.
 - The benchmark questions are **rebuilt locally**, not redistributed, so the paper's contamination canary stays
-  in the paper's files. `data/corpus/` (law text with version labels) is redistributed under CC BY 4.0 with the
-  attribution above.
+  in the paper's files. The French corpus (law text with version labels) is served by the agent under CC BY 4.0
+  with the attribution above; `npm run data:build` rebuilds it locally for `POST /import/fr`.
+- **United States:** 26 U.S.C. from GovInfo's annual U.S. Code editions (public domain, 17 U.S.C. § 105), fetched
+  and versioned by the agent.
 - Code: MIT. `scripts/fiscal_numbers.py` and `src/lib/asof/numbers.ts` port FiscalQA Pro's MIT-licensed
   number normalization.
 
-Not legal advice. Coverage is limited to the 33 articles in the corpus.
+Not legal advice. Coverage is limited to the 33 French articles and 29 US sections in the corpora.
