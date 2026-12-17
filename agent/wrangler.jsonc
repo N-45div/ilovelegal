@@ -8,7 +8,8 @@
     { "binding": "DB", "database_name": "ilovelegal-kb", "database_id": "acbefba2-b77f-4ff6-ae13-5eb826de6cd8" }
   ],
   "workflows": [
-    { "name": "build-country", "binding": "BUILD", "class_name": "BuildCountry" }
+    { "name": "build-country", "binding": "BUILD", "class_name": "BuildCountry" },
+    { "name": "fetch-article", "binding": "FETCH", "class_name": "FetchArticle" }
   ],
   "triggers": { "crons": ["0 3 * * *"] }
 }

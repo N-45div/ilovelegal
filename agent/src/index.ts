@@ -2,17 +2,42 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { fetchSection, type Section } from "./govinfo";
 import us from "../../kb/countries/us.json";
+import fr from "../../kb/countries/fr.json";
 
 type Country = typeof us;
-const KB: Record<string, Country> = { us };
+const BUILT: Record<string, Country> = { us };                       // countries the agent fetches itself
+const KB: Record<string, { name: string; tier: string; notes: string[]; [k: string]: unknown }> = { us, fr }; // every country it serves
 
 export interface Env {
   DB: D1Database;
   BUILD: Workflow;
+  FETCH: Workflow;
   ADMIN_TOKEN: string;
 }
 
 type Params = { iso: string };
+type FetchParams = { iso: string; article: string; editions: number[] };
+const CHUNK = 15; // editions per child run: at most 2 tries each stays under the free plan's ~50 outside requests per run
+
+/** Child run: fetch some editions of one article into snapshots (skips what is stored: editions never change). */
+export class FetchArticle extends WorkflowEntrypoint<Env, FetchParams> {
+  async run(event: WorkflowEvent<FetchParams>, step: WorkflowStep) {
+    const { iso, article, editions } = event.payload;
+    const c = BUILT[iso];
+    const sec = (c.sections as unknown as Record<string, Section>)[article];
+    for (const ed of editions) {
+      await step.do(`fetch ${ed}`, { retries: { limit: 4, delay: "15 seconds", backoff: "exponential" }, timeout: "2 minutes" }, async () => {
+        const have = await this.env.DB.prepare("SELECT 1 FROM snapshots WHERE iso=? AND article=? AND edition=?").bind(iso, article, ed).first();
+        if (have) return "cached";
+        const f = await fetchSection(ed, sec, c.names_without_subtitle);
+        await this.env.DB.prepare("INSERT OR REPLACE INTO snapshots (iso, article, edition, status, url, sha, text, fetched_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+          .bind(iso, article, ed, f.status, f.url, f.text ? await sha(f.text) : "", f.text, now())
+          .run();
+        return f.status;
+      });
+    }
+  }
+}
 const now = () => new Date().toISOString();
 
 async function sha(text: string): Promise<string> {
@@ -25,8 +50,8 @@ const range = (eds: number[]) => (eds.length === 1 ? `${eds[0]}` : `${eds[0]}–
 export class BuildCountry extends WorkflowEntrypoint<Env, Params> {
   async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
     const { iso } = event.payload;
-    const c = KB[iso];
-    if (!c) throw new Error(`no kb entry for ${iso}`);
+    const c = BUILT[iso];
+    if (!c) throw new Error(`no adapter for ${iso}`);
     const runId = event.instanceId;
     const sections = c.sections as unknown as Record<string, Section>;
 
@@ -42,26 +67,28 @@ export class BuildCountry extends WorkflowEntrypoint<Env, Params> {
       return true;
     });
 
-    const perArticle: Record<string, { versions: number; chars: number; absent: number[] }> = {};
-    for (const [article, sec] of Object.entries(sections)) {
-      // 1. Fetch every edition of this article (editions are immutable: skip what is already stored).
-      // The free plan allows ~50 outside requests per run: fetch 10 editions, then pause so the Workflow resumes as a fresh run.
-      for (let i = 0; i < c.editions.length; i += 10) {
-        await Promise.all(
-          c.editions.slice(i, i + 10).map((ed) =>
-            step.do(`fetch ${article} ${ed}`, { retries: { limit: 4, delay: "15 seconds", backoff: "exponential" }, timeout: "2 minutes" }, async () => {
-              const have = await this.env.DB.prepare("SELECT 1 FROM snapshots WHERE iso=? AND article=? AND edition=?").bind(iso, article, ed).first();
-              if (have) return "cached";
-              const f = await fetchSection(ed, sec, c.names_without_subtitle);
-              await this.env.DB.prepare("INSERT OR REPLACE INTO snapshots (iso, article, edition, status, url, sha, text, fetched_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
-                .bind(iso, article, ed, f.status, f.url, f.text ? await sha(f.text) : "", f.text, now())
-                .run();
-              return f.status;
-            }),
-          ),
-        );
-        await step.sleep(`pause ${article} ${i}`, "2 seconds");
+    // 1. Fetch: hand every missing (article, editions) chunk to a child run, then wait until all snapshots are in.
+    const want = Object.keys(sections).length * c.editions.length;
+    await step.do("spawn fetchers", async () => {
+      const { results } = await this.env.DB.prepare("SELECT article, edition FROM snapshots WHERE iso=?").bind(iso).all<{ article: string; edition: number }>();
+      const have = new Set(results.map((r) => `${r.article}|${r.edition}`));
+      const batch: { params: FetchParams }[] = [];
+      for (const article of Object.keys(sections)) {
+        const missing = c.editions.filter((ed) => !have.has(`${article}|${ed}`));
+        for (let i = 0; i < missing.length; i += CHUNK) batch.push({ params: { iso, article, editions: missing.slice(i, i + CHUNK) } });
       }
+      for (let i = 0; i < batch.length; i += 50) await this.env.FETCH.createBatch(batch.slice(i, i + 50));
+      return batch.length;
+    });
+    for (let i = 0; i < 90; i++) {
+      const got = await step.do(`count ${i}`, async () =>
+        (await this.env.DB.prepare("SELECT COUNT(*) AS n FROM snapshots WHERE iso=?").bind(iso).first<{ n: number }>())!.n);
+      if (got >= want) break;
+      await step.sleep(`wait ${i}`, "40 seconds");
+    }
+
+    const perArticle: Record<string, { versions: number; chars: number; absent: number[] }> = {};
+    for (const [article] of Object.entries(sections)) {
       // 2. Merge consecutive identical snapshots into versions dated by the snapshot (1 January after the edition year).
       perArticle[article] = await step.do(`versions ${article}`, async () => {
         const { results } = await this.env.DB.prepare("SELECT edition, status, sha, url FROM snapshots WHERE iso=? AND article=? ORDER BY edition")
@@ -140,17 +167,52 @@ export default {
     if (req.method === "GET" && a === "corpus" && b) {
       const c = KB[b];
       if (!c) return json({ error: "unknown country" }, 404);
-      const order = Object.keys(c.sections);
-      const { results } = await env.DB.prepare("SELECT article, valid_from, valid_until, editions, url, text FROM versions WHERE iso=?").bind(b).all<any>();
-      results.sort((x, y) => order.indexOf(x.article) - order.indexOf(y.article) || x.valid_from.localeCompare(y.valid_from));
+      const { results } = await env.DB.prepare("SELECT article, valid_from, valid_until, editions, url, text, seq, meta FROM versions WHERE iso=?").bind(b).all<any>();
       const versions: Record<string, unknown> = {};
       const parts: string[] = [];
-      results.forEach((r, i) => {
-        const label = `V${String(i + 1).padStart(4, "0")}`;
-        versions[label] = { cid: `${b}-${r.article}`, id: label, num: r.article, code: "26 U.S.C.", debut: r.valid_from, fin: r.valid_until, editions: r.editions, url: r.url };
-        parts.push(`=== [${label}] 26 U.S.C. § ${r.article} — as it stood on 1 January ${r.valid_from.slice(0, 4)} (edition${r.editions.includes("–") ? "s" : ""} ${r.editions}), until ${human(r.valid_until)} ===\n${r.text}\n`);
-      });
-      return json({ iso: b, name: c.name, law: c.law, source: c.source, snapshot: c.snapshot, versions, history: parts.join("\n") });
+      if (b === "fr") {
+        // Imported official corpus: keep its stable labels and French headers.
+        const rows = results.map((r) => ({ ...r, m: JSON.parse(r.meta) })).sort((x, y) => x.m.label.localeCompare(y.m.label));
+        for (const r of rows) {
+          versions[r.m.label] = { cid: r.article, id: r.m.id, num: r.m.num, code: r.m.code, debut: r.valid_from, fin: r.valid_until, url: r.url };
+          parts.push(`=== [${r.m.label}] Article ${r.m.num} (${r.m.code}) — version en vigueur du ${r.valid_from} au ${r.valid_until >= "2999" ? "à ce jour" : r.valid_until} ===\n${r.text}\n`);
+        }
+      } else {
+        const order = Object.keys((c as Country).sections);
+        results.sort((x, y) => order.indexOf(x.article) - order.indexOf(y.article) || x.valid_from.localeCompare(y.valid_from));
+        results.forEach((r, i) => {
+          const label = `V${String(i + 1).padStart(4, "0")}`;
+          versions[label] = { cid: `${b}-${r.article}`, id: label, num: r.article, code: "26 U.S.C.", debut: r.valid_from, fin: r.valid_until, editions: r.editions, url: r.url };
+          parts.push(`=== [${label}] 26 U.S.C. § ${r.article} — as it stood on 1 January ${r.valid_from.slice(0, 4)} (edition${r.editions.includes("–") ? "s" : ""} ${r.editions}), until ${human(r.valid_until)} ===\n${r.text}\n`);
+        });
+      }
+      const { notes: _n, sections: _s, ...about } = c as any;
+      return json({ ...about, versions, history: parts.join("\n") });
+    }
+
+    // Import a corpus built elsewhere (France: Légifrance via FiscalQA Pro). Admin only.
+    if (req.method === "POST" && a === "import" && b) {
+      if (req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "unauthorized" }, 401);
+      const c = KB[b];
+      if (!c) return json({ error: "unknown country" }, 404);
+      const { rows } = (await req.json()) as { rows: { article: string; valid_from: string; valid_until: string; seq: number; url: string; text: string; meta: unknown }[] };
+      await env.DB.prepare("DELETE FROM versions WHERE iso=?").bind(b).run();
+      for (let i = 0; i < rows.length; i += 50) {
+        await env.DB.batch(
+          await Promise.all(rows.slice(i, i + 50).map(async (r) =>
+            env.DB.prepare("INSERT INTO versions (iso, article, valid_from, valid_until, editions, url, sha, text, seq, meta) VALUES (?, ?, ?, ?, '', ?, ?, ?, ?, ?)")
+              .bind(b, r.article, r.valid_from, r.valid_until, r.url, await sha(r.text), r.text, r.seq, JSON.stringify(r.meta)))),
+        );
+      }
+      const chars = rows.reduce((n, r) => n + r.text.length, 0);
+      const report = { articles: new Set(rows.map((r) => r.article)).size, versions: rows.length, chars, est_tokens: Math.round(chars / 3.65), context_tokens: 4_194_304, fits_context: chars / 3.65 < 3_900_000 };
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO countries (iso, name, tier, config, stats, updated_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(iso) DO UPDATE SET name=excluded.name, tier=excluded.tier, config=excluded.config, stats=excluded.stats, updated_at=excluded.updated_at")
+          .bind(b, c.name, c.tier, JSON.stringify(c), JSON.stringify(report), now()),
+        env.DB.prepare("DELETE FROM notes WHERE iso = ? AND origin = 'kb'").bind(b),
+        ...c.notes.map((n) => env.DB.prepare("INSERT INTO notes (iso, text, origin, created_at) VALUES (?, ?, 'kb', ?)").bind(b, n, now())),
+      ]);
+      return json(report);
     }
 
     if (req.method === "GET" && a === "kb" && b) {
@@ -164,7 +226,7 @@ export default {
     if (req.method === "POST" && a === "feedback") {
       const body = (await req.json().catch(() => null)) as any;
       const kinds = ["wrong", "confirmed", "source"];
-      if (!body || !KB[body.iso] && body.iso !== "fr" || !kinds.includes(body.kind)) return json({ error: "iso and kind (wrong|confirmed|source) required" }, 400);
+      if (!body || !KB[body.iso] || !kinds.includes(body.kind)) return json({ error: "iso and kind (wrong|confirmed|source) required" }, 400);
       const msg = typeof body.message === "string" ? body.message.slice(0, 2000) : null;
       await env.DB.prepare("INSERT INTO feedback (iso, article, version_from, kind, message, created_at) VALUES (?, ?, ?, ?, ?, ?)")
         .bind(body.iso, body.article ?? null, body.version_from ?? null, body.kind, msg, now())
@@ -174,7 +236,7 @@ export default {
 
     if (req.method === "POST" && a === "build" && b) {
       if (req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "unauthorized" }, 401);
-      if (!KB[b]) return json({ error: "unknown country" }, 404);
+      if (!BUILT[b]) return json({ error: "no adapter for this country" }, 404);
       const inst = await env.BUILD.create({ params: { iso: b } });
       return json({ id: inst.id });
     }
@@ -184,11 +246,11 @@ export default {
       return json(await inst.status());
     }
 
-    return json({ service: "ilovelegal-agent", endpoints: ["GET /countries", "GET /corpus/:iso", "GET /kb/:iso", "POST /feedback", "POST /build/:iso"] });
+    return json({ service: "ilovelegal-agent", endpoints: ["GET /countries", "GET /corpus/:iso", "GET /kb/:iso", "POST /feedback", "POST /build/:iso", "POST /import/:iso"] });
   },
 
   // Daily: rebuild every country (fetched editions are cached, so only new or changed pages cost anything).
   async scheduled(_e: ScheduledController, env: Env) {
-    for (const iso of Object.keys(KB)) await env.BUILD.create({ params: { iso } });
+    for (const iso of Object.keys(BUILT)) await env.BUILD.create({ params: { iso } });
   },
 };
