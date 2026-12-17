@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  // The corpus and recorded runs are read with fs at runtime: ship them with every server route.
+  outputFileTracingIncludes: {
+    "/*": ["./data/corpus/**/*", "./data/demo/**/*"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
