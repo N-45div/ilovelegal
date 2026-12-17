@@ -1,0 +1,145 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CatalogArticle } from "@/lib/present/facts";
+import type { Country } from "./answer-parts.types";
+import { Logo, Sky, Skyline, THEMES, type Tab } from "./cities";
+import { Stage } from "./stage";
+
+export type Catalog = {
+  country: Country;
+  name: string;
+  law: string;
+  source: { publisher: string; url: string; licence: string };
+  articles: CatalogArticle[];
+  versions: number;
+};
+
+function IndiaReview() {
+  return (
+    <section className="review arrive" aria-label="Corpus in review">
+      <div>
+        <h2>Not ready to answer yet</h2>
+        <p>To verify an answer, Savant needs the text in force on the date you ask about.
+          The India collection still needs dated past versions.</p>
+        <ul>
+          <li><b>✓</b><span><strong>Official source found.</strong> India Code publishes the Income-tax Act.</span></li>
+          <li><b>✗</b><span><strong>Past versions with dates.</strong> The changes in each year’s Finance Act need to be traced section by section.</span></li>
+          <li><b>?</b><span><strong>Licence to redistribute.</strong> Still to confirm.</span></li>
+          <li><b>○</b><span><strong>Reviewers.</strong> We need readers to check the text against the source.</span></li>
+        </ul>
+      </div>
+      <aside>
+        <h3>How a country goes live</h3>
+        <ol>
+          <li>The agent collects versions from the official source.</li>
+          <li>Checks look for gaps, overlapping dates and licence restrictions.</li>
+          <li>Readers compare figures with the official text and report errors.</li>
+          <li>Each answer shows the evidence behind its checks.</li>
+        </ol>
+      </aside>
+    </section>
+  );
+}
+
+function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) {
+  const theme = THEMES[tab];
+  const [catalog, setCatalog] = useState<Catalog>();
+  const pending = useRef<Promise<Catalog> | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const india = tab === "in";
+
+  useEffect(() => {
+    if (tab === "in") return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function load() {
+      const response = await fetch(`/api/catalog?country=${tab}`, { signal });
+      if (!response.ok) throw new Error("Unable to load the catalog.");
+      const data: Omit<Catalog, "versions"> = await response.json();
+      const versions = data.articles.reduce((total, article) => total + article.versions.length, 0);
+      return { ...data, versions };
+    }
+    pending.current = load();
+    pending.current.then(
+      data => { if (!signal.aborted) setCatalog(data); },
+      () => { if (!signal.aborted) setFailed(true); },
+    );
+    return () => controller.abort();
+  }, [tab, attempt]);
+
+  return (
+    <div style={{ "--sky": theme.sky[1], "--accent": theme.accent, "--deep": theme.foot } as CSSProperties}>
+      <div className="hero" style={{
+        background: `linear-gradient(180deg, ${theme.sky[0]}, ${theme.sky[1]} 55%, ${theme.sky[2]})`,
+      }}>
+        <Sky india={india} />
+        <div className="heroInner">
+          <header>
+            <a className="brand" href="#countries" aria-label="ilovelegal countries">
+              <Logo /><span>ilovelegal<span>.dev</span></span>
+            </a>
+            <nav id="countries" aria-label="Countries">
+              {(["fr", "us", "in"] as const).map(key => (
+                <button key={key} type="button" aria-pressed={tab === key}
+                  onClick={() => select(key)}>
+                  {THEMES[key].countryName}<span> · {key === "us" ? "Washington" : THEMES[key].city}</span>
+                </button>
+              ))}
+            </nav>
+          </header>
+          <div className="heroText">
+            <div>
+              <div className="country">
+                {catalog?.name ?? theme.countryName}
+                <span className="flag">{theme.bands.map(color => <span key={color} style={{ background: color }} />)}</span>
+              </div>
+              <h1>{theme.city}</h1>
+              <div className="law">
+                {india ? "Income-tax Act" : catalog?.law}
+                {(india || catalog) && <span style={{ background: theme.badgeBg, color: theme.badgeFg }}>{theme.badge}</span>}
+              </div>
+            </div>
+            <div className="corpus" role="status">
+              {india ? "India Code · Dated past versions still to be rebuilt" :
+                catalog ? <>
+                  <strong>{catalog.articles.length} {tab === "fr" ? "articles" : "sections"} · {catalog.versions.toLocaleString("en-US")} dated versions</strong>
+                  <br /><a href={catalog.source.url} target="_blank" rel="noopener noreferrer">{catalog.source.publisher} ↗</a>
+                  <details><summary>Licence</summary>{catalog.source.licence}</details>
+                </> : failed ? "The catalog could not be loaded." : "Loading the catalog…"}
+            </div>
+          </div>
+        </div>
+        <Skyline tab={tab} />
+      </div>
+      <main>
+        {india ? <IndiaReview /> : !failed ?
+          <Stage country={tab} catalog={catalog} getCatalog={() => pending.current!} /> :
+          <section className="flow loading">
+            <h2>We couldn’t load the law for {theme.countryName}.</h2>
+            <button className="back" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Try again</button>
+          </section>}
+        <footer>
+          <span>{india ? "India · In review" : catalog?.law}</span>
+          <a href="#countries">All countries ↑</a>
+        </footer>
+      </main>
+    </div>
+  );
+}
+
+export default function AsOfApp() {
+  const [tab, setTab] = useState<Tab>("fr");
+  const restoreFocus = useRef(false);
+  useEffect(() => {
+    if (restoreFocus.current) {
+      document.querySelector<HTMLButtonElement>('#countries [aria-pressed="true"]')?.focus({ preventScroll: true });
+      restoreFocus.current = false;
+    }
+  }, [tab]);
+  return <CountryPage key={tab} tab={tab} select={next => {
+    restoreFocus.current = next !== tab;
+    setTab(next);
+  }} />;
+}
