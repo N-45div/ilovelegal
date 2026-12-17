@@ -66,10 +66,16 @@ const SUFFIX = String.raw`(?:[\s-]*(?:[A-Z]{1,2}\b|bis|ter|quater|quinquies|sexi
 const REF = String.raw`(?:[LRD]\.?\s*)?\d+(?:-\d+)*` + SUFFIX;
 const ARTICLE_REFS = new RegExp(String.raw`\b(?:[Aa]rticles?|[Aa]rt\.)\s+` + REF + String.raw`(?:\s*(?:,|et|ou|à)\s*` + REF + ")*", "g");
 
+// An amount with its unit ("6 140 €", "200.000 F", "75 %") is the answer; "350 kilovolts" is context.
+const WITH_UNIT = /(\d+(?:\.\d+)?)\s*(?:€|euros?\b|eur\b|f\b|francs?\b|%)/g;
+
 export function firstValue(text: string, articleNum?: string): number | null {
   const skip = new Set(parseNumbers(normalize(articleNum ?? "")));
-  const ns = parseNumbers(normalize(text.replace(ARTICLE_REFS, " ")))
-    .filter((n) => n >= 100 && !(n >= 1900 && n <= 2030) && !skip.has(n));
+  const ok = (n: number) => n >= 100 && !(n >= 1900 && n <= 2030) && !skip.has(n);
+  const t = normalize(text.replace(ARTICLE_REFS, " "));
+  const unit = [...t.matchAll(WITH_UNIT)].map((m) => Number(m[1])).filter(ok);
+  if (unit.length) return unit[0];
+  const ns = parseNumbers(t).filter(ok);
   return ns.length ? ns[0] : null;
 }
 
