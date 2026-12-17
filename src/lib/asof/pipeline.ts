@@ -90,8 +90,9 @@ export function decide(readText: string, locateText: string, picked: string | nu
   const nums = picked ? numbersIn(picked) : new Set<number>();
   const readValue = firstValue(readText, v?.num);
   // LOCATE quotes the text before answering: take the value stated after its last quotation.
-  const locateAnswer = locateText.split(/»/).pop() ?? locateText;
-  const locateValue = firstValue(locateAnswer, v?.num) ?? firstValue(locateText, v?.num);
+  // (the closing "VERSION: Vnnnn" line is a label, not a value; with no quotation, the whole reply is the answer)
+  const body = locateText.replace(/^\s*VERSION\s*:.*$/gim, "");
+  const locateValue = firstValue(body.includes("»") ? body.split("»").pop()! : body, v?.num);
   const versionInForce = !!picked && inForceOn(picked, date);
   const sameArticle = !!picked && citesArticle(readText, picked);
   const readOk = readValue !== null && nums.has(readValue);
