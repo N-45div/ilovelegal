@@ -45,19 +45,23 @@ export class BuildCountry extends WorkflowEntrypoint<Env, Params> {
     const perArticle: Record<string, { versions: number; chars: number; absent: number[] }> = {};
     for (const [article, sec] of Object.entries(sections)) {
       // 1. Fetch every edition of this article (editions are immutable: skip what is already stored).
-      await Promise.all(
-        c.editions.map((ed) =>
-          step.do(`fetch ${article} ${ed}`, { retries: { limit: 4, delay: "15 seconds", backoff: "exponential" }, timeout: "2 minutes" }, async () => {
-            const have = await this.env.DB.prepare("SELECT 1 FROM snapshots WHERE iso=? AND article=? AND edition=?").bind(iso, article, ed).first();
-            if (have) return "cached";
-            const f = await fetchSection(ed, sec);
-            await this.env.DB.prepare("INSERT OR REPLACE INTO snapshots (iso, article, edition, status, url, sha, text, fetched_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
-              .bind(iso, article, ed, f.status, f.url, f.text ? await sha(f.text) : "", f.text, now())
-              .run();
-            return f.status;
-          }),
-        ),
-      );
+      // The free plan allows ~50 outside requests per run: fetch 10 editions, then pause so the Workflow resumes as a fresh run.
+      for (let i = 0; i < c.editions.length; i += 10) {
+        await Promise.all(
+          c.editions.slice(i, i + 10).map((ed) =>
+            step.do(`fetch ${article} ${ed}`, { retries: { limit: 4, delay: "15 seconds", backoff: "exponential" }, timeout: "2 minutes" }, async () => {
+              const have = await this.env.DB.prepare("SELECT 1 FROM snapshots WHERE iso=? AND article=? AND edition=?").bind(iso, article, ed).first();
+              if (have) return "cached";
+              const f = await fetchSection(ed, sec, c.names_without_subtitle);
+              await this.env.DB.prepare("INSERT OR REPLACE INTO snapshots (iso, article, edition, status, url, sha, text, fetched_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+                .bind(iso, article, ed, f.status, f.url, f.text ? await sha(f.text) : "", f.text, now())
+                .run();
+              return f.status;
+            }),
+          ),
+        );
+        await step.sleep(`pause ${article} ${i}`, "2 seconds");
+      }
       // 2. Merge consecutive identical snapshots into versions dated by the snapshot (1 January after the edition year).
       perArticle[article] = await step.do(`versions ${article}`, async () => {
         const { results } = await this.env.DB.prepare("SELECT edition, status, sha, url FROM snapshots WHERE iso=? AND article=? ORDER BY edition")

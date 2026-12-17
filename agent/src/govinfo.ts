@@ -3,10 +3,11 @@
 
 export type Section = [subtitle: string, path: string, title: string];
 
-export function urls(edition: number, s: Section): string[] {
+export function urls(edition: number, s: Section, withoutSubtitle: number[] = []): string[] {
   const base = `https://www.govinfo.gov/content/pkg/USCODE-${edition}-title26/html/USCODE-${edition}-title26-`;
-  // Some editions name pages with the subtitle, some without (see kb notes).
-  return [`${base}subtitle${s[0]}-${s[1]}.htm`, `${base}${s[1]}.htm`];
+  // Some editions name pages with the subtitle, some without (see kb notes): try the known form first.
+  const both = [`${base}subtitle${s[0]}-${s[1]}.htm`, `${base}${s[1]}.htm`];
+  return withoutSubtitle.includes(edition) ? both.reverse() : both;
 }
 
 const ENT: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", sect: "§", mdash: "—", ndash: "–", para: "¶", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“" };
@@ -44,8 +45,8 @@ export function extract(html: string): string | null {
 export type Fetched = { status: "ok" | "absent"; url: string; text: string };
 
 /** Fetch one section of one edition. Missing pages mean the section did not exist then; network errors throw (the step retries). */
-export async function fetchSection(edition: number, s: Section, fetcher: typeof fetch = fetch): Promise<Fetched> {
-  const tried = urls(edition, s);
+export async function fetchSection(edition: number, s: Section, withoutSubtitle: number[] = [], fetcher: typeof fetch = fetch): Promise<Fetched> {
+  const tried = urls(edition, s, withoutSubtitle);
   for (const url of tried) {
     const res = await fetcher(url, { headers: { "User-Agent": "ilovelegal-agent (+https://ilovelegal.dev)" } });
     if (res.status === 404) continue;
