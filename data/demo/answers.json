@@ -1,0 +1,145 @@
+[
+ {
+  "country": "us",
+  "date": "2019-01-01",
+  "question": "How much was the child tax credit per child on 1 January 2019?",
+  "savedAt": "2026-12-17T17:47:27.346Z",
+  "result": {
+   "country": "us",
+   "status": "verified",
+   "answer": "$2,000 per qualifying child (26 U.S.C. § 24, as applied for taxable years 2018–2025 under § 24(h)(2)).\n\nSource: 26 U.S.C. § 24, as printed in the 2018–2020 editions (the text from 2019-01-01 until 2022-01-01) [V0037].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0037",
+    "article": "24",
+    "code": "26 U.S.C.",
+    "from": "2019-01-01",
+    "to": "2022-01-01",
+    "text": "",
+    "editions": "2018–2020",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2018-title26/html/USCODE-2018-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "$2,000 per qualifying child (26 U.S.C. § 24, as applied for taxable years 2018–2025 under § 24(h)(2)).",
+    "value": 2000,
+    "seconds": 59.787
+   },
+   "locate": {
+    "text": "QUOTE: Subsection (a) shall be applied by substituting \"$2,000\" for \"$1,000\".\n\nUnder 26 U.S.C. § 24(h)(2), the child tax credit was $2,000 per qualifying child for taxable years 2018 through 2025.\n\nVERSION: V0037",
+    "value": 2000,
+    "seconds": 88.502,
+    "picked": "V0037",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 5521184,
+    "cachedTokens": 5520896,
+    "completionTokens": 677
+   }
+  }
+ },
+ {
+  "country": "us",
+  "date": "2025-01-01",
+  "question": "How much was the child tax credit per child on 1 January 2025, and since when?",
+  "savedAt": "2026-12-17T18:02:31.198Z",
+  "result": {
+   "country": "us",
+   "status": "verified",
+   "answer": "$2,000 per qualifying child, since taxable years beginning after December 31, 2017 (2018), under 26 U.S.C. § 24(h)(1)–(2).\n\nSource: 26 U.S.C. § 24, as printed in the 2021–2024 editions (the text from 2022-01-01 until 2026-01-01) [V0038].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0038",
+    "article": "24",
+    "code": "26 U.S.C.",
+    "from": "2022-01-01",
+    "to": "2026-01-01",
+    "text": "",
+    "editions": "2021–2024",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2021-title26/html/USCODE-2021-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "$2,000 per qualifying child, since taxable years beginning after December 31, 2017 (2018), under 26 U.S.C. § 24(h)(1)–(2).",
+    "value": 2000,
+    "seconds": 87.917
+   },
+   "locate": {
+    "text": "QUOTE: Subsection (a) shall be applied by substituting \"$2,000\" for \"$1,000\".\n26 U.S.C. § 24: $2,000 per qualifying child on 1 January 2025, a level in effect since taxable years beginning after 31 December 2017 (2018).\nVERSION: V0038",
+    "value": 2000,
+    "seconds": 67.635,
+    "picked": "V0038",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 5521192,
+    "cachedTokens": 5520896,
+    "completionTokens": 1404
+   }
+  }
+ },
+ {
+  "country": "fr",
+  "date": "2026-12-17",
+  "question": "Quel est aujourd'hui le montant de la taxe par pylône de plus de 350 kV, et depuis quand ?",
+  "savedAt": "2026-12-17T18:04:46.486Z",
+  "result": {
+   "country": "fr",
+   "status": "verified",
+   "answer": "Le montant est de 6 461 € par pylône supportant une ligne d'une tension supérieure à 350 kV (contre 3 235 € pour la tranche 200-350 kV).\n\nCe chiffre est le montant fixé pour 2025 ; il s'applique depuis la version de l'article 1519 A entrée en vigueur le 19 juin 2025 (le montant antérieur, pour 2024, était de 6 140 €), et a été maintenu dans la version en vigueur depuis le 1er septembre 2026. Ces montants sont ensuite révisés chaque année proportionnellement à la variation du produit de la taxe foncière sur les propriétés bâties constatée au niveau national.\n\nSource : article 1519 A CGI.\n\nSource : article 1519 A CGI, version en vigueur du 2026-09-01 au à ce jour [V0887].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0887",
+    "article": "1519 A",
+    "code": "CGI",
+    "from": "2026-09-01",
+    "to": "à ce jour",
+    "text": "",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053188725"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "Le montant est de 6 461 € par pylône supportant une ligne d'une tension supérieure à 350 kV (contre 3 235 € pour la tranche 200-350 kV).\n\nCe chiffre est le montant fixé pour 2025 ; il s'applique depuis la version de l'article 1519 A entrée en vigueur le 19 juin 2025 (le montant antérieur, pour 2024, était de 6 140 €), et a été maintenu dans la version en vigueur depuis le 1er septembre 2026. Ces montants sont ensuite révisés chaque année proportionnellement à la variation du produit de la taxe foncière sur les propriétés bâties constatée au niveau national.\n\nSource : article 1519 A CGI.",
+    "value": 6461,
+    "seconds": 55.191
+   },
+   "locate": {
+    "text": "Le montant est de **6 461 €** par pylône supportant une ligne électrique d'une tension supérieure à 350 kV (3 235 € pour ceux supportant des lignes de 200 à 350 kV). Ce montant a été fixé pour l'année 2025 ; il est ensuite révisé chaque année.\n\nPhrase de la version en vigueur au 17 décembre 2026 (article 1519 A CGI) :\n« En 2025, le montant de cette imposition forfaitaire est fixé à 3 235 € pour les pylônes supportant des lignes électriques dont la tension est comprise entre 200 et 350 kilovolts et à 6 461 € pour les pylônes supportant des lignes électriques dont la tension est supérieure à 350 kilovolts. »\n\nCes montants sont « revisés chaque année proportionnellement à la variation du produit de la taxe foncière sur les propriétés bâties constatée au niveau national ».\n\nVERSION: V0887",
+    "value": 6461,
+    "seconds": 100.076,
+    "picked": "V0887",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 4109823,
+    "cachedTokens": 4109568,
+    "completionTokens": 2189
+   }
+  }
+ }
+]
