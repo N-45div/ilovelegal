@@ -153,6 +153,41 @@ const json = (data: unknown, status = 200) =>
 
 const human = (d: string) => (d >= "2999" ? "to date" : d);
 
+// The corpus is served in pages: building all 12 MB in one request exceeds the free plan's CPU time (error 1102).
+// /corpus/:iso/meta lists every version (no text) and the page count; /corpus/:iso/page/:k returns the labelled
+// texts of one page. The pipeline joins all pages' parts with "\n", which gives the same history as /corpus/:iso.
+const PAGE = 30;
+type Row = { rid: number; article: string; valid_from: string; valid_until: string; editions: string; url: string; seq: number; meta: string | null };
+type Laid = { rid: number; label: string; version: Record<string, unknown>; head: string };
+
+async function layout(env: Env, iso: string): Promise<Laid[]> {
+  const { results } = await env.DB.prepare(
+    "SELECT rowid AS rid, article, valid_from, valid_until, editions, url, seq, meta FROM versions WHERE iso=?",
+  ).bind(iso).all<Row>();
+  if (iso === "fr") {
+    return results
+      .map((r) => ({ r, m: JSON.parse(r.meta ?? "{}") }))
+      .sort((x, y) => x.m.label.localeCompare(y.m.label))
+      .map(({ r, m }) => ({
+        rid: r.rid,
+        label: m.label,
+        version: { cid: r.article, id: m.id, num: m.num, code: m.code, debut: r.valid_from, fin: r.valid_until, url: r.url },
+        head: `=== [${m.label}] Article ${m.num} (${m.code}) — version en vigueur du ${r.valid_from} au ${r.valid_until >= "2999" ? "à ce jour" : r.valid_until} ===`,
+      }));
+  }
+  const order = Object.keys((KB[iso] as Country).sections);
+  results.sort((x, y) => order.indexOf(x.article) - order.indexOf(y.article) || x.valid_from.localeCompare(y.valid_from));
+  return results.map((r, i) => {
+    const label = `V${String(i + 1).padStart(4, "0")}`;
+    return {
+      rid: r.rid,
+      label,
+      version: { cid: `${iso}-${r.article}`, id: label, num: r.article, code: "26 U.S.C.", debut: r.valid_from, fin: r.valid_until, editions: r.editions, url: r.url },
+      head: `=== [${label}] 26 U.S.C. § ${r.article} — as it stood on 1 January ${r.valid_from.slice(0, 4)} (edition${r.editions.includes("–") ? "s" : ""} ${r.editions}), until ${human(r.valid_until)} ===`,
+    };
+  });
+}
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
@@ -165,8 +200,29 @@ export default {
       return json(results.map((r: any) => ({ ...r, stats: r.stats ? JSON.parse(r.stats) : null })));
     }
 
+    const c3 = url.pathname.split("/")[3];
+    const c4 = url.pathname.split("/")[4];
+    if (req.method === "GET" && a === "corpus" && b && c3 === "meta") {
+      const c = KB[b];
+      if (!c) return json({ error: "unknown country" }, 404);
+      const laid = await layout(env, b);
+      const { notes: _n, sections: _s, ...about } = c as any;
+      return json({ ...about, versions: Object.fromEntries(laid.map((l) => [l.label, l.version])), page_size: PAGE, pages: Math.ceil(laid.length / PAGE) });
+    }
+    if (req.method === "GET" && a === "corpus" && b && c3 === "page" && /^\d+$/.test(c4 ?? "")) {
+      if (!KB[b]) return json({ error: "unknown country" }, 404);
+      const k = Number(c4);
+      const slice = (await layout(env, b)).slice(k * PAGE, (k + 1) * PAGE);
+      if (!slice.length) return json({ error: "no such page" }, 404);
+      const { results } = await env.DB.prepare(`SELECT rowid AS rid, text FROM versions WHERE rowid IN (${slice.map(() => "?").join(",")})`)
+        .bind(...slice.map((l) => l.rid)).all<{ rid: number; text: string }>();
+      const text = new Map(results.map((r) => [r.rid, r.text]));
+      return json({ page: k, parts: slice.map((l) => `${l.head}\n${text.get(l.rid)}\n`) });
+    }
+
     // Whole corpus in the format the AsOf pipeline reads: labelled versions plus one history text.
-    if (req.method === "GET" && a === "corpus" && b) {
+    // Over the free plan's CPU limit for big corpora: prefer /meta + /page/:k.
+    if (req.method === "GET" && a === "corpus" && b && !c3) {
       const c = KB[b];
       if (!c) return json({ error: "unknown country" }, 404);
       const { results } = await env.DB.prepare("SELECT article, valid_from, valid_until, editions, url, text, seq, meta FROM versions WHERE iso=?").bind(b).all<any>();
@@ -248,7 +304,7 @@ export default {
       return json(await inst.status());
     }
 
-    return json({ service: "ilovelegal-agent", endpoints: ["GET /countries", "GET /corpus/:iso", "GET /kb/:iso", "POST /feedback", "POST /build/:iso", "POST /import/:iso"] });
+    return json({ service: "ilovelegal-agent", endpoints: ["GET /countries", "GET /corpus/:iso/meta", "GET /corpus/:iso/page/:k", "GET /corpus/:iso", "GET /kb/:iso", "POST /feedback", "POST /build/:iso", "POST /import/:iso"] });
   },
 
   // Daily: rebuild every country (fetched editions are cached, so only new or changed pages cost anything).
