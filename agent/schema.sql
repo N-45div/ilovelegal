@@ -33,7 +33,9 @@ CREATE TABLE IF NOT EXISTS versions (
   url TEXT NOT NULL,
   sha TEXT NOT NULL,
   text TEXT NOT NULL,
-  PRIMARY KEY (iso, article, valid_from)
+  seq INTEGER NOT NULL DEFAULT 0,  -- orders same-day amendments (the later one wins)
+  meta TEXT,                       -- source-specific ids (JSON), e.g. Légifrance ids and the stable label
+  PRIMARY KEY (iso, article, valid_from, seq)
 );
 
 -- Every agent run and what its checks found.

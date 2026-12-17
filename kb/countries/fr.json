@@ -1,0 +1,20 @@
+{
+  "iso": "fr",
+  "name": "France",
+  "law": "Code général des impôts (CGI)",
+  "language": "fr",
+  "currency": "EUR",
+  "tier": "official",
+  "source": {
+    "publisher": "Légifrance (DILA), via FiscalQA Pro / Fiscal-FR-Bench v0 (Talia), commit 6ca3807",
+    "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006069577",
+    "licence": "Légifrance: Licence Ouverte / Open Licence Etalab 2.0. FiscalQA Pro data: CC BY 4.0 (filtered to 33 articles, re-formatted as labelled text)",
+    "adapter": "import"
+  },
+  "snapshot": "Exact dates: each version carries the day it came into force and the day it stopped.",
+  "notes": [
+    "33 heavily amended articles, 1,051 versions from 1950 to today.",
+    "28 overlapping periods, 27 versions that end before they start (retroactive changes), 19 same-day amendments: when two versions cover the same day, the later one wins.",
+    "Versions still in force are stored with an end date in year 2999 and shown as \"à ce jour\"."
+  ]
+}
