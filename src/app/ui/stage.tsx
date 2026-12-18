@@ -28,7 +28,7 @@ const questions = {
   },
   us: {
     value: "How much was the child tax credit per child on 1 January 2019?",
-    trend: "How much was the child tax credit per child on 1 January 2025, and since when?",
+    trend: "How much was the child tax credit per child on 1 January 2025, and which provision of the law sets that amount?",
     diff: "What changed in the child tax credit between 1 January 2003 and 1 January 2004?",
   },
 };

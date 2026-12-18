@@ -48,54 +48,6 @@
   }
  },
  {
-  "country": "us",
-  "date": "2025-01-01",
-  "question": "How much was the child tax credit per child on 1 January 2025, and since when?",
-  "savedAt": "2026-12-17T18:02:31.198Z",
-  "result": {
-   "country": "us",
-   "status": "verified",
-   "answer": "$2,000 per qualifying child, since taxable years beginning after December 31, 2017 (2018), under 26 U.S.C. § 24(h)(1)–(2).\n\nSource: 26 U.S.C. § 24, as printed in the 2021–2024 editions (the text from 2022-01-01 until 2026-01-01) [V0038].",
-   "answeredBy": "read",
-   "version": {
-    "label": "V0038",
-    "article": "24",
-    "code": "26 U.S.C.",
-    "from": "2022-01-01",
-    "to": "2026-01-01",
-    "text": "",
-    "editions": "2021–2024",
-    "url": "https://www.govinfo.gov/content/pkg/USCODE-2021-title26/html/USCODE-2021-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm"
-   },
-   "checks": {
-    "versionInForce": true,
-    "sameArticle": true,
-    "valueInVersion": {
-     "read": true,
-     "locate": true
-    },
-    "stale": false
-   },
-   "read": {
-    "text": "$2,000 per qualifying child, since taxable years beginning after December 31, 2017 (2018), under 26 U.S.C. § 24(h)(1)–(2).",
-    "value": 2000,
-    "seconds": 87.917
-   },
-   "locate": {
-    "text": "QUOTE: Subsection (a) shall be applied by substituting \"$2,000\" for \"$1,000\".\n26 U.S.C. § 24: $2,000 per qualifying child on 1 January 2025, a level in effect since taxable years beginning after 31 December 2017 (2018).\nVERSION: V0038",
-    "value": 2000,
-    "seconds": 67.635,
-    "picked": "V0038",
-    "reasked": false
-   },
-   "usage": {
-    "promptTokens": 5521192,
-    "cachedTokens": 5520896,
-    "completionTokens": 1404
-   }
-  }
- },
- {
   "country": "fr",
   "date": "2026-12-17",
   "question": "Quel est aujourd'hui le montant de la taxe par pylône de plus de 350 kV, et depuis quand ?",
@@ -186,6 +138,54 @@
     "promptTokens": 4109817,
     "cachedTokens": 2054784,
     "completionTokens": 1295
+   }
+  }
+ },
+ {
+  "country": "us",
+  "date": "2025-01-01",
+  "question": "How much was the child tax credit per child on 1 January 2025, and which provision of the law sets that amount?",
+  "savedAt": "2026-12-18T13:05:55.194Z",
+  "result": {
+   "country": "us",
+   "status": "verified",
+   "answer": "$2,000 per qualifying child. The base credit in 26 U.S.C. § 24(a) is $1,000, but for taxable years beginning after December 31, 2017, and before January 1, 2026, § 24(h)(2) directs that § 24(a) be applied by substituting “$2,000” for “$1,000”.\n\nSource: 26 U.S.C. § 24, as printed in the 2021–2024 editions (the text from 2022-01-01 until 2026-01-01) [V0038].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0038",
+    "article": "24",
+    "code": "26 U.S.C.",
+    "from": "2022-01-01",
+    "to": "2026-01-01",
+    "text": "",
+    "editions": "2021–2024",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2021-title26/html/USCODE-2021-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "$2,000 per qualifying child. The base credit in 26 U.S.C. § 24(a) is $1,000, but for taxable years beginning after December 31, 2017, and before January 1, 2026, § 24(h)(2) directs that § 24(a) be applied by substituting “$2,000” for “$1,000”.",
+    "value": 2000,
+    "seconds": 14.96
+   },
+   "locate": {
+    "text": "QUOTE: Subsection (a) shall be applied by substituting \"$2,000\" for \"$1,000\".\n\nFor the 2025 tax year, the child tax credit was $2,000 per qualifying child under 26 U.S.C. § 24(h)(2), which applies the $2,000 amount for taxable years 2018 through 2025.\n\nVERSION: V0038",
+    "value": 2000,
+    "seconds": 14.612,
+    "picked": "V0038",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 5521204,
+    "cachedTokens": 5520896,
+    "completionTokens": 860
    }
   }
  }
