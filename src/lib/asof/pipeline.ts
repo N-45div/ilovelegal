@@ -131,7 +131,7 @@ export type AsOfResult = {
   usage: { promptTokens: number; cachedTokens: number; completionTokens: number };
 };
 
-/** First stated amount: >= 100, not a year, not the article's own number. Null if none. */
+/** First stated amount (>= 100, not a year, not the article's own number), else the first rate. Null if none. */
 // "article 1466 A", "articles 1464 A, 1464 F et 1465", "art. L. 136-1": references, never the answer's value.
 const SUFFIX = String.raw`(?:[\s-]*(?:[A-Z]{1,2}\b|bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies|undecies|duodecies))*`;
 const REF = String.raw`(?:[LRD]\.?\s*)?\d+(?:-\d+)*` + SUFFIX;
@@ -145,9 +145,12 @@ const SECTION_REFS = new RegExp(
   "g",
 );
 
-// An amount with its unit ("6 140 €", "200.000 F", "75 %") is the answer; "350 kilovolts" is context.
-const WITH_UNIT = /(\d+(?:\.\d+)?)\s*(?:€|euros?\b|eur\b|f\b|francs?\b|%)/g;
-const WITH_UNIT_EN = /\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:dollars?\b|percent\b|%)/g;
+// An amount with its currency ("6 140 €", "200.000 F", "$2,000") is the answer; "350 kilovolts" is context.
+const WITH_UNIT = /(\d+(?:\.\d+)?)\s*(?:€|euros?\b|eur\b|f\b|francs?\b)/g;
+const WITH_UNIT_EN = /\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*dollars?\b/g;
+// With no amount, a rate ("37 percent", "6,2 %") is the answer: rates are under 100, so they need their own rule.
+const RATE = /(\d+(?:\.\d+)?)\s*(?:%|pour\s*cent\b|percent\b|per\s*cent\b)/g;
+const rateIn = (t: string) => [...t.matchAll(RATE)].map((m) => Number(m[1])).filter((n) => n > 0 && n <= 100);
 
 export function firstValue(text: string, articleNum?: string, lang: Lang = "fr"): number | null {
   const skip = new Set(parseNumbers(normalize(articleNum ?? "", lang)));
@@ -157,6 +160,8 @@ export function firstValue(text: string, articleNum?: string, lang: Lang = "fr")
     const t = normalize(text.replace(ARTICLE_REFS, " "));
     const unit = [...t.matchAll(WITH_UNIT)].map((m) => Number(m[1])).filter(ok);
     if (unit.length) return unit[0];
+    const rate = rateIn(t);
+    if (rate.length) return rate[0];
     const ns = parseNumbers(t).filter(ok);
     return ns.length ? ns[0] : null;
   }
@@ -164,6 +169,8 @@ export function firstValue(text: string, articleNum?: string, lang: Lang = "fr")
   const t = normalize(text.replace(SECTION_REFS, " "), "en");
   const unit = [...t.matchAll(WITH_UNIT_EN)].map((m) => Number(m[1] ?? m[2])).filter((n) => n >= 100 && !skip.has(n));
   if (unit.length) return unit[0];
+  const rate = rateIn(t);
+  if (rate.length) return rate[0];
   const ns = parseNumbers(t).filter(ok);
   return ns.length ? ns[0] : null;
 }
