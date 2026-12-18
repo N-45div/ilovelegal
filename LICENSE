@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 ilovelegal.dev contributors
+Copyright (c) 2026 N DIVIJ
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-Data in data/corpus/ is not covered by this license: CC BY 4.0, derived from
-FiscalQA Pro / Fiscal-FR-Bench v0 (Talia) and Légifrance (DILA, Licence Ouverte
-/ Etalab 2.0). See README "Data and credits".
+The legal corpora are not covered by this license. They are not stored in this repository: the
+agent (agent/) serves them. The French corpus is CC BY 4.0, derived from FiscalQA Pro /
+Fiscal-FR-Bench v0 (Talia) and Légifrance (DILA, Licence Ouverte / Etalab 2.0); the US corpus is
+26 U.S.C. from GovInfo (public domain). See README "Data and credits".
