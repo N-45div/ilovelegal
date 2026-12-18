@@ -122,6 +122,9 @@ function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) 
           </section>}
         <footer>
           <span>{india ? "India · In review" : catalog?.law}</span>
+          <span className="aiFoot" lang={tab === "fr" ? "fr" : "en"}>{tab === "fr"
+            ? "Réponses générées par IA (SubQ Savant), contrôlées sur le texte source. Pas un conseil juridique ou fiscal."
+            : "AI-generated answers (SubQ Savant), checked against the source text. Not legal or tax advice."}</span>
           <a href="#countries">All countries ↑</a>
         </footer>
       </main>

@@ -731,3 +731,12 @@ button, select, input, textarea { font: inherit; }
 .answerText ul { margin: 0 0 10px; padding-left: 20px; }
 .answerText li { margin: 4px 0; }
 .answerTextNote { font-size: 13px; color: #5B6670; border-bottom: 1px solid #DBE4F1; padding-bottom: 10px; }
+
+.aiNotice { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: #EEF3F8; color: #34495E; font-size: 13.5px; line-height: 1.45; }
+.aiFoot { opacity: .85; font-weight: 500; }
+@media (max-width: 720px) { footer { flex-wrap: wrap; gap: 8px; } }
+.composing { margin: 8px 0 0; color: #50647A; font-size: 13px; font-weight: 600; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+.layout[data-generated="true"] { animation: layoutIn .45s ease-out; }
+@keyframes layoutIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .composing, .layout[data-generated="true"] { animation: none; } }

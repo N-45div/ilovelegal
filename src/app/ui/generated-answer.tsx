@@ -4,6 +4,7 @@
 // that holds a number the checks did not confirm is hidden. If the layout fails, a fixed layout is shown instead.
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Renderer, createLibrary, defineComponent } from "@openuidev/react-lang";
+import { createParser } from "@openuidev/lang-core";
 import { SPECS, type ComponentName } from "@/lib/present/spec";
 import { numbersOk, type Facts } from "@/lib/present/facts";
 import { AmountPanel, Caution, FollowUps, GuardNote, Lead, Proof, Readings, Timeline } from "./answer-parts";
@@ -210,9 +211,32 @@ export function fallbackLayout(f: Facts): string {
   ].join("\n");
 }
 
-/** Proof must always be on screen, whatever the layout says. */
-const withProof = (code: string) =>
-  /\bProof\s*\(/.test(code) ? code : code.replace(/^(root\s*=\s*Answer\(\s*\[)/m, "$1__proof, ") + "\n__proof = Proof()";
+const parser = createParser(library.toJSONSchema());
+
+const hasProof = (n: unknown): boolean =>
+  Array.isArray(n) ? n.some(hasProof)
+    : !!n && typeof n === "object" &&
+      ((n as { type?: string; typeName?: string }).type === "element" && (n as { typeName?: string }).typeName === "Proof" ||
+        Object.values(n as object).some(hasProof));
+
+/**
+ * Savant's finished layout, or null to keep the fixed one. It must parse completely (no truncation, no reference
+ * left undefined), and the Proof must be reachable from root: if Savant left it out or orphaned it, it is added.
+ */
+export function acceptLayout(code: string): string | null {
+  const ok = (c: string) => {
+    const r = parser.parse(c);
+    return r.root && !r.meta.incomplete && !r.meta.unresolved.length && !r.meta.errors.length ? r : null;
+  };
+  const r = ok(code);
+  if (!r) return null;
+  if (hasProof(r.root)) return code;
+  // Proof goes last in root's list: "root = Answer([a, b])" -> "root = Answer([a, b, __proof])".
+  const withProof = code.replace(/^(\s*root\s*=\s*Answer\(\s*\[.*?)\s*\]\s*\)\s*$/m, (_, head: string) =>
+    `${head}${/\[\s*$/.test(head) ? "" : ", "}__proof])`) + "\n__proof = Proof()";
+  const r2 = ok(withProof);
+  return r2 && hasProof(r2.root) ? withProof : null;
+}
 
 export function GeneratedAnswer({ facts, onAsk, onDate }: { facts: Facts; onAsk: (q: string) => void; onDate: (d: string) => void }) {
   const [code, setCode] = useState("");
@@ -236,9 +260,10 @@ export function GeneratedAnswer({ facts, onAsk, onDate }: { facts: Facts; onAsk:
           if (ctl.signal.aborted) return;
           if (done) break;
           acc += value;
-          setCode(acc.replace(/^```\w*\n?|```$/gm, ""));
         }
-        if (!/root\s*=\s*Answer\(/.test(acc)) setFailed(true);
+        const layout = acceptLayout(acc.replace(/^```\w*\n?|```$/gm, ""));
+        if (layout) setCode(layout);
+        else setFailed(true);
       } catch {
         if (ctl.signal.aborted) return;
         setFailed(true);
@@ -252,19 +277,16 @@ export function GeneratedAnswer({ facts, onAsk, onDate }: { facts: Facts; onAsk:
     () => ({ facts, onAsk, onDate, hide: (k) => setHidden((h) => (h.has(k) ? h : new Set(h).add(k))) }),
     [facts, onAsk, onDate],
   );
-  // While streaming, render complete statements only: a half-written line ("5 19…") would fail the number
-  // check and be counted as hidden, and a half-written root line is a parse error.
-  // OpenUI also holds back the last statement while streaming, so render only once a statement follows the
-  // root line (Savant may write root last: then nothing shows until the stream ends).
-  const partial = code.slice(0, code.lastIndexOf("\n") + 1);
-  const lines = partial.split("\n").filter((l) => l.trim());
-  const rootAt = lines.findIndex((l) => /^\s*root\s*=/.test(l));
-  const ready = rootAt >= 0 && rootAt < lines.length - 1;
-  const response = failed ? fallbackLayout(facts) : streaming ? (ready ? partial : "") : withProof(code);
+  // The fixed layout shows at once (a recorded answer is instant); Savant's layout replaces it when complete.
+  const generated = !streaming && !failed;
+  const response = generated ? code : fallbackLayout(facts);
 
   return (
     <AnswerCtx.Provider value={ctx}>
-      {response && <Renderer response={response} library={library} isStreaming={streaming && !failed} />}
+      {streaming && <p className="composing" role="status">{facts.lang === "fr" ? "Savant compose la présentation…" : "Savant is laying out the answer…"}</p>}
+      <div className="layout" key={generated ? "generated" : "fixed"} data-generated={generated}>
+        <Renderer response={response} library={library} isStreaming={false} />
+      </div>
       {hidden.size > 0 && <GuardNote lang={facts.lang} hidden={hidden.size} />}
     </AnswerCtx.Provider>
   );
