@@ -5,6 +5,7 @@ import { CityTour } from "./cities";
 import { Mascot, Pen, QuestionIcon, Send, type Expression, type Gaze, type Topic } from "./illustrations";
 import { confirmed, post, ResponseCard, type Answer, type Comparison } from "./response";
 import { undated } from "@/lib/asof/undated";
+import { LiveAsk } from "./live";
 
 type State = { phase: "idle" } | { phase: "reading" } | Answer | Comparison | { phase: "error"; message: string };
 type Request = { question: string; date: string } |
@@ -217,6 +218,14 @@ export function Stage({ country, catalog, getCatalog }: {
           onDate={d => {
             if (state.phase === "answer") ask({ question: undated(state.facts.question), date: d });
           }} />}
+        {state.phase === "answer" && country === "us" && state.facts.date >= "2025-01-01" && (
+          <section className="sinceThen" aria-label="Since then">
+            <h3>Since then</h3>
+            <LiveAsk key={state.facts.date} country="United States of America" asOf={state.facts.date}
+              intro="The last annual U.S. Code edition is 2024. An agent can fetch the official text as of this date through Monid and Savant reads it."
+              questions={[undated(state.facts.question)]} />
+          </section>
+        )}
       </div>
     </section>
   );
