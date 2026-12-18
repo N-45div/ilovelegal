@@ -8,6 +8,7 @@ import { Stage } from "./stage";
 import { Globe } from "./globe";
 import { LiveAsk, LivePage } from "./live";
 import { Proof } from "./proof";
+import { AuditSection } from "./audit";
 
 export type Catalog = {
   country: Country;
@@ -126,7 +127,10 @@ function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) 
               questions={["What is the standard rate of GST?", "What is the income-tax rate for a domestic company?", "What is the basic exemption limit under the new tax regime?"]} />
           </section>
         </> : !failed ?
-          <Stage country={tab} catalog={catalog} getCatalog={() => pending.current!} /> :
+          <>
+            <Stage country={tab} catalog={catalog} getCatalog={() => pending.current!} />
+            {tab === "us" && <AuditSection />}
+          </> :
           <section className="flow loading">
             <h2>We couldn’t load the law for {theme.countryName}.</h2>
             <button className="back" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Try again</button>
