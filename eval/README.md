@@ -21,8 +21,13 @@ README). A `qid` names the article and the date asked, for example `R3-WS-1519A-
 | heldout | 99/100 (99%) | 94% | 95% | 99% | 98 | **0** | 2 |
 | fresh | 100/100 (100%) | 100% | 97% | 98% | 99 | **0** | 1 |
 
-"Strict" is the paper's check: the value equals the gold value within the benchmark's tolerance. Across the three
-sets, 403 answers were verified and none of them is wrong; 6 were flagged for a human.
+"Strict" is the paper's check: the answer cites the article **and** states the gold value within the
+benchmark's tolerance. Across the three sets, 403 answers passed the site's evidence checks, and all 403 also
+pass the strict check; 6 were flagged for a human. A flagged answer shows both readings, and "final" scores that
+combined text, so a flagged answer can still count as right under "final".
+
+The two sets we wrote reuse the benchmark's question templates with other dates (late in a version's life, and
+versions the paper never asks about): they test dates, not legal questions in general.
 
 Rescore without any model call: `npx tsx scripts/eval.ts <set> --score` (needs the local `runs/`).
 

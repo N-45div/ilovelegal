@@ -1,7 +1,7 @@
 // AsOf: ask a country's tax law as it stood on any date.
 //
 // Two Savant calls share one long prefix (every version of every section in the country's corpus: ~2.05M tokens
-// for France, ~3.3M for the US), so the second call is served from the prompt cache:
+// for France, ~2.76M for the US), so the second call is served from the prompt cache:
 //   READ    the question at the end of the full history; Savant answers directly.
 //   LOCATE  same prefix + "name the version in force on that date, quote the sentence, answer", ending in
 //           "VERSION: Vnnnn". If the named version was not in force on the date, one re-ask names the
@@ -19,7 +19,7 @@ import { normalize, parseNumbers, type Lang } from "./numbers";
 export const SYSTEM =
   "Tu es un assistant juridique fiscal. Réponds de façon précise et concise à la question, en citant l'article " +
   "applicable et la valeur chiffrée exacte. Si un extrait de texte légal est fourni, fonde ta réponse dessus.";
-const SYSTEM_EN =
+export const SYSTEM_EN =
   "You are a tax law assistant. Answer the question precisely and concisely, citing the applicable section and the " +
   "exact figure. If statutory text is provided, base your answer on it.";
 
@@ -243,7 +243,7 @@ export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
   const user = historyPrefix(iso) + T.question + q;
 
   const opts = { retries: input.retries, cacheKey: cacheKey(iso), deadline: input.deadline };
-  // Two reads of a corpus over ~2.7M tokens exceed SubQ's 5.5M tokens-per-minute limit together (the US: 3.3M):
+  // Two reads of a corpus over ~2.7M tokens exceed SubQ's 5.5M tokens-per-minute limit together (the US: 2.76M each, 5.52M for the pair):
   // run them one after the other, LOCATE first. France (2.05M) keeps both in parallel, as measured.
   const big = user.length / 3.65 > 2_700_000;
   const [r, l0] = big
