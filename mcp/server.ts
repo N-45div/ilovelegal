@@ -1,5 +1,5 @@
 #!/usr/bin/env -S npx tsx
-// MCP server for ilovelegal.dev: lets a coding agent (Claude Code, Cursor, any MCP client) ask tax law as it stood
+// MCP server for ilovelegal.dev: lets a coding agent (Claude Code, Grok Build, any MCP client) ask tax law as it stood
 // on a date, compare two dates of one article, and ask any other country live. It calls the site's public API,
 // so it needs no keys; set ILOVELEGAL_URL to point it at a local `npm run dev` instead.
 //   claude mcp add ilovelegal -- npx tsx /path/to/ilovelegal/mcp/server.ts

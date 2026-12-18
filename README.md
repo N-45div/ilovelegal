@@ -132,8 +132,8 @@ edition: a 2025 law (P.L. 119-21) changed several of these rules afterwards. Re-
 ## From a coding agent (MCP)
 
 [`mcp/`](mcp/README.md) is an MCP server over the site's public API, no keys needed: `list_articles`,
-`ask_law_as_of`, `what_changed`, `audit_sunsets` and `ask_live_country`, for Claude Code, Cursor or any MCP
-client (`claude mcp add ilovelegal -- npx tsx /path/to/mcp/server.ts`).
+`ask_law_as_of`, `what_changed`, `audit_sunsets` and `ask_live_country`, for Claude Code, Grok Build (formerly Cursor)
+or any MCP client (`claude mcp add ilovelegal -- npx tsx /path/to/mcp/server.ts`).
 
 ## Every other country: a live agent with Monid tools
 

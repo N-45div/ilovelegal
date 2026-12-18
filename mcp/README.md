@@ -1,6 +1,6 @@
 # ilovelegal MCP server
 
-Gives a coding agent (Claude Code, Cursor, any MCP client) five tools backed by ilovelegal.dev's public API.
+Gives a coding agent (Claude Code, Grok Build, any MCP client) five tools backed by ilovelegal.dev's public API.
 No keys needed: SubQ Savant and the Monid tools run on the site.
 
 | Tool | What it does |
@@ -14,6 +14,16 @@ No keys needed: SubQ Savant and the Monid tools run on the site.
 ```bash
 cd mcp && npm install
 claude mcp add ilovelegal -- npx tsx "$PWD/server.ts"
+```
+
+In Grok Build (formerly Cursor), add this to `~/.cursor/mcp.json`; the file kept its old name:
+
+```json
+{
+  "mcpServers": {
+    "ilovelegal": { "command": "npx", "args": ["tsx", "/path/to/ilovelegal/mcp/server.ts"] }
+  }
+}
 ```
 
 Set `ILOVELEGAL_URL=http://localhost:3000` to use a local `npm run dev` instead of the site. Answers are
