@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { LiveEvent, LiveResult, Step } from "@/lib/live/agent";
 import { CAPITALS, citySkyline } from "./globe-sky";
 import { Logo } from "./cities";
+import { Proof } from "./proof";
 
 const GENERIC = [
   "What is the standard VAT or sales tax rate?",
@@ -137,6 +138,7 @@ export function LivePage({ country }: { country: string }) {
       <div className="liveHero">
         <header className="globeHead">
           <a className="brand" href="#" aria-label="ilovelegal home: the globe"><Logo /><span>ilovelegal<span>.dev</span></span></a>
+          <nav aria-label="Results"><Proof /></nav>
         </header>
         <div className="liveTitle">
           <div className="liveKicker">Live · agent with Monid tools</div>
