@@ -28,11 +28,33 @@ article** that differ by one number. Long-context research finds that this kind 
 length, is what makes long-context reading fail
 ([arXiv:2611.04169](https://arxiv.org/abs/2611.04169)).
 
-Here is how the two approaches compare:
-- **Chunking + retrieval**: has to pick the right version *before* the model reads it. Retrieval over the
-  current text only scores 2.7% on this benchmark.
+Here is how the approaches compare on the benchmark's dated questions:
+- **Retrieval over today's text** (the paper's static RAG): 2.7%. It never sees the version that applied.
+- **A date-aware retriever** (the paper's proprietary system): 98.3%. It works, with an index of every version,
+  its dates and a routing step built for this corpus.
 - **ilovelegal.dev**: Savant sees every version side by side with its validity dates, so the model does the
-  choosing. A 2–3M-token prompt doesn't fit in most models' windows; Savant reads it in about 1–1.5 minutes.
+  choosing: 98.6% through the pipeline, with no index. A 2–3M-token prompt doesn't fit in most models' windows;
+  Savant reads it in about 1–1.5 minutes.
+
+### Why read everything when the versions have dates?
+
+When the section and the date are known, a database lookup is enough, and we use one ourselves: code checks
+that the version Savant names was in force on the date. A filter for one date cannot answer the questions
+around it:
+
+- **Which provision?** The question names a subject ("the child tax credit"), not a section; Savant finds the
+  section without a separate retrieval step choosing for it.
+- **What changed, and when?** Comparing two dates, or asking since when a value applies, needs every version
+  in between, not one.
+- **What was written to run out?** The [whole-code audit](#whole-code-audit-what-was-written-to-run-out) reads
+  all 444 US versions in one request and lists every rule with an end date, including ones a text search for
+  the date misses or cannot explain.
+- **One context for every task.** Questions, comparisons and the audit share the same cached prefix: one US
+  question is 5,521,184 prompt tokens, 5,520,896 of them from cache.
+
+We have not shown that reading everything beats every date-aware retrieval system: on this benchmark it
+matches the best published one without building an index. And a checked quote shows where an answer comes
+from; it does not make the answer legal advice.
 
 ## How it works
 
@@ -77,6 +99,41 @@ counts aside); the generated layout
 - **Yearly snapshots are not exact dates.** A US edition shows the Code in early January, so a date in year Y
   is confirmed only by the edition of year Y. GovInfo has no 2025 edition of Title 26 yet, so later dates are
   flagged as not confirmed ([`staleOn`](src/lib/asof/corpus.ts)).
+
+## Whole-code audit: what was written to run out
+
+A question about one date needs one version. This one needs all of them: **one Savant read of all 444 versions
+of the 29 US sections** (1994–2024 editions; 2,760,742 prompt tokens, 2,760,704 served from the same cache as
+ordinary questions; 470 s) lists every rule written to apply only for a limited period: sunsets and temporary
+overrides. Code then checks each finding with no model:
+
+- the quote is copied word for word, in order, from the version Savant names;
+- that version belongs to the section named;
+- every year of the stated period is in the quote itself;
+
+and works out from the text which versions, and so which editions, print it.
+
+Result (saved in `data/demo/audit-us.json`, shown on the US page and by the MCP tool `audit_sunsets`):
+**30 findings, 28 with their quote checked, in 18 sections**. Among them: the 2018–2025 child tax credit and
+its 2021-only override to $3,000/$3,600 (§ 24), the personal exemption set to zero while still counting as
+allowed for other rules (§ 151), the $10,000 SALT cap (§ 164), bonus depreciation phasing down from 100%
+(§ 168), and the 2021–2025 premium tax credit table (§ 36B). The two findings whose quotes did not match
+(§ 1, § 55) are shown as not confirmed.
+
+For comparison, a plain text search for "after December 31, 2025" or "before January 1, 2026" finds 13
+sections. It misses the 7 sections where Savant found time-limited rules with other dates or wording (§ 25D,
+§ 30D, § 32, § 45, § 223, § 402, § 1202), and it cannot say what any rule does.
+
+Limits: the audit covers the 29 sections in the corpus, not the whole Code, and the list may be incomplete. The
+quotes are checked; Savant's one-line reading of each rule is not. It shows what was scheduled as of the 2024
+edition: a 2025 law (P.L. 119-21) changed several of these rules afterwards. Re-run with
+`npx tsx scripts/audit.ts` (one ~2.76M-token read), or re-check the saved answer with `--check`.
+
+## From a coding agent (MCP)
+
+[`mcp/`](mcp/README.md) is an MCP server over the site's public API, no keys needed: `list_articles`,
+`ask_law_as_of`, `what_changed`, `audit_sunsets` and `ask_live_country`, for Claude Code, Cursor or any MCP
+client (`claude mcp add ilovelegal -- npx tsx /path/to/mcp/server.ts`).
 
 ## Every other country: a live agent with Monid tools
 
