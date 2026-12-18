@@ -25,6 +25,7 @@ const out = EXAMPLES.map((e) => ({ ...e, cid: "", template: "", records: [] as R
 for (const set of ["paper_r3", "heldout", "fresh"]) {
   const qs: Q[] = JSON.parse(readFileSync(`bench/${set}.json`, "utf8"));
   const byQ = new Map(qs.map((q) => [q.qid, q]));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- eval run lines, read as they were written
   const latest = new Map<string, any>();
   for (const line of readFileSync(`eval/runs/${set}.jsonl`, "utf8").split("\n").filter(Boolean)) {
     const r = JSON.parse(line);
