@@ -6,7 +6,7 @@ import type { Country } from "./answer-parts.types";
 import { Logo, Sky, Skyline, THEMES, type Tab } from "./cities";
 import { Stage } from "./stage";
 import { Globe } from "./globe";
-import { LivePage } from "./live";
+import { LiveAsk, LivePage } from "./live";
 
 export type Catalog = {
   country: Country;
@@ -116,7 +116,14 @@ function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) 
         <Skyline tab={tab} />
       </div>
       <main>
-        {india ? <IndiaReview /> : !failed ?
+        {india ? <>
+          <IndiaReview />
+          <section className="indiaLive" aria-label="Ask India's law live">
+            <h2>Meanwhile, ask live</h2>
+            <LiveAsk country="India" intro="An agent fetches today's official text (India Code and other government sources) through Monid, and Savant reads all of it. Today's text only, not a dated history."
+              questions={["What is the standard rate of GST?", "What is the income-tax rate for a domestic company?", "What is the basic exemption limit under the new tax regime?"]} />
+          </section>
+        </> : !failed ?
           <Stage country={tab} catalog={catalog} getCatalog={() => pending.current!} /> :
           <section className="flow loading">
             <h2>We couldn’t load the law for {theme.countryName}.</h2>

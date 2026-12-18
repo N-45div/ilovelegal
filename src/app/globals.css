@@ -838,3 +838,4 @@ button, select, input, textarea { font: inherit; }
   .liveForm { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { .liveSteps li, .liveCard { animation: none; } .liveSteps li::before { animation: none; } }
+.indiaLive { margin-top: 28px; padding: 22px 24px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 2px 0 #E7D8C8; display: grid; gap: 12px; }
