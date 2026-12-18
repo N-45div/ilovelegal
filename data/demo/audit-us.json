@@ -1,0 +1,602 @@
+{
+ "country": "us",
+ "ranAt": "2026-12-18T12:53:46.197Z",
+ "versions": 444,
+ "sections": 29,
+ "findings": [
+  {
+   "section": "24",
+   "label": "V0038",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, this section shall be applied as provided in paragraphs (2) through (7).",
+   "effect": "While it applies, the child tax credit is $2,000 per qualifying child with a $500 other-dependent credit, a $400,000 joint threshold, and related rules; after 2025 those modifications expire and the prior rules return.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0036",
+    "V0037",
+    "V0038"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0038",
+   "applies": "taxable years beginning after December 31, 2020, and before January 1, 2022",
+   "quote": "In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022— … Subsection (h)(2) shall not apply and subsection (a) shall be applied by substituting \"$3,000 ($3,600 in the case of a qualifying child who has not attained age 6 as of the close of the calendar year in which the taxable year of the taxpayer begins)\" for \"$1,000\".",
+   "effect": "For 2021 only, the credit is made refundable, 17-year-olds can qualify, and the amount is raised to $3,000 ($3,600 for young children) subject to a modified phaseout; the special rules do not apply after 2021.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0038"
+   ],
+   "editions": "2021–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "25D",
+   "label": "V0422",
+   "applies": "property placed in service after December 31, 2016, and before January 1, 2035, with percentages varying by period",
+   "quote": "For purposes of subsection (a), the applicable percentage shall be— (1) in the case of property placed in service after December 31, 2016, and before January 1, 2020, 30 percent, … (3) in the case of property placed in service after December 31, 2021, and before January 1, 2033, 30 percent, (4) in the case of property placed in service after December 31, 2032, and before January 1, 2034, 26 percent, and (5) in the case of property placed in service after December 31, 2033, and before January 1, 2035, 22 percent.",
+   "effect": "The residential clean energy credit is 30 percent for most years through 2032 and then drops to 26 and 22 percent in 2033 and 2034; the section terminates after 2034.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0422"
+   ],
+   "editions": "2022–2024",
+   "ends": 2035,
+   "status": "verified"
+  },
+  {
+   "section": "25D",
+   "label": "V0422",
+   "applies": "property placed in service after December 31, 2034",
+   "quote": "The credit allowed under this section shall not apply to property placed in service after December 31, 2034.",
+   "effect": "No residential clean energy credit is allowed after 2034.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0422"
+   ],
+   "editions": "2022–2024",
+   "ends": 2035,
+   "status": "verified"
+  },
+  {
+   "section": "30D",
+   "label": "V0435",
+   "applies": "vehicles placed in service after December 31, 2032",
+   "quote": "No credit shall be allowed under this section with respect to any vehicle placed in service after December 31, 2032.",
+   "effect": "The clean vehicle credit is unavailable for vehicles placed in service after 2032.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0434",
+    "V0435"
+   ],
+   "editions": "2022–2024",
+   "status": "verified"
+  },
+  {
+   "section": "32",
+   "label": "V0060",
+   "applies": "taxable years beginning after December 31, 2020, and before January 1, 2022",
+   "quote": "In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022— … The table contained in subsection (b)(1) shall be applied by substituting \"15.3\" for \"7.65\" each place it appears therein.",
+   "effect": "For 2021 only, childless workers can be as young as 18, 19, or 24 depending on status, the age-65 cap is removed, and the credit and phaseout percentages are 15.3 percent; the special rules end after 2021.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0060"
+   ],
+   "editions": "2021–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "36B",
+   "label": "V0442",
+   "applies": "taxable years beginning after December 31, 2020, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026— (I) clause (ii) shall not apply for purposes of adjusting premium percentages under this subparagraph, and (II) the following table shall be applied in lieu of the table contained in clause (i):",
+   "effect": "While it applies, the premium-tax-credit applicable percentages are the temporarily reduced table (0 to 8.5 percent, with no 400 percent cliff); the ordinary indexed table applies afterward.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0442"
+   ],
+   "editions": "2022–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "36B",
+   "label": "V0442",
+   "applies": "taxable years beginning after December 31, 2020, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026, subparagraph (A) shall be applied without regard to \"but does not exceed 400 percent\".",
+   "effect": "For those years the premium tax credit is not limited to taxpayers below 400 percent of the poverty line; the 400 percent upper limit returns after 2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0442"
+   ],
+   "editions": "2022–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "36B",
+   "label": "V0442",
+   "applies": "taxable years beginning in 2020",
+   "quote": "In the case of any taxable year beginning in 2020, for any taxpayer who files for such taxable year an income tax return reconciling any advance payment of the credit under this section, the Secretary shall treat subparagraph (A) as not applying.",
+   "effect": "For 2020, taxpayers who reconcile advance premium tax credit payments are not subject to the excess-advance-payment increase; the rule does not apply in other years.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0441",
+    "V0442"
+   ],
+   "editions": "2021–2024",
+   "status": "verified"
+  },
+  {
+   "section": "36B",
+   "label": "V0442",
+   "applies": "weeks beginning during 2021 (for the taxable year in which those weeks begin)",
+   "quote": "For purposes of this section, in the case of a taxpayer who has received, or has been approved to receive, unemployment compensation for any week beginning during 2021, for the taxable year in which such week begins— (A) such taxpayer shall be treated as an applicable taxpayer, and (B) there shall not be taken into account any household income of the taxpayer in excess of 133 percent of the poverty line for a family of the size involved.",
+   "effect": "For 2021, recipients of unemployment compensation are treated as eligible for the premium tax credit and their household income is capped at 133 percent of the poverty line; the rule has no effect in other years.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0441",
+    "V0442"
+   ],
+   "editions": "2021–2024",
+   "status": "verified"
+  },
+  {
+   "section": "45",
+   "label": "V0080",
+   "applies": "wind facilities placed in service before January 1, 2022",
+   "quote": "In the case of any facility using wind to produce electricity which is placed in service before January 1, 2022, the amount of the credit determined under subsection (a) (determined after the application of paragraphs (1), (2), and (3) and without regard to this paragraph) shall be reduced by—",
+   "effect": "For those wind facilities the credit is cut by 20, 40, 60, or 40 percent depending on when construction began; after 2021 this paragraph no longer applies by its terms.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0080"
+   ],
+   "editions": "2022–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "63",
+   "label": "V0119",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— … Paragraph (2) shall be applied— (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and (ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).",
+   "effect": "While it applies, the basic standard deduction is $18,000 for heads of household and $12,000 for others (before inflation), with special inflation rules; after 2025 the prior amounts and inflation rules return.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0117",
+    "V0118",
+    "V0119"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "151",
+   "label": "V0147",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) Exemption amount The term \"exemption amount\" means zero.",
+   "effect": "For those years the personal exemption is zero, though it is still treated as allowed for other provisions; after 2025 the exemption amount is determined under the ordinary rules.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0147"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "163",
+   "label": "V0168",
+   "applies": "amounts paid or accrued after December 31, 2021, or allocable to periods after that date",
+   "quote": "Clause (i) shall not apply to amounts— (I) paid or accrued after December 31, 2021, or (II) properly allocable to any period after such date.",
+   "effect": "Mortgage insurance premiums stop being treated as qualified residence interest after 2021, and the clause has no further effect for later periods.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0168"
+   ],
+   "editions": "2020–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "163",
+   "label": "V0168",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of taxable years beginning after December 31, 2017, and before January 1, 2026— (I) Disallowance of home equity indebtedness interest Subparagraph (A)(ii) shall not apply. (II) Limitation on acquisition indebtedness Subparagraph (B)(ii) shall be applied by substituting \"$750,000 ($375,000\" for \"$1,000,000 ($500,000\".",
+   "effect": "While it applies, home-equity interest is disallowed and the acquisition-indebtedness cap is $750,000 ($375,000 married separate), with a binding-contract transition; after 2025 those limitations expire.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0165",
+    "V0166",
+    "V0167",
+    "V0168"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "163",
+   "label": "V0168",
+   "applies": "taxable years beginning in 2019 or 2020",
+   "quote": "Except as provided in clause (ii) or (iii), in the case of any taxable year beginning in 2019 or 2020, paragraph (1)(B) shall be applied by substituting \"50 percent\" for \"30 percent\".",
+   "effect": "For 2019 and 2020 the business-interest deduction limit is 50 percent of adjusted taxable income instead of 30 percent, with special partnership and election rules; the 30 percent rule applies afterward.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0168"
+   ],
+   "editions": "2020–2024",
+   "status": "verified"
+  },
+  {
+   "section": "163",
+   "label": "V0168",
+   "applies": "taxable years beginning before January 1, 2022",
+   "quote": "in the case of taxable years beginning before January 1, 2022, any deduction allowable for depreciation, amortization, or depletion",
+   "effect": "For those years depreciation, amortization, and depletion are added back in computing adjusted taxable income for the business-interest limit; for later years they are not added back.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0165",
+    "V0166",
+    "V0167",
+    "V0168"
+   ],
+   "editions": "2017–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "164",
+   "label": "V0182",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of an individual and a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) foreign real property taxes shall not be taken into account under subsection (a)(1), and (B) the aggregate amount of taxes taken into account under paragraphs (1), (2), and (3) of subsection (a) and paragraph (5) of this subsection for any taxable year shall not exceed $10,000 ($5,000 in the case of a married individual filing a separate return).",
+   "effect": "For those years the itemized deduction for state and local taxes is capped at $10,000 ($5,000 separate) and foreign real property taxes are excluded; after 2025 the cap and exclusion expire.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0181",
+    "V0182"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "168",
+   "label": "V0207",
+   "applies": "qualified property placed in service after September 27, 2017, and before January 1, 2027, with percentages varying by year",
+   "quote": "Except as otherwise provided in this paragraph, the term \"applicable percentage\" means— (i) in the case of property placed in service after September 27, 2017, and before January 1, 2023, 100 percent, … (v) in the case of property placed in service after December 31, 2025, and before January 1, 2027, 20 percent.",
+   "effect": "The bonus depreciation allowance is 100 percent for property placed in service through 2022 and then phases down to 80, 60, 40, and 20 percent for 2023 through 2026; no bonus percentage applies after 2026.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0202",
+    "V0203",
+    "V0204",
+    "V0205",
+    "V0206",
+    "V0207"
+   ],
+   "editions": "2017–2024",
+   "ends": 2027,
+   "status": "verified"
+  },
+  {
+   "section": "168",
+   "label": "V0207",
+   "applies": "property placed in service after December 31, 2021",
+   "quote": "This subsection shall not apply to property placed in service after December 31, 2021.",
+   "effect": "The accelerated recovery periods for qualified Indian reservation property are unavailable for property placed in service after 2021.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0205",
+    "V0206",
+    "V0207"
+   ],
+   "editions": "2020–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "170",
+   "label": "V0233",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of any contribution of cash to an organization described in subparagraph (A), the total amount of such contributions which may be taken into account under subsection (a) for any taxable year beginning after December 31, 2017, and before January 1, 2026, shall not exceed 60 percent of the taxpayer's contribution base for such year.",
+   "effect": "During those years the percentage limit for cash contributions to public charities is 60 percent instead of 50 percent; the 50 percent limit returns after 2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0229",
+    "V0230",
+    "V0231",
+    "V0232",
+    "V0233"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "170",
+   "label": "V0233",
+   "applies": "taxable years beginning in 2021",
+   "quote": "In the case of any taxable year beginning in 2021, if the individual does not elect to itemize deductions for such taxable year, the deduction under this section shall be equal to the deduction, not in excess of $300 ($600 in the case of a joint return), which would be determined under this section if the only charitable contributions taken into account in determining such deduction were contributions made in cash during such taxable year…",
+   "effect": "For 2021 non-itemizers may deduct up to $300 ($600 joint) of cash charitable contributions; the deduction is not available for other years.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0231",
+    "V0232",
+    "V0233"
+   ],
+   "editions": "2020–2024",
+   "status": "verified"
+  },
+  {
+   "section": "199A",
+   "label": "V0444",
+   "applies": "taxable years beginning after December 31, 2025",
+   "quote": "This section shall not apply to taxable years beginning after December 31, 2025.",
+   "effect": "The qualified business income deduction is unavailable after 2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0443",
+    "V0444"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "223",
+   "label": "V0291",
+   "applies": "months beginning after March 31, 2022, and before January 1, 2023; and plan years beginning on or before December 31, 2021, or after December 31, 2022, and before January 1, 2025",
+   "quote": "In the case of— (i) months beginning after March 31, 2022, and before January 1, 2023, and (ii) plan years beginning on or before December 31, 2021, or after December 31, 2022, and before January 1, 2025, a plan shall not fail to be treated as a high deductible health plan by reason of failing to have a deductible for telehealth and other remote care services.",
+   "effect": "During those periods a high-deductible health plan may cover telehealth and remote care without a deductible and still qualify for HSAs; the safe harbor does not apply outside those periods.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0291"
+   ],
+   "editions": "2022–2024",
+   "ends": 2023,
+   "status": "verified"
+  },
+  {
+   "section": "402",
+   "label": "V0313",
+   "applies": "distributions during 2020",
+   "quote": "If all or any portion of a distribution during 2020 is treated as an eligible rollover distribution but would not be so treated if the minimum distribution requirements under section 401(a)(9) had applied during 2020, such distribution shall not be treated as an eligible rollover distribution for purposes of section 401(a)(31) or 3405(c) or subsection (f) of this section.",
+   "effect": "For 2020 only, amounts that would not be eligible rollover distributions if the 2020 minimum distribution rules had applied are not treated as eligible rollover distributions for those provisions.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0311",
+    "V0312",
+    "V0313"
+   ],
+   "editions": "2020–2024",
+   "status": "verified"
+  },
+  {
+   "section": "529",
+   "label": "V0357",
+   "applies": "transfers before January 1, 2026",
+   "quote": "Subparagraph (A) shall not apply to that portion of any distribution which, within 60 days of such distribution, is transferred— … (III) before January 1, 2026, to an ABLE account (as defined in section 529A(e)(6)) of the designated beneficiary or a member of the family of the designated beneficiary.",
+   "effect": "A 529 distribution rolled over to an ABLE account within 60 days is not taxable, subject to the ABLE contribution limit, but only for transfers before 2026.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0353",
+    "V0354",
+    "V0355",
+    "V0356",
+    "V0357"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "1202",
+   "label": "V0369",
+   "applies": "qualified small business stock acquired after the enactment date and on or before the enactment date of the Creating Small Business Jobs Act of 2010",
+   "quote": "In the case of qualified small business stock acquired after the date of the enactment of this paragraph and on or before the date of the enactment of the Creating Small Business Jobs Act of 2010— (A) paragraph (1) shall be applied by substituting \"75 percent\" for \"50 percent\", and (B) paragraph (2) shall not apply.",
+   "effect": "Stock acquired in that window gets a 75 percent exclusion instead of 50 percent and is not eligible for the empowerment-zone 60 percent exclusion; stock acquired outside the window is governed by the other paragraphs.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0363",
+    "V0364",
+    "V0365",
+    "V0366",
+    "V0367",
+    "V0368",
+    "V0369"
+   ],
+   "editions": "2010–2024",
+   "status": "verified"
+  },
+  {
+   "section": "2010",
+   "label": "V0382",
+   "applies": "estates of decedents dying or gifts made after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of estates of decedents dying or gifts made after December 31, 2017, and before January 1, 2026, subparagraph (A) shall be applied by substituting \"$10,000,000\" for \"$5,000,000\".",
+   "effect": "The basic exclusion amount is doubled to $10,000,000 (inflation-adjusted) for those estates and gifts; after 2025 it reverts to $5,000,000 (inflation-adjusted).",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0382"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "1",
+   "label": "V0019",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, this section shall be applied as provided in paragraphs (2) through (6).",
+   "effect": "While it applies, subsection (i) is disregarded and the special rate tables and capital-gain rules in paragraphs (2) through (6) replace the ordinary rules; after 2025 the ordinary rules of section 1 apply again.",
+   "checks": {
+    "quoteInVersion": false,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [],
+   "editions": "",
+   "ends": 2026,
+   "status": "flagged"
+  },
+  {
+   "section": "55",
+   "label": "V0103",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of any taxable year beginning after December 31, 2017, and before January 1, 2026, paragraph (1) shall be applied…",
+   "effect": "While it applies, the AMT exemption is $109,400 for joint filers and $70,300 for others and the exemption phaseout starts at $1,000,000 (with inflation); after 2025 those substitutions expire.",
+   "checks": {
+    "quoteInVersion": false,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [],
+   "editions": "",
+   "ends": 2026,
+   "status": "flagged"
+  }
+ ],
+ "textSearch": {
+  "phrase": "\"after December 31, 2025\" or \"before January 1, 2026\"",
+  "sections": [
+   "1",
+   "24",
+   "36B",
+   "55",
+   "63",
+   "151",
+   "163",
+   "164",
+   "168",
+   "170",
+   "199A",
+   "529",
+   "2010"
+  ]
+ },
+ "seconds": 469.568,
+ "usage": {
+  "promptTokens": 2760742,
+  "cachedTokens": 2760704,
+  "completionTokens": 31400
+ },
+ "raw": "FINDING\nSECTION: 1\nVERSION: V0019\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, this section shall be applied as provided in paragraphs (2) through (6).\"\nEFFECT: While it applies, subsection (i) is disregarded and the special rate tables and capital-gain rules in paragraphs (2) through (6) replace the ordinary rules; after 2025 the ordinary rules of section 1 apply again.\n\nFINDING\nSECTION: 24\nVERSION: V0038\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, this section shall be applied as provided in paragraphs (2) through (7).\"\nEFFECT: While it applies, the child tax credit is $2,000 per qualifying child with a $500 other-dependent credit, a $400,000 joint threshold, and related rules; after 2025 those modifications expire and the prior rules return.\n\nFINDING\nSECTION: 24\nVERSION: V0038\nAPPLIES: taxable years beginning after December 31, 2020, and before January 1, 2022\nQUOTE: \"In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022— … Subsection (h)(2) shall not apply and subsection (a) shall be applied by substituting \"$3,000 ($3,600 in the case of a qualifying child who has not attained age 6 as of the close of the calendar year in which the taxable year of the taxpayer begins)\" for \"$1,000\".\"\nEFFECT: For 2021 only, the credit is made refundable, 17-year-olds can qualify, and the amount is raised to $3,000 ($3,600 for young children) subject to a modified phaseout; the special rules do not apply after 2021.\n\nFINDING\nSECTION: 32\nVERSION: V0060\nAPPLIES: taxable years beginning after December 31, 2020, and before January 1, 2022\nQUOTE: \"In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022— … The table contained in subsection (b)(1) shall be applied by substituting \"15.3\" for \"7.65\" each place it appears therein.\"\nEFFECT: For 2021 only, childless workers can be as young as 18, 19, or 24 depending on status, the age-65 cap is removed, and the credit and phaseout percentages are 15.3 percent; the special rules end after 2021.\n\nFINDING\nSECTION: 45\nVERSION: V0080\nAPPLIES: wind facilities placed in service before January 1, 2022\nQUOTE: \"In the case of any facility using wind to produce electricity which is placed in service before January 1, 2022, the amount of the credit determined under subsection (a) (determined after the application of paragraphs (1), (2), and (3) and without regard to this paragraph) shall be reduced by—\"\nEFFECT: For those wind facilities the credit is cut by 20, 40, 60, or 40 percent depending on when construction began; after 2021 this paragraph no longer applies by its terms.\n\nFINDING\nSECTION: 55\nVERSION: V0103\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of any taxable year beginning after December 31, 2017, and before January 1, 2026, paragraph (1) shall be applied…\"\nEFFECT: While it applies, the AMT exemption is $109,400 for joint filers and $70,300 for others and the exemption phaseout starts at $1,000,000 (with inflation); after 2025 those substitutions expire.\n\nFINDING\nSECTION: 63\nVERSION: V0119\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— … Paragraph (2) shall be applied— (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and (ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).\"\nEFFECT: While it applies, the basic standard deduction is $18,000 for heads of household and $12,000 for others (before inflation), with special inflation rules; after 2025 the prior amounts and inflation rules return.\n\nFINDING\nSECTION: 151\nVERSION: V0147\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) Exemption amount The term \"exemption amount\" means zero.\"\nEFFECT: For those years the personal exemption is zero, though it is still treated as allowed for other provisions; after 2025 the exemption amount is determined under the ordinary rules.\n\nFINDING\nSECTION: 163\nVERSION: V0168\nAPPLIES: amounts paid or accrued after December 31, 2021, or allocable to periods after that date\nQUOTE: \"Clause (i) shall not apply to amounts— (I) paid or accrued after December 31, 2021, or (II) properly allocable to any period after such date.\"\nEFFECT: Mortgage insurance premiums stop being treated as qualified residence interest after 2021, and the clause has no further effect for later periods.\n\nFINDING\nSECTION: 163\nVERSION: V0168\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of taxable years beginning after December 31, 2017, and before January 1, 2026— (I) Disallowance of home equity indebtedness interest Subparagraph (A)(ii) shall not apply. (II) Limitation on acquisition indebtedness Subparagraph (B)(ii) shall be applied by substituting \"$750,000 ($375,000\" for \"$1,000,000 ($500,000\".\"\nEFFECT: While it applies, home-equity interest is disallowed and the acquisition-indebtedness cap is $750,000 ($375,000 married separate), with a binding-contract transition; after 2025 those limitations expire.\n\nFINDING\nSECTION: 163\nVERSION: V0168\nAPPLIES: taxable years beginning in 2019 or 2020\nQUOTE: \"Except as provided in clause (ii) or (iii), in the case of any taxable year beginning in 2019 or 2020, paragraph (1)(B) shall be applied by substituting \"50 percent\" for \"30 percent\".\"\nEFFECT: For 2019 and 2020 the business-interest deduction limit is 50 percent of adjusted taxable income instead of 30 percent, with special partnership and election rules; the 30 percent rule applies afterward.\n\nFINDING\nSECTION: 163\nVERSION: V0168\nAPPLIES: taxable years beginning before January 1, 2022\nQUOTE: \"in the case of taxable years beginning before January 1, 2022, any deduction allowable for depreciation, amortization, or depletion\"\nEFFECT: For those years depreciation, amortization, and depletion are added back in computing adjusted taxable income for the business-interest limit; for later years they are not added back.\n\nFINDING\nSECTION: 164\nVERSION: V0182\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of an individual and a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) foreign real property taxes shall not be taken into account under subsection (a)(1), and (B) the aggregate amount of taxes taken into account under paragraphs (1), (2), and (3) of subsection (a) and paragraph (5) of this subsection for any taxable year shall not exceed $10,000 ($5,000 in the case of a married individual filing a separate return).\"\nEFFECT: For those years the itemized deduction for state and local taxes is capped at $10,000 ($5,000 separate) and foreign real property taxes are excluded; after 2025 the cap and exclusion expire.\n\nFINDING\nSECTION: 168\nVERSION: V0207\nAPPLIES: qualified property placed in service after September 27, 2017, and before January 1, 2027, with percentages varying by year\nQUOTE: \"Except as otherwise provided in this paragraph, the term \"applicable percentage\" means— (i) in the case of property placed in service after September 27, 2017, and before January 1, 2023, 100 percent, … (v) in the case of property placed in service after December 31, 2025, and before January 1, 2027, 20 percent.\"\nEFFECT: The bonus depreciation allowance is 100 percent for property placed in service through 2022 and then phases down to 80, 60, 40, and 20 percent for 2023 through 2026; no bonus percentage applies after 2026.\n\nFINDING\nSECTION: 168\nVERSION: V0207\nAPPLIES: property placed in service after December 31, 2021\nQUOTE: \"This subsection shall not apply to property placed in service after December 31, 2021.\"\nEFFECT: The accelerated recovery periods for qualified Indian reservation property are unavailable for property placed in service after 2021.\n\nFINDING\nSECTION: 170\nVERSION: V0233\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of any contribution of cash to an organization described in subparagraph (A), the total amount of such contributions which may be taken into account under subsection (a) for any taxable year beginning after December 31, 2017, and before January 1, 2026, shall not exceed 60 percent of the taxpayer's contribution base for such year.\"\nEFFECT: During those years the percentage limit for cash contributions to public charities is 60 percent instead of 50 percent; the 50 percent limit returns after 2025.\n\nFINDING\nSECTION: 170\nVERSION: V0233\nAPPLIES: taxable years beginning in 2021\nQUOTE: \"In the case of any taxable year beginning in 2021, if the individual does not elect to itemize deductions for such taxable year, the deduction under this section shall be equal to the deduction, not in excess of $300 ($600 in the case of a joint return), which would be determined under this section if the only charitable contributions taken into account in determining such deduction were contributions made in cash during such taxable year…\"\nEFFECT: For 2021 non-itemizers may deduct up to $300 ($600 joint) of cash charitable contributions; the deduction is not available for other years.\n\nFINDING\nSECTION: 199A\nVERSION: V0444\nAPPLIES: taxable years beginning after December 31, 2025\nQUOTE: \"This section shall not apply to taxable years beginning after December 31, 2025.\"\nEFFECT: The qualified business income deduction is unavailable after 2025.\n\nFINDING\nSECTION: 2010\nVERSION: V0382\nAPPLIES: estates of decedents dying or gifts made after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of estates of decedents dying or gifts made after December 31, 2017, and before January 1, 2026, subparagraph (A) shall be applied by substituting \"$10,000,000\" for \"$5,000,000\".\"\nEFFECT: The basic exclusion amount is doubled to $10,000,000 (inflation-adjusted) for those estates and gifts; after 2025 it reverts to $5,000,000 (inflation-adjusted).\n\nFINDING\nSECTION: 25D\nVERSION: V0422\nAPPLIES: property placed in service after December 31, 2016, and before January 1, 2035, with percentages varying by period\nQUOTE: \"For purposes of subsection (a), the applicable percentage shall be— (1) in the case of property placed in service after December 31, 2016, and before January 1, 2020, 30 percent, … (3) in the case of property placed in service after December 31, 2021, and before January 1, 2033, 30 percent, (4) in the case of property placed in service after December 31, 2032, and before January 1, 2034, 26 percent, and (5) in the case of property placed in service after December 31, 2033, and before January 1, 2035, 22 percent.\"\nEFFECT: The residential clean energy credit is 30 percent for most years through 2032 and then drops to 26 and 22 percent in 2033 and 2034; the section terminates after 2034.\n\nFINDING\nSECTION: 25D\nVERSION: V0422\nAPPLIES: property placed in service after December 31, 2034\nQUOTE: \"The credit allowed under this section shall not apply to property placed in service after December 31, 2034.\"\nEFFECT: No residential clean energy credit is allowed after 2034.\n\nFINDING\nSECTION: 30D\nVERSION: V0435\nAPPLIES: vehicles placed in service after December 31, 2032\nQUOTE: \"No credit shall be allowed under this section with respect to any vehicle placed in service after December 31, 2032.\"\nEFFECT: The clean vehicle credit is unavailable for vehicles placed in service after 2032.\n\nFINDING\nSECTION: 223\nVERSION: V0291\nAPPLIES: months beginning after March 31, 2022, and before January 1, 2023; and plan years beginning on or before December 31, 2021, or after December 31, 2022, and before January 1, 2025\nQUOTE: \"In the case of— (i) months beginning after March 31, 2022, and before January 1, 2023, and (ii) plan years beginning on or before December 31, 2021, or after December 31, 2022, and before January 1, 2025, a plan shall not fail to be treated as a high deductible health plan by reason of failing to have a deductible for telehealth and other remote care services.\"\nEFFECT: During those periods a high-deductible health plan may cover telehealth and remote care without a deductible and still qualify for HSAs; the safe harbor does not apply outside those periods.\n\nFINDING\nSECTION: 402\nVERSION: V0313\nAPPLIES: distributions during 2020\nQUOTE: \"If all or any portion of a distribution during 2020 is treated as an eligible rollover distribution but would not be so treated if the minimum distribution requirements under section 401(a)(9) had applied during 2020, such distribution shall not be treated as an eligible rollover distribution for purposes of section 401(a)(31) or 3405(c) or subsection (f) of this section.\"\nEFFECT: For 2020 only, amounts that would not be eligible rollover distributions if the 2020 minimum distribution rules had applied are not treated as eligible rollover distributions for those provisions.\n\nFINDING\nSECTION: 529\nVERSION: V0357\nAPPLIES: transfers before January 1, 2026\nQUOTE: \"Subparagraph (A) shall not apply to that portion of any distribution which, within 60 days of such distribution, is transferred— … (III) before January 1, 2026, to an ABLE account (as defined in section 529A(e)(6)) of the designated beneficiary or a member of the family of the designated beneficiary.\"\nEFFECT: A 529 distribution rolled over to an ABLE account within 60 days is not taxable, subject to the ABLE contribution limit, but only for transfers before 2026.\n\nFINDING\nSECTION: 1202\nVERSION: V0369\nAPPLIES: qualified small business stock acquired after the enactment date and on or before the enactment date of the Creating Small Business Jobs Act of 2010\nQUOTE: \"In the case of qualified small business stock acquired after the date of the enactment of this paragraph and on or before the date of the enactment of the Creating Small Business Jobs Act of 2010— (A) paragraph (1) shall be applied by substituting \"75 percent\" for \"50 percent\", and (B) paragraph (2) shall not apply.\"\nEFFECT: Stock acquired in that window gets a 75 percent exclusion instead of 50 percent and is not eligible for the empowerment-zone 60 percent exclusion; stock acquired outside the window is governed by the other paragraphs.\n\nFINDING\nSECTION: 36B\nVERSION: V0442\nAPPLIES: taxable years beginning after December 31, 2020, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026— (I) clause (ii) shall not apply for purposes of adjusting premium percentages under this subparagraph, and (II) the following table shall be applied in lieu of the table contained in clause (i):\"\nEFFECT: While it applies, the premium-tax-credit applicable percentages are the temporarily reduced table (0 to 8.5 percent, with no 400 percent cliff); the ordinary indexed table applies afterward.\n\nFINDING\nSECTION: 36B\nVERSION: V0442\nAPPLIES: taxable years beginning after December 31, 2020, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026, subparagraph (A) shall be applied without regard to \"but does not exceed 400 percent\".\"\nEFFECT: For those years the premium tax credit is not limited to taxpayers below 400 percent of the poverty line; the 400 percent upper limit returns after 2025.\n\nFINDING\nSECTION: 36B\nVERSION: V0442\nAPPLIES: taxable years beginning in 2020\nQUOTE: \"In the case of any taxable year beginning in 2020, for any taxpayer who files for such taxable year an income tax return reconciling any advance payment of the credit under this section, the Secretary shall treat subparagraph (A) as not applying.\"\nEFFECT: For 2020, taxpayers who reconcile advance premium tax credit payments are not subject to the excess-advance-payment increase; the rule does not apply in other years.\n\nFINDING\nSECTION: 36B\nVERSION: V0442\nAPPLIES: weeks beginning during 2021 (for the taxable year in which those weeks begin)\nQUOTE: \"For purposes of this section, in the case of a taxpayer who has received, or has been approved to receive, unemployment compensation for any week beginning during 2021, for the taxable year in which such week begins— (A) such taxpayer shall be treated as an applicable taxpayer, and (B) there shall not be taken into account any household income of the taxpayer in excess of 133 percent of the poverty line for a family of the size involved.\"\nEFFECT: For 2021, recipients of unemployment compensation are treated as eligible for the premium tax credit and their household income is capped at 133 percent of the poverty line; the rule has no effect in other years."
+}
