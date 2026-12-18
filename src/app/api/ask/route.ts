@@ -50,7 +50,7 @@ export async function POST(req: Request) {
   if (scopeOf(question, iso).outOfScope) return Response.json({ error: M.outOfScope(articles(iso).length) }, { status: 422 });
   if (!body.live) {
     const saved = savedAnswer(iso, date, question);
-    if (saved) return Response.json({ source: "recorded", recordedFor: date, question, result: saved, facts: factsFor(saved, question, date) });
+    if (saved) return Response.json({ source: "recorded", recordedFor: saved.recordedFor, question, result: saved.result, facts: factsFor(saved.result, question, date) });
   }
   if (!hasSavantKey()) return Response.json({ error: M.noKey }, { status: 503 });
   if (!allowLive(visitorOf(req))) return Response.json({ error: M.busy }, { status: 429 });

@@ -25,12 +25,14 @@ function sameVersion(s: Saved, date: string): boolean {
   return !!cid && inForceVersionOf(cid, date, "fr") === v.label;
 }
 
-export function savedAnswer(country: Iso, date: string, question: string): AsOfResult | null {
+/** The saved run for this question and date (or a date with the same French version in force), and its own date. */
+export function savedAnswer(country: Iso, date: string, question: string): { result: AsOfResult; recordedFor: string } | null {
   const same = allSaved().filter((x) => x.country === country && keyOf(x.question) === keyOf(question));
   const s = same.find((x) => x.date === date) ?? same.find((x) => sameVersion(x, date));
   if (!s) return null;
   const r = s.result;
-  return r.version ? { ...r, version: { ...r.version, text: corpus(country).bodies[r.version.label] ?? "" } } : r;
+  const result = r.version ? { ...r, version: { ...r.version, text: corpus(country).bodies[r.version.label] ?? "" } } : r;
+  return { result, recordedFor: s.date };
 }
 
 /** For scripts: the record to append, without the version text. */
