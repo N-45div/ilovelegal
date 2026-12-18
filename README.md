@@ -3,16 +3,20 @@
 > *"What was the farm-loss threshold in article 156 of the French tax code on 3 August 2005?"*
 
 Tax law is rewritten constantly. Article 156 of the French Code général des impôts has **75 versions**, and
-each one has different numbers. To get the right answer you need the **one version in force on that date**,
+most of them change at least one number. To get the right answer you need the **one version in force on that date**,
 not today's, and not the one from the year before.
 
-Asked from memory, frontier models get this right **1–3%** of the time. The published fix is a proprietary,
+Asked from memory, models get this right about **3%** of the time (the benchmark paper's pooled result over
+eleven models). The published fix is a proprietary,
 date-aware retrieval system.
 
-**ilovelegal.dev does it with one read.** [SubQ Savant](https://subq.ai) gets **every version of every article
-in the corpus at once**: 1,051 versions spanning 1979–2026, about **2.05M tokens**, in a single request. It
-answers, and then a deterministic check either **verifies** the answer against the exact version in force on
-that date or **flags** it for a human.
+**ilovelegal.dev does it without retrieval.** [SubQ Savant](https://subq.ai) gets **every version of every
+article in the corpus at once**: for France, 1,051 versions spanning 1950–2026, about **2.05M tokens**, in a
+single request. It reads the whole corpus twice, in two complementary ways, and then a deterministic check
+either **verifies** the answer against the exact version in force on that date or **flags** it for a human.
+
+The same works for the **United States**: 29 sections of 26 U.S.C. as printed in every annual U.S. Code edition
+from 1994 to 2024 (GovInfo has no 2004 edition; 444 versions, about **2.8M tokens** per request).
 
 ## Why this needs Savant's 4M-token window
 
@@ -22,10 +26,10 @@ length, is what makes long-context reading fail
 ([arXiv:2611.04169](https://arxiv.org/abs/2611.04169)).
 
 Here is how the two approaches compare:
-- **Chunking + retrieval**: has to pick the right version *before* the model reads it. Keyword search scores
-  2.7% on this benchmark.
+- **Chunking + retrieval**: has to pick the right version *before* the model reads it. Retrieval over the
+  current text only scores 2.7% on this benchmark.
 - **ilovelegal.dev**: Savant sees every version side by side with its validity dates, so the model does the
-  choosing. A ~2M-token prompt doesn't fit in most models' windows; Savant reads it in about 25–80 s.
+  choosing. A 2–3M-token prompt doesn't fit in most models' windows; Savant reads it in about 1–1.5 minutes.
 
 ## How it works
 
@@ -43,8 +47,33 @@ prefix (cached) └─ LOCATE: full history + question + "name the version  ─�
                  ✅ verified + exact source version   or   ⚠️ flagged: both readings shown
 ```
 
-Both calls share the same prefix, so the second is served from Savant's prompt cache. Code:
+Both calls share the same prefix, so they are served from Savant's prompt cache. Code:
 [`src/lib/asof/pipeline.ts`](src/lib/asof/pipeline.ts).
+
+## How the project uses Savant
+
+Every model call in the app goes to **SubQ Savant 1.4** through the SubQ API
+([`src/lib/asof/savant.ts`](src/lib/asof/savant.ts)):
+
+| Step | What Savant gets | Size per call |
+|---|---|---|
+| **READ** and **LOCATE** (each question) | the whole corpus of one country, every version with its dates, plus the question | ~2.05M tokens (France), ~2.8M (US) |
+| **What changed** between two dates | the whole corpus, asked to list each change as version labels with verbatim before/after excerpts | same |
+| **Layout** of the answer | only the checked facts (no corpus); it writes [OpenUI Lang](https://github.com/thesysdev/openui), rendered with our components | a few thousand tokens |
+
+- **Prompt caching.** The corpus is a fixed prefix sent with a `prompt_cache_key` per country, so reads after the
+  first are usually served from cache (a cold start is not). Measured on a saved US run: **5,521,184 prompt tokens, 5,520,896 of them cached**
+  (two calls of ~2.76M); on a French run, 4,109,823 prompt tokens, 4,109,568 cached.
+- **Rate limits.** Two US reads together would exceed SubQ's tokens-per-minute limit, so for corpora over ~2.7M
+  tokens the pipeline runs LOCATE then READ one after the other; France runs both in parallel.
+- **Nothing Savant says is trusted as is.** The value must appear in the text of the version that was in force on
+  the date; a change summary is shown only if its numbers are in the quoted excerpts (dates, the section number and small
+counts aside); the generated layout
+  can only place components, and a line whose numbers are not in the checked facts is hidden
+  ([`src/lib/present`](src/lib/present), [`src/app/ui/generated-answer.tsx`](src/app/ui/generated-answer.tsx)).
+- **Yearly snapshots are not exact dates.** A US edition shows the Code in early January, so a date in year Y
+  is confirmed only by the edition of year Y. GovInfo has no 2025 edition of Title 26 yet, so later dates are
+  flagged as not confirmed ([`staleOn`](src/lib/asof/corpus.ts)).
 
 ## Results
 
@@ -59,10 +88,20 @@ paper's own strict check (article cited **and** exact value).
 | Gold version handed to the model "C-oracle" (paper) | 99.1% |
 | Savant from memory | 1.0% |
 | Savant, gold version handed over | 99.5% |
-| **Savant, all 1,051 versions in one prompt, no retrieval** | **98.1%** |
+| **Savant, all 1,051 versions in one prompt, no retrieval** (one READ call) | **98.1%** |
 
-Results through the shipped pipeline, including verified/flagged rates on our held-out and fresh question sets, are
-in [`eval/README.md`](eval/README.md).
+Through the shipped pipeline (READ + LOCATE + checks), on the paper's questions and on two sets we wrote:
+
+| Set | Questions | Strict accuracy | Verified | **Wrong among verified** | Flagged for review |
+|---|---:|---:|---:|---:|---:|
+| Paper R3 | 209 | 98.6% | 206 | **0** | 3 |
+| Held-out | 100 | 99.0% | 98 | **0** | 2 |
+| Fresh | 100 | 100% | 99 | **0** | 1 |
+
+Across 409 questions, **no verified answer failed the paper's strict check** (article cited and target value
+present, within the benchmark's tolerance); the 6 the checks could not confirm were shown as
+"needs review" with both readings. (The single-call figure above and the pipeline figures come from different
+runs.) The benchmark files are rebuilt locally and not redistributed (see below).
 
 ## Run it
 
@@ -70,7 +109,8 @@ in [`eval/README.md`](eval/README.md).
 npm install
 cp .env.example .env.local   # add SUBQ_API_KEY from console.subq.ai
 npm run dev                  # http://localhost:3000 — corpora load from the agent (Cloudflare D1)
-npx tsx scripts/ask.ts us 2019-01-01 "How much was the child tax credit per child?"   # one live answer
+npx tsx --env-file=.env.local scripts/ask.ts us 2019-01-01 "How much was the child tax credit per child?"
+npx tsx --env-file=.env.local scripts/record_changes.ts us 24 2003-01-01 2004-01-01   # record a "what changed" run
 
 # Benchmark (France): rebuild the questions locally, then run or rescore
 npm run data:fetch        # FiscalQA Pro at a pinned commit (checksum-verified)
@@ -92,4 +132,6 @@ npm run eval -- fresh        # or paper_r3 / heldout
 - Code: MIT. `scripts/fiscal_numbers.py` and `src/lib/asof/numbers.ts` port FiscalQA Pro's MIT-licensed
   number normalization.
 
-Not legal advice. Coverage is limited to the 33 French articles and 29 US sections in the corpora.
+**Not legal or tax advice.** Answers are AI-generated (SubQ Savant) and checked by code against the source
+text; the app says so on every answer. Coverage is limited to the 33 French articles and 29 US sections in the
+corpora.
