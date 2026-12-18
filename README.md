@@ -78,6 +78,33 @@ counts aside); the generated layout
   is confirmed only by the edition of year Y. GovInfo has no 2025 edition of Title 26 yet, so later dates are
   flagged as not confirmed ([`staleOn`](src/lib/asof/corpus.ts)).
 
+## Every other country: a live agent with Monid tools
+
+France and the US have dated corpora. Every other country on the globe gets **Ask live**: an agent that reaches
+the official text through [Monid](https://monid.ai), one API for many paid data tools, and has Savant read all of it.
+Code: [`src/lib/live/agent.ts`](src/lib/live/agent.ts), streamed step by step by [`/api/live`](src/app/api/live/route.ts).
+
+| Step | Tool (through Monid) | What it does |
+|---|---|---|
+| Discover | `POST /v1/discover` | asks Monid which tools can reach the country's official legal text |
+| Find | `parallel /search` (any country) or `vaquill /us/statutes/search` (US) | finds the official page; government and official legal databases are preferred |
+| Fetch | `context.dev /web/scrape/markdown` or `vaquill /us/statutes/section/{act_id}/body` | fetches the whole page or section, not snippets |
+| Read | SubQ Savant | reads the whole fetched text (Germany's income-tax act: 1.16M characters, 351k tokens, 21 s) and answers with a verbatim quote |
+| Check | code, no model | the quote is word for word in the fetched text, the answer's figure is in the quote, the source is official |
+
+Measured runs (18 Dec 2026), all verified: Germany's tax-free allowance €12,348 (gesetze-im-internet.de),
+Japan's consumption tax 7.8% (e-Gov; the law writes 百分の七・八), the UK's VAT rate 20 per cent
+(legislation.gov.uk), Brazil's corporate rate 15% (planalto.gov.br; the law writes *quinze por cento*). Tool cost
+per answer: $0.003; Savant time 4–21 s.
+
+**US "Since then".** The last annual U.S. Code edition is 2024. For a US date from 2025 on, the answer offers a live
+check: the agent fetches 26 U.S.C. § 24 from the statutes index, which reports the current text took effect on
+4 July 2025 (P.L. 119-21) and reads "$2,200" for "$1,000". When the index holds no text for the date asked, the card
+says the text took effect after it instead of presenting it as the law on that date.
+
+Live answers read **today's text** (or the US section as the index holds it), not a history of dated versions, and
+the card says so. Answers are cached for six hours; `MONID_DAILY_USD` caps tool spending per instance (default $3).
+
 ## Results
 
 Benchmark: **FiscalQA Pro**, the dated ("R3") questions: 209 questions over 33 articles. Scoring uses the
@@ -110,7 +137,7 @@ runs.) The benchmark files are rebuilt locally and not redistributed (see below)
 
 ```bash
 npm install
-cp .env.example .env.local   # add SUBQ_API_KEY from console.subq.ai
+cp .env.example .env.local   # add SUBQ_API_KEY from console.subq.ai (and MONID_API_KEY for live answers)
 npm run dev                  # http://localhost:3000 — corpora load from the agent (Cloudflare D1)
 npx tsx --env-file=.env.local scripts/ask.ts us 2019-01-01 "How much was the child tax credit per child?"
 npx tsx --env-file=.env.local scripts/record_changes.ts us 24 2003-01-01 2004-01-01   # record a "what changed" run
