@@ -190,6 +190,12 @@ present, within the benchmark's tolerance); the 6 the checks could not confirm w
 "needs review" with both readings. (The single-call figure above and the pipeline figures come from different
 runs.) The benchmark files are rebuilt locally and not redistributed (see below).
 
+**What the checks do not catch.** They confirm the value and the version, not every claim around them. Asked
+whether the US child tax credit "was the same in every year since 2018", the READ answer said yes, $2,000,
+and was verified on that value, while LOCATE, reading the same corpus, answered correctly that 2021 was
+$3,000 ($3,600 under age 6) under § 24(i). We did not save that answer as an example; the whole-code audit
+above lists the 2021 override with its quote.
+
 ## Run it
 
 ```bash
