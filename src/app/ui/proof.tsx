@@ -34,6 +34,7 @@ export function Proof() {
           <ul>
             <li><b>409 questions</b> across the paper&rsquo;s set and two of ours: <b>403 verified, none of them wrong</b>; 6 flagged for a human, with both readings shown.</li>
             <li><b>One US question = 5,521,184 prompt tokens</b>, 5,520,896 served from Savant&rsquo;s cache: two reads of every version of 29 sections, 1994&ndash;2024.</li>
+            <li><b>One read of all 444 US versions</b> listed the rules written to run out: 28 with their quote checked word for word, in 18 sections, 7 of which a text search for the 2025/2026 dates misses (US page, &ldquo;What was scheduled to run out&rdquo;).</li>
             <li><b>Why read everything when a date filter exists?</b> A filter needs to know the article first; the paper&rsquo;s date-aware retriever gets 98.3% that way. Reading every version lets one prompt pick the article, compare its neighbours that differ by one number, and say what changed between any two dates, while code still checks the dates.</li>
           </ul>
           <p className="proofLinks">
