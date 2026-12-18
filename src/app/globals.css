@@ -839,3 +839,19 @@ button, select, input, textarea { font: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .liveSteps li, .liveCard { animation: none; } .liveSteps li::before { animation: none; } }
 .indiaLive { margin-top: 28px; padding: 22px 24px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 2px 0 #E7D8C8; display: grid; gap: 12px; }
+.proofPill, .globeHead nav .proofPill, #countries .proofPill { min-height: 42px; padding: 0 16px; border: 2px solid #F2C14E; border-radius: 999px; background: #12304AE6; color: #FFFFFF; font: 600 15px var(--font-sans), system-ui, sans-serif; cursor: pointer; }
+#countries .proofPill { min-height: 0; padding: 8px 14px; }
+.proofDialog { margin: auto; max-height: calc(100dvh - 32px); overflow: auto; max-width: 640px; width: calc(100% - 32px); padding: 0; border: 0; border-radius: 24px; background: #FFFBF4; color: #12304A; box-shadow: 0 24px 60px #12304A55; }
+.proofDialog::backdrop { background: #12304A88; }
+.proofBody { padding: 28px 30px; display: grid; gap: 14px; font: 400 15px/1.5 var(--font-sans), system-ui, sans-serif; }
+.proofBody h2 { margin: 0; font: 700 26px var(--font-display, var(--font-sans)), system-ui, sans-serif; }
+.proofBody p, .proofBody ul { margin: 0; }
+.proofBody ul { padding-left: 18px; display: grid; gap: 8px; }
+.proofBody table { width: 100%; border-collapse: collapse; }
+.proofBody td { padding: 7px 4px; border-bottom: 1px solid #E7D8C8; }
+.proofBody td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.proofBody tr.ours td { background: #FFF1C9; font-weight: 700; }
+.proofLinks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.proofLinks a { color: #1F5C99; font-weight: 600; }
+.proofClose { justify-self: end; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #12304A; color: #FFFFFF; font: 600 15px var(--font-sans), system-ui, sans-serif; cursor: pointer; }
+@media (max-width: 760px) { .proofPill { font-size: 13px; padding: 0 12px; } .globeHead nav .proofPill { display: none; } }

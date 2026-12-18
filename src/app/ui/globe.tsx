@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { CAPITALS, citySkyline, type Shape } from "./globe-sky";
 import { Logo, type Tab } from "./cities";
+import { Proof } from "./proof";
 
 type Geometry = { type: "Polygon"; coordinates: number[][][] } | { type: "MultiPolygon"; coordinates: number[][][][] };
 type Outline = { id: string; name: string; g: Geometry };
@@ -228,6 +229,7 @@ export function Globe({ from, onEnter }: { from?: string; onEnter: (tab: Tab) =>
           {QUICK.map(([name, label]) => (
             <button key={name} type="button" aria-pressed={sel === name} onClick={() => (landed && sel === name ? onEnter(COUNTRIES[name].tab) : fly(name))}>{label}</button>
           ))}
+          <Proof />
         </nav>
       </header>
 

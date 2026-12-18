@@ -7,6 +7,7 @@ import { Logo, Sky, Skyline, THEMES, type Tab } from "./cities";
 import { Stage } from "./stage";
 import { Globe } from "./globe";
 import { LiveAsk, LivePage } from "./live";
+import { Proof } from "./proof";
 
 export type Catalog = {
   country: Country;
@@ -89,6 +90,7 @@ function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) 
                   {THEMES[key].countryName}<span> · {key === "us" ? "Washington" : THEMES[key].city}</span>
                 </button>
               ))}
+              <Proof />
             </nav>
           </header>
           <div className="heroText">
