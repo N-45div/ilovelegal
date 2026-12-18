@@ -6,6 +6,7 @@ import type { Country } from "./answer-parts.types";
 import { Logo, Sky, Skyline, THEMES, type Tab } from "./cities";
 import { Stage } from "./stage";
 import { Globe } from "./globe";
+import { LivePage } from "./live";
 
 export type Catalog = {
   country: Country;
@@ -140,18 +141,25 @@ const subscribe = (onChange: () => void) => {
   return () => window.removeEventListener("hashchange", onChange);
 };
 const tabOfHash = (): Tab | null => TABS.find((t) => window.location.hash === `#${t}`) ?? null;
+/** #live/<Country>: a live agent answer for a country without a dated corpus. */
+const liveOfHash = (): string | null => {
+  const m = window.location.hash.match(/^#live\/(.+)$/);
+  try { return m ? decodeURIComponent(m[1]) : null; } catch { return null; }
+};
 
 export default function AsOfApp() {
   const tab = useSyncExternalStore(subscribe, tabOfHash, () => null);
+  const live = useSyncExternalStore(subscribe, liveOfHash, () => null);
   const restoreFocus = useRef(false);
-  const last = useRef<Tab | undefined>(undefined);
+  const last = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (tab) last.current = tab;
+    if (tab || live) last.current = tab ?? live ?? undefined;
     if (restoreFocus.current) {
       document.querySelector<HTMLButtonElement>('#countries [aria-pressed="true"]')?.focus({ preventScroll: true });
       restoreFocus.current = false;
     } else window.scrollTo(0, 0);
-  }, [tab]);
+  }, [tab, live]);
+  if (live) return <LivePage key={live} country={live} />;
   // eslint-disable-next-line react-hooks/refs -- read once, for where the globe starts
   if (!tab) return <Globe from={last.current} onEnter={(next) => { window.location.hash = next; }} />;
   return <CountryPage key={tab} tab={tab} select={next => {

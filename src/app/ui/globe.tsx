@@ -51,9 +51,9 @@ const NARROW = "(max-width: 760px)";
 const onResize = (cb: () => void) => { const m = matchMedia(NARROW); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 const pt = (q: [number, number, boolean]) => q[0].toFixed(1) + "," + q[1].toFixed(1);
 
-/** `from`: the country page the visitor came back from; the globe starts over it. */
-export function Globe({ from, onEnter }: { from?: Tab; onEnter: (tab: Tab) => void }) {
-  const start = Object.keys(COUNTRIES).find((name) => COUNTRIES[name].tab === from) ?? "France";
+/** `from`: the country page (tab, or a live country's name) the visitor came back from; the globe starts over it. */
+export function Globe({ from, onEnter }: { from?: string; onEnter: (tab: Tab) => void }) {
+  const start = Object.keys(COUNTRIES).find((name) => COUNTRIES[name].tab === from) ?? (from && CAPITALS[from] ? from : "France");
   const narrow = useSyncExternalStore(onResize, () => matchMedia(NARROW).matches, () => false);
   const [outlines, setOutlines] = useState<Outline[] | null>(null);
   const [view, setView] = useState(() => ({ lon: CAPITALS[start][1], lat: Math.max(-70, Math.min(70, CAPITALS[start][2] - 9)) }));
@@ -178,7 +178,7 @@ export function Globe({ from, onEnter }: { from?: Tab; onEnter: (tab: Tab) => vo
               fill={st === "live" ? GOLD : st === "review" ? "#B8A4F5" : on ? "#C6EDB9" : "#9BD58E"}
               stroke={on ? NAVY : "#5FA35A"} strokeWidth={on ? 2.5 : 0.7}
               onClick={() => { if (!moved.current) fly(c.name); }}>
-              <title>{c.name + (st === "live" ? " · live" : st === "review" ? " · in review" : " · fly here")}</title>
+              <title>{c.name + (st === "live" ? " · dated history" : st === "review" ? " · in review" : " · ask live")}</title>
             </path>
           );
         })}
@@ -211,10 +211,11 @@ export function Globe({ from, onEnter }: { from?: Tab; onEnter: (tab: Tab) => vo
         <div className="landCard">
           <div>
             <div className="landTitle">Landed in {capital}{CAPITALS[city] && <span> · {city}</span>}</div>
-            <div className="landLine">{here ? here.corpus : "No law here yet. France and the US are live."}</div>
+            <div className="landLine">{here ? here.corpus : "No dated corpus yet · an agent can fetch today's official text"}</div>
           </div>
           {here?.status === "live" && <button type="button" className="landGo" onClick={() => onEnter(here.tab)}>Ask {here.short} law →</button>}
           {here?.status === "review" && <button type="button" className="landReview" onClick={() => onEnter(here.tab)}>See the review →</button>}
+          {here?.status !== "live" && <button type="button" className="landGo" onClick={() => { window.location.hash = `live/${encodeURIComponent(city)}`; }}>Ask live →</button>}
         </div>
         <svg viewBox="0 0 1440 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           {sky.map((s, i) => <path key={i} d={s.d} fill={s.f} stroke={s.s} strokeWidth={s.w} strokeLinejoin="round" />)}
@@ -236,9 +237,9 @@ export function Globe({ from, onEnter }: { from?: Tab; onEnter: (tab: Tab) => vo
       </section>
 
       <div className="globeLegend">
-        <span><i style={{ background: GOLD }} />Live</span>
+        <span><i style={{ background: GOLD }} />Dated history</span>
         <span><i style={{ background: "#B8A4F5" }} />In review</span>
-        <span><i style={{ background: "#9BD58E" }} />Not yet</span>
+        <span><i style={{ background: "#9BD58E" }} />Ask live (today&rsquo;s text)</span>
         <span className="hint">· drag to spin, click to fly</span>
       </div>
       {flight && (
