@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { CatalogArticle } from "@/lib/present/facts";
 import type { Country } from "./answer-parts.types";
 import { Logo, Sky, Skyline, THEMES, type Tab } from "./cities";
 import { Stage } from "./stage";
+import { Globe } from "./globe";
 
 export type Catalog = {
   country: Country;
@@ -77,7 +78,7 @@ function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) 
         <Sky india={india} />
         <div className="heroInner">
           <header>
-            <a className="brand" href="#countries" aria-label="ilovelegal countries">
+            <a className="brand" href="#" aria-label="ilovelegal home: the globe">
               <Logo /><span>ilovelegal<span>.dev</span></span>
             </a>
             <nav id="countries" aria-label="Countries">
@@ -125,24 +126,36 @@ function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) 
           <span className="aiFoot" lang={tab === "fr" ? "fr" : "en"}>{tab === "fr"
             ? "Réponses générées par IA (SubQ Savant), contrôlées sur le texte source. Pas un conseil juridique ou fiscal."
             : "AI-generated answers (SubQ Savant), checked against the source text. Not legal or tax advice."}</span>
-          <a href="#countries">All countries ↑</a>
+          <a href="#">All countries ↑</a>
         </footer>
       </main>
     </div>
   );
 }
 
+// The page follows the URL hash: none is the globe, #fr / #us / #in a country (links can point straight at one).
+const TABS: readonly Tab[] = ["fr", "us", "in"];
+const subscribe = (onChange: () => void) => {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+};
+const tabOfHash = (): Tab | null => TABS.find((t) => window.location.hash === `#${t}`) ?? null;
+
 export default function AsOfApp() {
-  const [tab, setTab] = useState<Tab>("fr");
+  const tab = useSyncExternalStore(subscribe, tabOfHash, () => null);
   const restoreFocus = useRef(false);
+  const last = useRef<Tab | undefined>(undefined);
   useEffect(() => {
+    if (tab) last.current = tab;
     if (restoreFocus.current) {
       document.querySelector<HTMLButtonElement>('#countries [aria-pressed="true"]')?.focus({ preventScroll: true });
       restoreFocus.current = false;
-    }
+    } else window.scrollTo(0, 0);
   }, [tab]);
+  // eslint-disable-next-line react-hooks/refs -- read once, for where the globe starts
+  if (!tab) return <Globe from={last.current} onEnter={(next) => { window.location.hash = next; }} />;
   return <CountryPage key={tab} tab={tab} select={next => {
     restoreFocus.current = next !== tab;
-    setTab(next);
+    window.location.hash = next;
   }} />;
 }
