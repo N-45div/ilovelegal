@@ -48,3 +48,6 @@ __pycache__/
 
 # Corpora live in the agent (Cloudflare D1); data/corpus is only the local input to POST /import/fr.
 /data/corpus/
+
+# Raw eval runs hold gold answers and model outputs from the benchmark: kept local (see eval/README.md)
+eval/runs/
