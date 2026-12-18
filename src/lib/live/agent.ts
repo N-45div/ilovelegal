@@ -32,9 +32,19 @@ export type LiveResult = {
 export type LiveEvent = { type: "step"; step: Step } | { type: "result"; result: LiveResult } | { type: "error"; message: string };
 
 // Government and official legal databases: a source on one of these counts as official.
-const OFFICIAL = /(^|\.)(gov|gouv|gob|govt|gv|go|gc|bund|admin|europa|parliament|parl|legislation|legifrance|gesetze-im-internet|boe|normattiva|indiacode|lovdata|finlex|retsinformation|riksdagen|riigiteataja|wetten\.overheid|ris\.bka|planalto|dof|laws|legis|justice|ato|ird|sars|kra|fbr|incometax|nbr|mof|moj|hacienda|impots|elster|revenue|tax)\./i;
-const domainOf = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
-export const isOfficial = (url: string) => OFFICIAL.test(domainOf(url) + ".");
+// Official: a government suffix (legislation.gov.uk, e-gov.go.jp, planalto.gov.br, fedlex.admin.ch, a US .gov) or a
+// known official publisher of law. Only the end of the hostname counts, so "tax.example.com" is not official.
+const GOV_SUFFIX = /(?:^|\.)(?:gov|gouv|gob|govt|gv|go|gc|nic|fgov|admin|bund)\.[a-z]{2}$|(?:^|\.)gov$/i;
+const OFFICIAL_SITES = [
+  "gesetze-im-internet.de", "elster.de", "europa.eu", "parliament.uk", "boe.es", "normattiva.it", "lovdata.no", "finlex.fi",
+  "retsinformation.dk", "riksdagen.se", "riigiteataja.ee", "overheid.nl", "irishstatutebook.ie", "revenue.ie", "dre.pt",
+  "diariodarepublica.pt", "sii.cl", "canada.ca",
+];
+const domainOf = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
+export const isOfficial = (url: string) => {
+  const h = domainOf(url);
+  return !!h && (GOV_SUFFIX.test(h) || OFFICIAL_SITES.some((d) => h === d || h.endsWith(`.${d}`)));
+};
 
 // Compared without whitespace or Markdown marks: line breaks and spacing differ between a page and a quote of it
 // (Japanese and Chinese text has no spaces at all), while every other character must match.
