@@ -29,9 +29,20 @@ export type Facts = {
   multi: { text: string } | null;
 };
 
-/** French amounts are in francs before 1 January 2002. */
-export const formatFigure = (n: number, country: "fr" | "us", date: string) =>
-  country === "fr"
+/** Is `value` stated in `text` as a rate ("37 percent", "20 %") and never as money? */
+export function isRate(text: string, value: number, lang: Lang): boolean {
+  const t = normalize(text.replace(/\*\*/g, ""), lang);
+  const nums = (re: RegExp) => [...t.matchAll(re)].map((m) => Number(m[1] ?? m[2]));
+  const rates = nums(/(\d+(?:\.\d+)?)\s*(?:%|pour\s*cent\b|percent\b|per\s*cent\b)/g);
+  const money = nums(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:€|euros?\b|francs?\b|f\b|dollars?\b)/g);
+  return rates.includes(value) && !money.includes(value);
+}
+
+/** French amounts are in francs before 1 January 2002; a rate keeps its percent sign. */
+export const formatFigure = (n: number, country: "fr" | "us", date: string, rate = false) =>
+  rate
+    ? (country === "fr" ? `${n.toLocaleString("fr-FR")} %` : `${n.toLocaleString("en-US")}%`)
+    : country === "fr"
     ? `${n.toLocaleString("fr-FR").replace(/ | /g, " ")} ${date < "2002-01-01" ? "F" : "€"}`
     : `$${n.toLocaleString("en-US")}`;
 
@@ -85,7 +96,7 @@ export function buildFacts(
     stale: r.checks.stale,
     section: v && article ? { num: article.num, code: article.code, cid: article.cid } : null,
     value,
-    figure: value != null ? formatFigure(value, r.country, date) : null,
+    figure: value != null ? formatFigure(value, r.country, date, isRate(chosenText, value, lang)) : null,
     version: v ? { label: v.label, from: v.from, to: v.to, editions: v.editions, url: v.url } : null,
     quote: value != null && v ? quoteOf(v.text, value, lang) : null,
     checks: [
