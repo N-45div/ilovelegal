@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { corpus, inForceVersionOf, type Iso } from "./corpus";
 import type { AsOfResult } from "./pipeline";
+import { undated } from "./undated";
 
 export type Saved = { country: Iso; date: string; question: string; savedAt: string; result: AsOfResult };
 const FILE = path.join(process.cwd(), "data", "demo", "answers.json");
@@ -27,8 +28,12 @@ function sameVersion(s: Saved, date: string): boolean {
 
 /** The saved run for this question and date (or a date with the same French version in force), and its own date. */
 export function savedAnswer(country: Iso, date: string, question: string): { result: AsOfResult; recordedFor: string } | null {
-  const same = allSaved().filter((x) => x.country === country && keyOf(x.question) === keyOf(question));
-  const s = same.find((x) => x.date === date) ?? same.find((x) => sameVersion(x, date));
+  const mine = allSaved().filter((x) => x.country === country);
+  const same = mine.filter((x) => keyOf(x.question) === keyOf(question));
+  // After a date change the UI asks the question without its date: the saved run still serves while its version is in force.
+  const bare = keyOf(undated(question));
+  const s = same.find((x) => x.date === date) ?? same.find((x) => sameVersion(x, date))
+    ?? mine.find((x) => keyOf(undated(x.question)) === bare && sameVersion(x, date));
   if (!s) return null;
   const r = s.result;
   const result = r.version ? { ...r, version: { ...r.version, text: corpus(country).bodies[r.version.label] ?? "" } } : r;

@@ -12,7 +12,6 @@ export type Answer = {
   facts: Facts;
   source: Source;
   recordedFor?: string;
-  example?: "pylones";
 };
 export type Comparison = {
   phase: "changes";

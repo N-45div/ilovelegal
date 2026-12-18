@@ -7,7 +7,7 @@ import { confirmed, post, ResponseCard, type Answer, type Comparison } from "./r
 import { undated } from "@/lib/asof/undated";
 
 type State = { phase: "idle" } | { phase: "reading" } | Answer | Comparison | { phase: "error"; message: string };
-type Request = { question: string; date: string; example?: "pylones" } |
+type Request = { question: string; date: string } |
 { question: string; from: string; to: string; num: string };
 
 const positions = { value: "left", trend: "top", diff: "right" } as const;
@@ -38,7 +38,7 @@ function suggestion(country: Country, topic: Topic): Request {
   switch (topic) {
     case "value":
       return fr
-        ? { question, example: "pylones", date: "2021-06-12" }
+        ? { question, date: "2021-06-12" }
         : { question, date: "2019-01-01" };
     case "trend":
       return { question, date: fr ? today() : usDate };
@@ -60,10 +60,10 @@ async function run(catalog: Catalog, request: Request, signal: AbortSignal): Pro
     const versionFrom = article.versions.find(v => v.label === result.end?.label)?.from;
     return { phase: "changes", question, result, source, versionFrom };
   }
-  const { date, example } = request;
+  const { date } = request;
   const { facts, source, recordedFor } = await post<Answer>("/api/ask",
-    example ? { country, date, example } : { country, date, question }, signal);
-  return { phase: "answer", example, facts, source, recordedFor };
+    { country, date, question }, signal);
+  return { phase: "answer", facts, source, recordedFor };
 }
 
 function Reading({ country, catalog, cancel }: { country: Country; catalog?: Catalog; cancel: () => void }) {
@@ -215,7 +215,7 @@ export function Stage({ country, catalog, getCatalog }: {
             if (state.phase === "answer") ask({ question, date: state.facts.date });
           }}
           onDate={d => {
-            if (state.phase === "answer") ask({ question: undated(state.facts.question), date: d, example: state.example });
+            if (state.phase === "answer") ask({ question: undated(state.facts.question), date: d });
           }} />}
       </div>
     </section>

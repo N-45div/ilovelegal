@@ -141,5 +141,52 @@
     "completionTokens": 2189
    }
   }
+ },
+ {
+  "country": "fr",
+  "date": "2021-06-12",
+  "question": "Quelle était la taxe par pylône de plus de 350 kV le 12 juin 2021 ?",
+  "savedAt": "2026-12-18T10:27:26.514Z",
+  "result": {
+   "country": "fr",
+   "status": "verified",
+   "answer": "5 196 € par pylône de plus de 350 kV (article 1519 A CGI).\n\nSource : article 1519 A CGI, version en vigueur du 2021-06-12 au 2022-05-07 [V0882].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0882",
+    "article": "1519 A",
+    "code": "CGI",
+    "from": "2021-06-12",
+    "to": "2022-05-07",
+    "text": "",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043663098"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "5 196 € par pylône de plus de 350 kV (article 1519 A CGI).",
+    "value": 5196,
+    "seconds": 71.179
+   },
+   "locate": {
+    "text": "Pour les pylônes supportant des lignes électriques de tension supérieure à 350 kV, le montant était de **5 196 €**.\n\nLe texte applicable (article 1519 A CGI) dispose : « En 2021, le montant de cette imposition forfaitaire est fixé à 2 601 € pour les pylônes supportant des lignes électriques dont la tension est comprise entre 200 et 350 kilovolts et à 5 196 € pour les pylônes supportant des lignes électriques dont la tension est supérieure à 350 kilovolts. »\n\nVERSION: V0882",
+    "value": 5196,
+    "seconds": 20.435,
+    "picked": "V0882",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 4109817,
+    "cachedTokens": 2054784,
+    "completionTokens": 1295
+   }
+  }
  }
 ]
