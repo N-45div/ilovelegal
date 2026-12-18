@@ -18,6 +18,9 @@ either **verifies** the answer against the exact version in force on that date o
 The same works for the **United States**: 29 sections of 26 U.S.C. as printed in every annual U.S. Code edition
 from 1994 to 2024 (GovInfo has no 2004 edition; 444 versions, about **2.8M tokens** per request).
 
+The site opens on a globe: drag it, click a country, and a plane flies there. France and the United States are
+live; India's corpus is in review. Each country page (`/#fr`, `/#us`, `/#in`) is where you ask.
+
 ## Why this needs Savant's 4M-token window
 
 The hard part isn't finding the article. It's telling apart dozens of **near-identical versions of the same
@@ -129,6 +132,8 @@ npm run eval -- fresh        # or paper_r3 / heldout
   with the attribution above; `npm run data:build` rebuilds it locally for `POST /import/fr`.
 - **United States:** 26 U.S.C. from GovInfo's annual U.S. Code editions (public domain, 17 U.S.C. § 105), fetched
   and versioned by the agent.
+- **Globe outlines:** [Natural Earth](https://www.naturalearthdata.com/) 1:110m country boundaries (public domain)
+  via [world-atlas](https://github.com/topojson/world-atlas) (ISC); see `public/world/NOTICE.md`.
 - Code: MIT. `scripts/fiscal_numbers.py` and `src/lib/asof/numbers.ts` port FiscalQA Pro's MIT-licensed
   number normalization.
 
