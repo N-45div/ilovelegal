@@ -4,6 +4,7 @@ import type { Catalog } from "./asof-app";
 import { CityTour } from "./cities";
 import { Mascot, Pen, QuestionIcon, Send, type Expression, type Gaze, type Topic } from "./illustrations";
 import { confirmed, post, ResponseCard, type Answer, type Comparison } from "./response";
+import { undated } from "@/lib/asof/undated";
 
 type State = { phase: "idle" } | { phase: "reading" } | Answer | Comparison | { phase: "error"; message: string };
 type Request = { question: string; date: string; example?: "pylones" } |
@@ -214,7 +215,7 @@ export function Stage({ country, catalog, getCatalog }: {
             if (state.phase === "answer") ask({ question, date: state.facts.date });
           }}
           onDate={d => {
-            if (state.phase === "answer") ask({ question: state.facts.question, date: d, example: state.example });
+            if (state.phase === "answer") ask({ question: undated(state.facts.question), date: d, example: state.example });
           }} />}
       </div>
     </section>
