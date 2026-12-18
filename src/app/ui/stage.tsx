@@ -27,7 +27,7 @@ const questions = {
   us: {
     value: "How much was the child tax credit per child on 1 January 2019?",
     trend: "How much was the child tax credit per child on 1 January 2025, and since when?",
-    diff: "What changed between 2017 and 2018?",
+    diff: "What changed in the child tax credit between 1 January 2003 and 1 January 2004?",
   },
 };
 
@@ -44,7 +44,7 @@ function suggestion(country: Country, topic: Topic): Request {
     case "diff":
       return fr
         ? { question, num: "1519 A", from: "2020-07-25", to: "2021-06-12" }
-        : { question, num: "24", from: "2017-06-01", to: "2018-06-01" };
+        : { question, num: "24", from: "2003-01-01", to: "2004-01-01" };
   }
 }
 

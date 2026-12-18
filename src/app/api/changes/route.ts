@@ -17,8 +17,8 @@ export async function POST(req: Request) {
   if (!b.cid || !Object.values(c.versions).some((v) => v.cid === b.cid)) return Response.json({ error: M.article }, { status: 400 });
   if (!isDate(b.from) || !isDate(b.to) || b.from >= b.to) return Response.json({ error: M.dates }, { status: 400 });
 
-  if (!b.live && iso === "fr") {
-    const rec = recordedChanges(b.cid, b.from, b.to);
+  if (!b.live) {
+    const rec = recordedChanges(b.cid, b.from, b.to, iso);
     if (rec) return Response.json({ source: "recorded", result: rec });
   }
   if (!hasSavantKey()) return Response.json({ error: M.noKey }, { status: 503 });

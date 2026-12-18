@@ -1,9 +1,9 @@
-// France only for now. Recorded Savant runs served instantly for the site's examples (built by scripts/build_demo.ts and
-// scripts/record_changes.ts). A record answers another date only when the same version was in force on both
-// dates, so the text Savant read is identical; the UI says which date it was recorded for.
+// Recorded Savant runs served instantly for the site's examples: answers (France, scripts/build_demo.ts) and change
+// histories (France and the US, scripts/record_changes.ts). A record answers another date only when the same
+// version was in force on both dates, so the text Savant read is identical; the UI says it is a recorded reading.
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
-import { inForceVersionOf } from "./corpus";
+import { inForceVersionOf, type Iso } from "./corpus";
 import type { ChangesResult } from "./changes";
 
 export type RecordedAsk = {
@@ -36,9 +36,11 @@ export function recordedAnswer(exampleId: string, date: string): RecordedAsk | n
 let changes: ChangesResult[] | null = null;
 export const allChanges = () => (changes ??= load<ChangesResult[]>("changes.json", []));
 
-/** A recorded change history over exactly the same versions (same start and end version). */
-export function recordedChanges(cid: string, from: string, to: string): ChangesResult | null {
-  const a = inForceVersionOf(cid, from);
-  const b = inForceVersionOf(cid, to);
-  return allChanges().find((c) => c.article.cid === cid && c.start?.label === a && c.end?.label === b) ?? null;
+/** A recorded change history over exactly the same versions (same start and end version), France or the US. */
+export function recordedChanges(cid: string, from: string, to: string, iso: Iso = "fr"): ChangesResult | null {
+  const a = inForceVersionOf(cid, from, iso);
+  const b = inForceVersionOf(cid, to, iso);
+  if (!a || !b) return null;
+  // Served as recorded, with the dates it was recorded for (the UI marks it as a recorded reading).
+  return allChanges().find((c) => (c.country ?? "fr") === iso && c.article.cid === cid && c.start?.label === a && c.end?.label === b) ?? null;
 }

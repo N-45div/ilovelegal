@@ -1,0 +1,92 @@
+[
+ {
+  "country": "fr",
+  "article": {
+   "cid": "LEGIARTI000006306286",
+   "num": "1519 A",
+   "code": "CGI"
+  },
+  "start": {
+   "label": "V0881",
+   "date": "2020-07-25"
+  },
+  "end": {
+   "label": "V0882",
+   "date": "2021-06-12"
+  },
+  "versionsInRange": [
+   "V0881",
+   "V0882"
+  ],
+  "raw": "CHANGEMENT\nDE: V0881\nÀ: V0882\nAVANT: « En 2020, le montant de cette imposition forfaitaire est fixé à 2 543 € pour les pylônes supportant des lignes électriques dont la tension est comprise entre 200 et 350 kilovolts et à 5 080 € pour les pylônes supportant des lignes électriques dont la tension est supérieure à 350 kilovolts. »\nAPRÈS: « En 2021, le montant de cette imposition forfaitaire est fixé à 2 601 € pour les pylônes supportant des lignes électriques dont la tension est comprise entre 200 et 350 kilovolts et à 5 196 € pour les pylônes supportant des lignes électriques dont la tension est supérieure à 350 kilovolts. »\nRÉSUMÉ: Les deux montants annuels de l’imposition forfaitaire sur les pylônes sont relevés pour 2021.",
+  "seconds": 62.502,
+  "usage": {
+   "promptTokens": 2055096,
+   "cachedTokens": 0,
+   "completionTokens": 1492
+  },
+  "changes": [
+   {
+    "from": "V0881",
+    "to": "V0882",
+    "before": "En 2020, le montant de cette imposition forfaitaire est fixé à 2 543 € pour les pylônes supportant des lignes électriques dont la tension est comprise entre 200 et 350 kilovolts et à 5 080 € pour les pylônes supportant des lignes électriques dont la tension est supérieure à 350 kilovolts.",
+    "after": "En 2021, le montant de cette imposition forfaitaire est fixé à 2 601 € pour les pylônes supportant des lignes électriques dont la tension est comprise entre 200 et 350 kilovolts et à 5 196 € pour les pylônes supportant des lignes électriques dont la tension est supérieure à 350 kilovolts.",
+    "summary": "Les deux montants annuels de l’imposition forfaitaire sur les pylônes sont relevés pour 2021.",
+    "effective": "2021-06-12",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   }
+  ],
+  "uncovered": []
+ },
+ {
+  "country": "us",
+  "article": {
+   "cid": "us-24",
+   "num": "24",
+   "code": "26 U.S.C."
+  },
+  "start": {
+   "label": "V0024",
+   "date": "2003-01-01"
+  },
+  "end": {
+   "label": "V0025",
+   "date": "2004-01-01"
+  },
+  "versionsInRange": [
+   "V0024",
+   "V0025"
+  ],
+  "raw": "CHANGE\nFROM: V0024\nTO: V0025\nBEFORE: \"2001, 2002, 2003, or 2004 $ 600\"\nAFTER: \"2003 or 2004 $1,000\"\nSUMMARY: The per-child child tax credit amount for 2003 and 2004 was raised from $600 to $1,000, with the table now showing only 2003 and 2004 rather than 2001 through 2004.",
+  "seconds": 85.794,
+  "usage": {
+   "promptTokens": 2760734,
+   "cachedTokens": 2760448,
+   "completionTokens": 5583
+  },
+  "changes": [
+   {
+    "from": "V0024",
+    "to": "V0025",
+    "before": "2001, 2002, 2003, or 2004 $ 600",
+    "after": "2003 or 2004 $1,000",
+    "summary": "The per-child child tax credit amount for 2003 and 2004 was raised from $600 to $1,000, with the table now showing only 2003 and 2004 rather than 2001 through 2004.",
+    "effective": "2004-01-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   }
+  ],
+  "uncovered": []
+ }
+]
