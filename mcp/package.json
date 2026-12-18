@@ -1,0 +1,14 @@
+{
+  "name": "ilovelegal-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server for ilovelegal.dev: ask tax law as of a date, compare versions, ask any country live",
+  "type": "module",
+  "bin": { "ilovelegal-mcp": "server.ts" },
+  "scripts": { "start": "tsx server.ts" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "tsx": "^4.21.0",
+    "zod": "^4.6.7"
+  }
+}

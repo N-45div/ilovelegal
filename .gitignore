@@ -51,3 +51,4 @@ __pycache__/
 
 # Raw eval runs hold gold answers and model outputs from the benchmark: kept local (see eval/README.md)
 eval/runs/
+/mcp/node_modules
