@@ -49,7 +49,7 @@ const hit = (text: string, q: Q) => strictHit(text, q.art_pattern, q.target, q.t
 const per = rows.map((r) => {
   const q = byQ.get(r.qid)!;
   const { read, locate } = r.result;
-  const d = decide(read.text, locate.text, locate.picked, r.date);
+  const d = decide(read.text, locate.text, locate.picked, r.date, "fr", q.prompt);
   return {
     qid: r.qid, set: r.set, status: d.status, answeredBy: d.answeredBy,
     final: hit(composeAnswer(d, read.text, locate.text, locate.picked), q), read: hit(r.result.read.text, q), locate: hit(r.result.locate.text, q),

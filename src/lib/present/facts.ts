@@ -1,7 +1,7 @@
 // The facts a generated answer may show, computed from the pipeline's result and the corpus, never by a model.
 // Savant composes the layout (OpenUI Lang) from these; every figure, date and quote on screen comes from here.
 import type { AsOfResult } from "../asof/pipeline";
-import { amountsIn, normalize, parseNumbers, type Lang } from "../asof/numbers";
+import { amountsIn, normalize, parseNumbers, ratesIn, type Lang } from "../asof/numbers";
 
 export type Facts = {
   country: "fr" | "us";
@@ -33,9 +33,8 @@ export type Facts = {
 export function isRate(text: string, value: number, lang: Lang): boolean {
   const t = normalize(text.replace(/\*\*/g, ""), lang);
   const nums = (re: RegExp) => [...t.matchAll(re)].map((m) => Number(m[1] ?? m[2]));
-  const rates = nums(/(\d+(?:\.\d+)?)\s*(?:%|pour\s*cent\b|percent\b|per\s*cent\b)/g);
   const money = nums(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:€|euros?\b|francs?\b|f\b|dollars?\b)/g);
-  return rates.includes(value) && !money.includes(value);
+  return ratesIn(t, lang).includes(value) && !money.includes(value);
 }
 
 /** French amounts are in francs before 1 January 2002; a rate keeps its percent sign. */
@@ -47,9 +46,9 @@ export const formatFigure = (n: number, country: "fr" | "us", date: string, rate
     : `$${n.toLocaleString("en-US")}`;
 
 /** Find the sentence (or table row) of `text` that states `value`, split around the figure. */
-export function quoteOf(text: string, value: number, lang: Lang): Facts["quote"] {
+export function quoteOf(text: string, value: number, lang: Lang, rate = false): Facts["quote"] {
   const parts = text.split(/(?<=[.;:])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
-  const states = (s: string) => parseNumbers(normalize(s, lang)).includes(value);
+  const states = (s: string) => (rate ? ratesIn(s, lang) : parseNumbers(normalize(s, lang))).includes(value);
   const i = parts.findIndex(states);
   if (i < 0) return null;
   // A bare table cell ("$1,000") reads better with its row label before it.
@@ -62,7 +61,7 @@ export function quoteOf(text: string, value: number, lang: Lang): Facts["quote"]
   // Locate the figure as written ("5 196 €", "$1,000", "1,000") to highlight it.
   const re = /\$?\d[\d\s.,  ]*\d(?:\s?€)?|\$?\d(?:\s?€)?/g;
   for (const m of sentence.matchAll(re)) {
-    if (parseNumbers(normalize(m[0], lang)).includes(value))
+    if (parseNumbers(normalize(m[0], lang)).includes(value) && (!rate || ratesIn(sentence.slice(m.index!), lang)[0] === value))
       return { pre: sentence.slice(0, m.index), hit: m[0], post: sentence.slice(m.index! + m[0].length) };
   }
   return { pre: sentence, hit: "", post: "" };
@@ -86,7 +85,8 @@ export function buildFacts(
   const several = r.status === "verified" && new Set(money).size >= 4;
   const value = several ? null : checked;
   const v = r.version;
-  const states = (label: string) => value != null && amountsIn(bodies(label) ?? "", lang).includes(value);
+  const rate = value != null && isRate(chosenText, value, lang);
+  const states = (label: string) => value != null && (rate ? ratesIn : amountsIn)(bodies(label) ?? "", lang).includes(value);
   return {
     country: r.country,
     lang,
@@ -96,9 +96,9 @@ export function buildFacts(
     stale: r.checks.stale,
     section: v && article ? { num: article.num, code: article.code, cid: article.cid } : null,
     value,
-    figure: value != null ? formatFigure(value, r.country, date, isRate(chosenText, value, lang)) : null,
+    figure: value != null ? formatFigure(value, r.country, date, rate) : null,
     version: v ? { label: v.label, from: v.from, to: v.to, editions: v.editions, url: v.url } : null,
-    quote: value != null && v ? quoteOf(v.text, value, lang) : null,
+    quote: value != null && v ? quoteOf(v.text, value, lang, rate) : null,
     checks: [
       { key: "inForce", ok: r.checks.versionInForce },
       { key: "sameSection", ok: r.checks.sameArticle || r.answeredBy === "locate" },

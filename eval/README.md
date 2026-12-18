@@ -52,3 +52,8 @@ where both readings most often disagree.
 Rates (`37 percent`, `20 %`) are now accepted as answer values when no amount is stated (`firstValue` in
 `pipeline.ts`; amounts under 100 used to be ignored). Rescoring all 409 rows with this change gives identical
 results: no row changed.
+
+When the question asks for a rate, the value checked is now the rate, not a threshold in the same sentence ("37% on
+income over $500,000" reads as 37), and the version in force must state it as a rate: a bare "37" elsewhere in the
+text does not confirm it. The three sets contain no question whose gold value is a rate below 100, so they do not
+measure this; rescoring all 409 rows again changed none.

@@ -41,3 +41,19 @@ export function amountsIn(text: string, lang: Lang = "fr"): number[] {
     ...[...t.matchAll(/^\s*\$?(\d+(?:\.\d+)?)\.?\s*$/gm)].map((m) => Number(m[1])),
   ];
 }
+
+/** Rates a text states ("37 percent", "6,2 %", "5 p. 100"), above 0 and up to 100, in order. */
+export function ratesIn(text: string, lang: Lang = "fr"): number[] {
+  return [...normalize(text, lang).matchAll(/(\d+(?:\.\d+)?)\s*(?:%|pour\s*cent\b|per\s*cent\b|p\.\s*100\b)/g)]
+    .map((m) => Number(m[1]))
+    .filter((n) => n > 0 && n <= 100);
+}
+
+/**
+ * Does the question ask for a rate, not for an amount that mentions one ("above which income does the 37% rate apply")?
+ * The answer to a rate question often names a threshold too ("37% on income over $500,000").
+ */
+export const asksRate = (question: string): boolean =>
+  /\b(?:rates?|percent(?:age)?)\b|\btaux\b|\bpourcentage\b/i.test(question) &&
+  !/\b(?:thresholds?|amounts?|limits?|caps?|ceilings?|income|dollars?|how much)\b|\b(?:seuils?|montants?|plafonds?|limites?|combien|euros?|francs?)\b/i
+    .test(question.replace(/\bincome[\s-]+tax(?:es)?\b/gi, " "));

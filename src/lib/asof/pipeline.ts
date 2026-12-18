@@ -13,7 +13,7 @@
 // Measured on FiscalQA Pro's dated questions and our held-out sets (France): see eval/README.md.
 import { chat, type ChatResult } from "./savant";
 import { corpus, header, citesArticle, inForceOn, inForceVersionOf, numbersIn, showEnd, staleOn, type Iso } from "./corpus";
-import { normalize, parseNumbers, type Lang } from "./numbers";
+import { asksRate, normalize, parseNumbers, ratesIn, type Lang } from "./numbers";
 
 // FiscalQA Pro's system prompt, verbatim, plus one format line used in every measured run.
 export const SYSTEM =
@@ -149,10 +149,9 @@ const SECTION_REFS = new RegExp(
 const WITH_UNIT = /(\d+(?:\.\d+)?)\s*(?:€|euros?\b|eur\b|f\b|francs?\b)/g;
 const WITH_UNIT_EN = /\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*dollars?\b/g;
 // With no amount, a rate ("37 percent", "6,2 %") is the answer: rates are under 100, so they need their own rule.
-const RATE = /(\d+(?:\.\d+)?)\s*(?:%|pour\s*cent\b|percent\b|per\s*cent\b)/g;
-const rateIn = (t: string) => [...t.matchAll(RATE)].map((m) => Number(m[1])).filter((n) => n > 0 && n <= 100);
-
-export function firstValue(text: string, articleNum?: string, lang: Lang = "fr"): number | null {
+// When the question asks for a rate (`rateOnly`), only a rate counts: in "37% on income over $500,000" the answer is 37.
+export function firstValue(text: string, articleNum?: string, lang: Lang = "fr", rateOnly = false): number | null {
+  if (rateOnly) return ratesIn(text, lang)[0] ?? null;
   const skip = new Set(parseNumbers(normalize(articleNum ?? "", lang)));
   const notYear = (n: number) => !(n >= 1900 && n <= 2030);
   const ok = (n: number) => n >= 100 && notYear(n) && !skip.has(n);
@@ -160,7 +159,7 @@ export function firstValue(text: string, articleNum?: string, lang: Lang = "fr")
     const t = normalize(text.replace(ARTICLE_REFS, " "));
     const unit = [...t.matchAll(WITH_UNIT)].map((m) => Number(m[1])).filter(ok);
     if (unit.length) return unit[0];
-    const rate = rateIn(t);
+    const rate = ratesIn(t, lang);
     if (rate.length) return rate[0];
     const ns = parseNumbers(t).filter(ok);
     return ns.length ? ns[0] : null;
@@ -169,7 +168,7 @@ export function firstValue(text: string, articleNum?: string, lang: Lang = "fr")
   const t = normalize(text.replace(SECTION_REFS, " "), "en");
   const unit = [...t.matchAll(WITH_UNIT_EN)].map((m) => Number(m[1] ?? m[2])).filter((n) => n >= 100 && !skip.has(n));
   if (unit.length) return unit[0];
-  const rate = rateIn(t);
+  const rate = ratesIn(t, lang);
   if (rate.length) return rate[0];
   const ns = parseNumbers(t).filter(ok);
   return ns.length ? ns[0] : null;
@@ -181,32 +180,36 @@ const pickedLabel = (text: string) => {
 };
 
 /** LOCATE quotes before answering: the value is what it states outside the quotation, never inside it. */
-function locateValueOf(locateText: string, num: string | undefined, lang: Lang): number | null {
+function locateValueOf(locateText: string, num: string | undefined, lang: Lang, rateOnly: boolean): number | null {
   // The closing "VERSION: Vnnnn" line is a label, not a value.
   const body = locateText.replace(/^\s*VERSION\s*:.*$/gim, "");
   if (lang === "fr") {
     // Take the value stated after its last quotation; if nothing follows, the answer stated before it.
     return body.includes("»")
-      ? firstValue(body.split("»").pop()!, num) ?? firstValue(body.split("«")[0], num)
-      : firstValue(body, num);
+      ? firstValue(body.split("»").pop()!, num, lang, rateOnly) ?? firstValue(body.split("«")[0], num, lang, rateOnly)
+      : firstValue(body, num, lang, rateOnly);
   }
   const lines = body.split("\n");
   const q = lines.map((l, i) => (/^\W*QUOTE\s*:/i.test(l) ? i : -1)).filter((i) => i >= 0);
-  if (!q.length) return firstValue(body, num, "en");
+  if (!q.length) return firstValue(body, num, "en", rateOnly);
   const last = q[q.length - 1];
-  return firstValue(lines.slice(last + 1).join("\n"), num, "en") ?? firstValue(lines.slice(0, q[0]).join("\n"), num, "en");
+  return firstValue(lines.slice(last + 1).join("\n"), num, "en", rateOnly) ?? firstValue(lines.slice(0, q[0]).join("\n"), num, "en", rateOnly);
 }
 
 /** The deterministic part: given both readings and the version LOCATE named, decide what to show. */
-export function decide(readText: string, locateText: string, picked: string | null, date: string, iso: Iso = "fr") {
+export function decide(readText: string, locateText: string, picked: string | null, date: string, iso: Iso = "fr", question = "") {
   const c = corpus(iso);
   const v = picked ? c.versions[picked] : undefined;
   const nums = picked ? numbersIn(picked, iso) : new Set<number>();
-  const readValue = firstValue(readText, v?.num, c.language);
-  const locateValue = locateValueOf(locateText, v?.num, c.language);
+  const rateOnly = asksRate(question);
+  // A rate must be stated as a rate in the version: a bare "20" somewhere in the text does not confirm "20%".
+  const rates = new Set(picked ? ratesIn(c.bodies[picked] ?? "", c.language) : []);
+  const stated = (n: number | null) => n !== null && (rateOnly || n < 100 ? rates.has(n) : nums.has(n));
+  const readValue = firstValue(readText, v?.num, c.language, rateOnly);
+  const locateValue = locateValueOf(locateText, v?.num, c.language, rateOnly);
   const sameArticle = !!picked && citesArticle(readText, picked, iso);
-  const readOk = readValue !== null && nums.has(readValue);
-  const locateOk = locateValue !== null && nums.has(locateValue);
+  const readOk = stated(readValue);
+  const locateOk = stated(locateValue);
   // Yearly snapshots: the text must also be confirmed for the date itself (see staleOn).
   const st = picked ? staleOn(picked, date, iso) : { stale: false };
   const stale = !!picked && inForceOn(picked, date, iso) && st.stale;
@@ -265,7 +268,7 @@ export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
     }
   }
 
-  const d = decide(r.text, l.text, picked, input.date, iso);
+  const d = decide(r.text, l.text, picked, input.date, iso, input.question);
   const v = picked ? versions[picked] : undefined;
   const answer = composeAnswer(d, r.text, l.text, picked, iso);
 
