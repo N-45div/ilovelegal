@@ -14,7 +14,7 @@ import { corpus, inForceVersionOf, showEnd, type Iso } from "./corpus";
 import { TEXT, cacheKey, historyPrefix } from "./pipeline";
 import { normalize, parseNumbers } from "./numbers";
 
-export type ChangeInput = { cid: string; from: string; to: string; focus?: string; country?: Iso };
+export type ChangeInput = { cid: string; from: string; to: string; focus?: string; country?: Iso; deadline?: number };
 
 export type Change = {
   from: string; // version label
@@ -183,6 +183,7 @@ export async function whatChanged(input: ChangeInput): Promise<ChangesResult> {
   const r = await chat(TEXT[c.language].system, historyPrefix(iso) + task, {
     retries: Number(process.env.SAVANT_LIVE_RETRIES ?? 1),
     cacheKey: cacheKey(iso),
+    deadline: input.deadline,
   });
   const { changes, uncovered } = checkChanges(input.cid, range, parseChanges(r.text), iso);
   return {

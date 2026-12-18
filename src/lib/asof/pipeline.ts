@@ -107,6 +107,8 @@ export type AsOfInput = {
   questionHasDate?: boolean;
   /** retries per Savant call; the web app keeps this low to fit a request, evals set it high */
   retries?: number;
+  /** Epoch ms: stop calling Savant after this (see liveDeadline). */
+  deadline?: number;
 };
 
 export type Reading = { text: string; value: number | null; seconds: number; error?: string };
@@ -233,7 +235,7 @@ export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
   const q = (input.questionHasDate ? input.question : T.asOf(input.date) + input.question) + T.format;
   const user = historyPrefix(iso) + T.question + q;
 
-  const opts = { retries: input.retries, cacheKey: cacheKey(iso) };
+  const opts = { retries: input.retries, cacheKey: cacheKey(iso), deadline: input.deadline };
   // Two reads of a corpus over ~2.7M tokens exceed SubQ's 5.5M tokens-per-minute limit together (the US: 3.3M):
   // run them one after the other, LOCATE first. France (2.05M) keeps both in parallel, as measured.
   const big = user.length / 3.65 > 2_700_000;

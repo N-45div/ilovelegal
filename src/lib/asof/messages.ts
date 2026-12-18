@@ -11,7 +11,7 @@ export const MSG = {
     version: "Version inconnue.",
     noKey: "Savant n'est pas configuré sur ce serveur.",
     busy: "Trop de questions en direct : réessayez dans quelques minutes.",
-    down: "Savant est indisponible pour le moment (capacité). Réessayez dans quelques minutes ; aucune réponse n'est inventée.",
+    down: "Savant n'a pas pu répondre à temps (lecture trop longue ou capacité). Réessayez dans quelques minutes, ou choisissez une question suggérée ; aucune réponse n'est inventée.",
     beyond: (until: string) => `Le corpus couvre jusqu'au ${until} : nous ne répondons pas pour une date plus récente.`,
   },
   en: {
@@ -23,7 +23,7 @@ export const MSG = {
     version: "Unknown version.",
     noKey: "Savant is not configured on this server.",
     busy: "Too many live questions: try again in a few minutes.",
-    down: "Savant is unavailable right now (capacity). Try again in a few minutes; no answer is made up.",
+    down: "Savant could not answer in time (a long read or capacity). Try again in a few minutes, or pick a suggested question; no answer is made up.",
     beyond: (until: string) => `The corpus runs until ${until}, so we do not answer for a later date.`,
   },
 } satisfies Record<Lang, unknown>;

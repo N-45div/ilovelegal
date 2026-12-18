@@ -1,7 +1,7 @@
 import { whatChanged } from "@/lib/asof/changes";
 import { isIso, loadCorpus } from "@/lib/asof/corpus";
 import { recordedChanges } from "@/lib/asof/recorded";
-import { allowLive, hasSavantKey, visitorOf } from "@/lib/asof/limit";
+import { allowLive, hasSavantKey, liveDeadline, visitorOf } from "@/lib/asof/limit";
 import { MSG } from "@/lib/asof/messages";
 
 export const maxDuration = 300;
@@ -9,6 +9,7 @@ export const maxDuration = 300;
 const isDate = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
 
 export async function POST(req: Request) {
+  const deadline = liveDeadline();
   const b = (await req.json().catch(() => ({}))) as { country?: string; cid?: string; from?: string; to?: string; focus?: string; live?: boolean };
   const iso = isIso(b.country) ? b.country : "fr";
   const c = await loadCorpus(iso);
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
   if (!hasSavantKey()) return Response.json({ error: M.noKey }, { status: 503 });
   if (!allowLive(visitorOf(req))) return Response.json({ error: M.busy }, { status: 429 });
 
-  const result = await whatChanged({ cid: b.cid, from: b.from, to: b.to, focus: b.focus?.slice(0, 300), country: iso });
+  const result = await whatChanged({ cid: b.cid, from: b.from, to: b.to, focus: b.focus?.slice(0, 300), country: iso, deadline });
   if (result.error && !result.raw) return Response.json({ error: M.down, result }, { status: 503 });
   return Response.json({ source: "live", result });
 }

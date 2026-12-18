@@ -1,7 +1,7 @@
 import { askAsOf, TEXT, type AsOfResult } from "@/lib/asof/pipeline";
 import { scopeOf, articles } from "@/lib/asof/scope";
 import { allExamples, recordedAnswer } from "@/lib/asof/recorded";
-import { allowLive, hasSavantKey, visitorOf } from "@/lib/asof/limit";
+import { allowLive, hasSavantKey, liveDeadline, visitorOf } from "@/lib/asof/limit";
 import { isIso, loadCorpus, showEnd } from "@/lib/asof/corpus";
 import { MSG } from "@/lib/asof/messages";
 import { buildFacts } from "@/lib/present/facts";
@@ -12,6 +12,7 @@ export const maxDuration = 300;
 const isDate = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= "1950-01-01" && d <= "2030-12-31";
 
 export async function POST(req: Request) {
+  const deadline = liveDeadline();
   const body = (await req.json().catch(() => ({}))) as { country?: string; date?: string; question?: string; example?: string; live?: boolean };
   const iso = isIso(body.country) ? body.country : "fr";
   const c = await loadCorpus(iso);
@@ -54,7 +55,7 @@ export async function POST(req: Request) {
   if (!hasSavantKey()) return Response.json({ error: M.noKey }, { status: 503 });
   if (!allowLive(visitorOf(req))) return Response.json({ error: M.busy }, { status: 429 });
 
-  const result = await askAsOf({ question, date, country: iso, questionHasDate: !!example, retries: Number(process.env.SAVANT_LIVE_RETRIES ?? 1) });
+  const result = await askAsOf({ question, date, country: iso, questionHasDate: !!example, retries: Number(process.env.SAVANT_LIVE_RETRIES ?? 1), deadline });
   if (result.read.error && result.locate.error) return Response.json({ error: M.down }, { status: 503 });
   return Response.json({ source: "live", question, result, facts: factsFor(result, question, date) });
 }

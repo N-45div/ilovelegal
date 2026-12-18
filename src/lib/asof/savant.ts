@@ -19,6 +19,8 @@ export type ChatOpts = {
   retries?: number;
   /** Requests that share a long prefix (one country's corpus) share this key, so SubQ serves the prefix from cache. */
   cacheKey?: string;
+  /** Epoch ms after which no call or retry is started and a running call is cut (a serverless request's limit). */
+  deadline?: number;
 };
 
 export async function chat(system: string, user: string, opts: ChatOpts = {}): Promise<ChatResult> {
@@ -53,7 +55,7 @@ export async function chat(system: string, user: string, opts: ChatOpts = {}): P
           ...(direct && opts.cacheKey ? { "x-session-id": opts.cacheKey } : {}),
         },
         body,
-        signal: AbortSignal.timeout(30 * 60 * 1000),
+        signal: AbortSignal.timeout(opts.deadline ? Math.max(1000, opts.deadline - Date.now()) : 30 * 60 * 1000),
       });
       if (res.ok) {
         const d = await res.json();
@@ -66,9 +68,11 @@ export async function chat(system: string, user: string, opts: ChatOpts = {}): P
     } catch (e) {
       error = `${(e as Error).name}: ${(e as Error).message}`;
     }
+    const pause = wait || Math.min(30_000 * (attempt + 1), 300_000);
+    if (opts.deadline && Date.now() + pause > opts.deadline) break; // no time left for another attempt
     if (attempt < retries) {
       console.warn(`[savant] attempt ${attempt + 1} failed after ${Math.round((Date.now() - t) / 1000)}s: ${error.slice(0, 160)}`);
-      await new Promise((r) => setTimeout(r, wait || Math.min(30_000 * (attempt + 1), 300_000)));
+      await new Promise((r) => setTimeout(r, pause));
     }
   }
   return { text: "", usage: {}, seconds: (Date.now() - t0) / 1000, error };
