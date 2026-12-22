@@ -44,6 +44,8 @@ export type ChatOpts = {
   /** A temperature to send, or null to send none. Unset: the gateway gets 0 (the measured French runs), SubQ none
    *  (it accepts only 1), OpenRouter none (it lists no temperature for Savant). */
   temperature?: number | null;
+  /** Send cacheKey on any route, not only SubQ's (a benchmark: OpenRouter and the gateway may pass it on to SubQ). */
+  cacheKeyAnyRoute?: boolean;
 };
 
 export async function chat(system: string, user: string, opts: ChatOpts = {}): Promise<ChatResult> {
@@ -57,7 +59,7 @@ export async function chat(system: string, user: string, opts: ChatOpts = {}): P
     model: ep.model,
     ...(temperature === null ? {} : { temperature }),
     max_tokens: opts.maxTokens ?? 32000, // Savant reasons before answering: a 4k cap returned empty answers
-    ...(direct && opts.cacheKey ? { prompt_cache_key: opts.cacheKey } : {}),
+    ...((direct || opts.cacheKeyAnyRoute) && opts.cacheKey ? { prompt_cache_key: opts.cacheKey } : {}),
     ...(ep.route === "openrouter" ? { usage: { include: true } } : {}),
     messages: [
       { role: "system", content: system },
@@ -77,7 +79,7 @@ export async function chat(system: string, user: string, opts: ChatOpts = {}): P
         headers: {
           Authorization: `Bearer ${key}`,
           "Content-Type": "application/json",
-          ...(direct && opts.cacheKey ? { "x-session-id": opts.cacheKey } : {}),
+          ...((direct || opts.cacheKeyAnyRoute) && opts.cacheKey ? { "x-session-id": opts.cacheKey } : {}),
         },
         body,
         signal: AbortSignal.timeout(opts.deadline ? Math.max(1000, opts.deadline - Date.now()) : 30 * 60 * 1000),

@@ -166,7 +166,7 @@ const by = (m: string) => {
   const points = vs.filter((x) => point(x.k, x.v)).length;
   const rightIn = (rs: Row[]) => ({ n: rs.length, right: rs.filter((r) => verdict(r, r.runs[m]) === "right").length });
   return {
-    model: m, route: routeOf(m), pages: vs.length, points,
+    model: m, route: [...new Set(all.map((r) => r.route))].join("+") || routeOf(m), pages: vs.length, points,
     answerable: rightIn(answerable),
     absent: { n: vs.filter((x) => x.k === "absent").length, saidNotFound: vs.filter((x) => x.k === "absent" && point(x.k, x.v)).length },
     noVat: { n: vs.filter((x) => x.k === "no_vat").length, noRateGiven: vs.filter((x) => x.k === "no_vat" && point(x.k, x.v)).length },

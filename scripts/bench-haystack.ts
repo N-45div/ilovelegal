@@ -115,13 +115,15 @@ const questions = docs.map((d) => d.country).sort(order("haystack-question"));
 const todo = process.argv.includes("--report") ? [] : questions.filter((c) => !done.has(c)).slice(0, limit);
 const spent: Record<string, number> = Object.fromEntries(ROUTES.map((r) => [r, 0]));
 const last: Record<string, number> = Object.fromEntries(ROUTES.map((r) => [r, MAX_TOKENS * 0.05e-6]));
-for (const r of done.values()) for (const x of Object.values(r.runs)) spent[x.route] += x.usd;
+for (const r of done.values()) for (const x of Object.values(r.runs)) spent[x.route] = (spent[x.route] ?? 0) + x.usd;
 let stop = "";
 console.log(`corpus ${fingerprint}: ${docs.length} documents, ${corpus.length.toLocaleString("en-US")} characters, about ${(MAX_TOKENS - budget).toLocaleString("en-US")} tokens (${skipped} pages left out) | ${done.size} questions done, ${todo.length} to run | ${ROUTES.map((r) => `${r} $${spent[r].toFixed(3)}`).join(" | ")} | cap $${USD_CAP} a route`);
 
 async function ask(country: string, model: string): Promise<Run> {
   const route = routeOf(model);
-  const r = await chat(SYSTEM, `${corpus}\n\nQUESTION (${country}): ${QUESTION(country)}`, { model, route, temperature: null, maxTokens: 32000, retries: 2 });
+  const r = await chat(SYSTEM, `${corpus}\n\nQUESTION (${country}): ${QUESTION(country)}`, { model, route, temperature: null, maxTokens: 32000, retries: 2,
+    // SubQ serves a long prefix from cache when requests share a key; without one, parallel reads mostly missed it.
+    cacheKey: `haystack:${fingerprint}`, cacheKeyAnyRoute: true });
   const u = r.usage;
   const tokens = { promptTokens: u.prompt_tokens ?? 0, cachedTokens: u.prompt_tokens_details?.cached_tokens ?? 0, completionTokens: u.completion_tokens ?? 0 };
   const usd = usdOf(tokens.promptTokens, tokens.cachedTokens, tokens.completionTokens);
@@ -172,7 +174,7 @@ const by = (m: string) => {
   const points = vs.filter((x) => point(x.k, x.v)).length;
   const rightIn = (rs: Row[]) => ({ n: rs.length, right: rs.filter((r) => r.runs[m].verdict === "right").length });
   return {
-    model: m, route: routeOf(m), pages: vs.length, points,
+    model: m, route: [...new Set(all.map((r) => r.route))].join("+") || routeOf(m), pages: vs.length, points,
     answerable: rightIn(answerable),
     absent: { n: vs.filter((x) => x.k === "absent").length, saidNotFound: vs.filter((x) => x.k === "absent" && point(x.k, x.v)).length },
     noVat: { n: vs.filter((x) => x.k === "no_vat").length, noRateGiven: vs.filter((x) => x.k === "no_vat" && point(x.k, x.v)).length },
