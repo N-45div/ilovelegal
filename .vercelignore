@@ -1,0 +1,8 @@
+# Kept out of `vercel deploy` uploads (the build needs none of them):
+# local benchmark runs and the law pages they fetched (not ours to publish),
+# the FiscalQA benchmark, and env files.
+eval/runs
+bench
+.env*
+!.env.example
+*.tsbuildinfo
