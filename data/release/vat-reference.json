@@ -1,0 +1,895 @@
+{
+ "source": "PwC Worldwide Tax Summaries, Quick Charts: Value-added tax (VAT) rates",
+ "url": "https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates",
+ "retrieved": "2026-12-22",
+ "note": "Standard VAT or similar consumption tax rate per territory, as PwC's table gives it, with the date PwC last reviewed each. accept: the rates a correct answer may give (two where PwC's cell names two). none: no VAT or similar tax. accept null: no single standard rate, not scored.",
+ "countries": {
+  "Albania": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "22 July 2026"
+  },
+  "Angola": {
+   "accept": [
+    14
+   ],
+   "pwc": "14; See Angola's Corporate summary for a description of reduced VAT rates.",
+   "reviewed": "15 December 2026"
+  },
+  "Argentina": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "16 June 2026"
+  },
+  "Armenia": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "30 June 2026"
+  },
+  "Australia": {
+   "accept": [
+    10
+   ],
+   "pwc": "Goods and services tax: 10",
+   "reviewed": "16 December 2026"
+  },
+  "Austria": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "23 July 2026"
+  },
+  "Azerbaijan": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "28 September 2026"
+  },
+  "Bahamas": {
+   "accept": [
+    10
+   ],
+   "pwc": "10",
+   "reviewed": "21 July 2026"
+  },
+  "Bangladesh": {
+   "accept": [
+    15
+   ],
+   "pwc": "15",
+   "reviewed": "16 December 2026"
+  },
+  "Belgium": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "10 September 2026"
+  },
+  "Bolivia": {
+   "accept": [
+    13
+   ],
+   "pwc": "13",
+   "reviewed": "04 December 2026"
+  },
+  "Bosnia and Herz.": {
+   "accept": [
+    17
+   ],
+   "pwc": "17",
+   "reviewed": "23 September 2026"
+  },
+  "Botswana": {
+   "accept": [
+    14
+   ],
+   "pwc": "14",
+   "reviewed": "09 January 2026"
+  },
+  "Brazil": {
+   "accept": null,
+   "pwc": "Excise federal tax (IPI): Normally between 5% and 30%; Federal VATs (PIS/COFINS): Generally a combined rate of 3.65% (cumulative) or 9.25% (non-cumulative);  St",
+   "reviewed": "23 September 2026",
+   "why": "no single standard rate"
+  },
+  "Brunei": {
+   "none": true,
+   "pwc": "NA",
+   "reviewed": "03 August 2026"
+  },
+  "Bulgaria": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "02 August 2026"
+  },
+  "Cambodia": {
+   "accept": [
+    10
+   ],
+   "pwc": "10",
+   "reviewed": "02 April 2026"
+  },
+  "Cameroon": {
+   "accept": [
+    19.25
+   ],
+   "pwc": "19.25",
+   "reviewed": "14 August 2026"
+  },
+  "Canada": {
+   "accept": [
+    5
+   ],
+   "pwc": "Combined federal and provincial/territorial sales taxes range from 5% to 15%.",
+   "reviewed": "12 June 2026"
+  },
+  "Chad": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "12 August 2024"
+  },
+  "Chile": {
+   "accept": [
+    19
+   ],
+   "pwc": "19",
+   "reviewed": "30 October 2026"
+  },
+  "China": {
+   "accept": [
+    13
+   ],
+   "pwc": "13, 9, or 6 depending on the types of goods and services",
+   "reviewed": "22 July 2026"
+  },
+  "Colombia": {
+   "accept": [
+    19
+   ],
+   "pwc": "19",
+   "reviewed": "21 July 2026"
+  },
+  "Congo": {
+   "accept": [
+    18,
+    18.9
+   ],
+   "pwc": "18.90 (18% VAT + 5% surtax)",
+   "reviewed": "07 August 2026"
+  },
+  "Costa Rica": {
+   "accept": [
+    13
+   ],
+   "pwc": "13",
+   "reviewed": "30 June 2026"
+  },
+  "Croatia": {
+   "accept": [
+    25
+   ],
+   "pwc": "25",
+   "reviewed": "27 August 2026"
+  },
+  "Cyprus": {
+   "accept": [
+    19
+   ],
+   "pwc": "19",
+   "reviewed": "04 August 2026"
+  },
+  "Czechia": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "27 July 2026"
+  },
+  "Côte d'Ivoire": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "09 September 2026"
+  },
+  "Dem. Rep. Congo": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "21 April 2026"
+  },
+  "Denmark": {
+   "accept": [
+    25
+   ],
+   "pwc": "25",
+   "reviewed": "31 July 2026"
+  },
+  "Dominican Rep.": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "25 August 2026"
+  },
+  "Ecuador": {
+   "accept": [
+    15
+   ],
+   "pwc": "15",
+   "reviewed": "23 July 2026"
+  },
+  "Egypt": {
+   "accept": [
+    14
+   ],
+   "pwc": "14",
+   "reviewed": "17 August 2026"
+  },
+  "El Salvador": {
+   "accept": [
+    13
+   ],
+   "pwc": "13",
+   "reviewed": "27 September 2026"
+  },
+  "Eq. Guinea": {
+   "accept": [
+    15
+   ],
+   "pwc": "15",
+   "reviewed": "21 November 2025"
+  },
+  "Estonia": {
+   "accept": [
+    24
+   ],
+   "pwc": "24",
+   "reviewed": "29 May 2026"
+  },
+  "Ethiopia": {
+   "accept": [
+    15
+   ],
+   "pwc": "15",
+   "reviewed": "21 December 2026"
+  },
+  "Finland": {
+   "accept": [
+    25.5
+   ],
+   "pwc": "25.5",
+   "reviewed": "09 September 2026"
+  },
+  "Gabon": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "06 August 2026"
+  },
+  "Georgia": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "02 September 2026"
+  },
+  "Germany": {
+   "accept": [
+    19
+   ],
+   "pwc": "19",
+   "reviewed": "30 June 2026"
+  },
+  "Ghana": {
+   "accept": [
+    15
+   ],
+   "pwc": "Standard rate scheme: 15; Additional levies charged on taxable supplies are NHIL: 2.5 and GETFL: 2.5.",
+   "reviewed": "27 October 2026"
+  },
+  "Greece": {
+   "accept": [
+    24
+   ],
+   "pwc": "24",
+   "reviewed": "08 September 2026"
+  },
+  "Greenland": {
+   "none": true,
+   "pwc": "NA",
+   "reviewed": "25 November 2026"
+  },
+  "Guatemala": {
+   "accept": [
+    12
+   ],
+   "pwc": "12",
+   "reviewed": "09 June 2026"
+  },
+  "Guyana": {
+   "accept": [
+    14
+   ],
+   "pwc": "14",
+   "reviewed": "02 June 2026"
+  },
+  "Honduras": {
+   "accept": [
+    15
+   ],
+   "pwc": "Sales tax: 15",
+   "reviewed": "10 August 2026"
+  },
+  "Hungary": {
+   "accept": [
+    27
+   ],
+   "pwc": "27",
+   "reviewed": "01 July 2026"
+  },
+  "Iceland": {
+   "accept": [
+    24
+   ],
+   "pwc": "24",
+   "reviewed": "22 June 2026"
+  },
+  "India": {
+   "accept": [
+    18
+   ],
+   "pwc": "The standard rates of GST are 5% and 18%, depending upon the category of goods and services being supplied, the general rate of tax being 18% on majority of goo",
+   "reviewed": "14 December 2026"
+  },
+  "Indonesia": {
+   "accept": [
+    12
+   ],
+   "pwc": "12",
+   "reviewed": "08 December 2026"
+  },
+  "Iraq": {
+   "accept": null,
+   "pwc": "Sales tax: Varies by good/service (see Iraq's corporate tax summary).",
+   "reviewed": "24 June 2026",
+   "why": "no single standard rate"
+  },
+  "Ireland": {
+   "accept": [
+    23
+   ],
+   "pwc": "23",
+   "reviewed": "07 October 2026"
+  },
+  "Israel": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "29 June 2026"
+  },
+  "Italy": {
+   "accept": [
+    22
+   ],
+   "pwc": "22",
+   "reviewed": "13 July 2026"
+  },
+  "Jamaica": {
+   "accept": [
+    15
+   ],
+   "pwc": "General consumption tax (GCT): 15",
+   "reviewed": "29 September 2026"
+  },
+  "Japan": {
+   "accept": [
+    10
+   ],
+   "pwc": "Consumption tax: 10",
+   "reviewed": "07 August 2026"
+  },
+  "Jordan": {
+   "accept": [
+    16
+   ],
+   "pwc": "Sales tax: 16",
+   "reviewed": "05 July 2026"
+  },
+  "Kazakhstan": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "17 December 2026"
+  },
+  "Kenya": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "17 July 2026"
+  },
+  "Kosovo": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "07 August 2026"
+  },
+  "Kuwait": {
+   "none": true,
+   "pwc": "NA",
+   "reviewed": "22 July 2026"
+  },
+  "Laos": {
+   "accept": [
+    10
+   ],
+   "pwc": "10",
+   "reviewed": "07 December 2026"
+  },
+  "Latvia": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "30 June 2026"
+  },
+  "Lebanon": {
+   "accept": [
+    11
+   ],
+   "pwc": "11",
+   "reviewed": "01 July 2026"
+  },
+  "Liberia": {
+   "accept": [
+    13,
+    15
+   ],
+   "pwc": "Goods and services tax (GST): 13 (replaced by 15% VAT as of 1 January 2027)",
+   "reviewed": "24 September 2026"
+  },
+  "Libya": {
+   "none": true,
+   "pwc": "NA",
+   "reviewed": "30 November 2026"
+  },
+  "Lithuania": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "25 November 2026"
+  },
+  "Luxembourg": {
+   "accept": [
+    17
+   ],
+   "pwc": "17",
+   "reviewed": "31 July 2026"
+  },
+  "Macedonia": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "23 July 2026"
+  },
+  "Madagascar": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "08 December 2026"
+  },
+  "Malaysia": {
+   "accept": [
+    10,
+    8
+   ],
+   "pwc": "Sales tax: 5 or 10 (depending on goods); Service tax: 8 or 6 (selected services)",
+   "reviewed": "18 December 2026"
+  },
+  "Mauritania": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "07 August 2026"
+  },
+  "Mexico": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "06 August 2026"
+  },
+  "Moldova": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "24 June 2026"
+  },
+  "Mongolia": {
+   "accept": [
+    10
+   ],
+   "pwc": "10",
+   "reviewed": "08 June 2026"
+  },
+  "Montenegro": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "07 August 2026"
+  },
+  "Morocco": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "30 April 2026"
+  },
+  "Mozambique": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "11 August 2026"
+  },
+  "Myanmar": {
+   "accept": [
+    5
+   ],
+   "pwc": "There is no VAT in Myanmar. The indirect tax in Myanmar is commercial tax, with the general rate of 5%.",
+   "reviewed": "09 September 2026"
+  },
+  "Namibia": {
+   "accept": [
+    15
+   ],
+   "pwc": "15",
+   "reviewed": "16 July 2026"
+  },
+  "Netherlands": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "29 May 2026"
+  },
+  "New Caledonia": {
+   "accept": [
+    11
+   ],
+   "pwc": "General consumption tax (TGC): 11",
+   "reviewed": "09 September 2026"
+  },
+  "New Zealand": {
+   "accept": [
+    15
+   ],
+   "pwc": "Goods and services tax (GST): 15",
+   "reviewed": "06 July 2026"
+  },
+  "Nicaragua": {
+   "accept": [
+    15
+   ],
+   "pwc": "15",
+   "reviewed": "04 August 2026"
+  },
+  "Nigeria": {
+   "accept": [
+    7.5
+   ],
+   "pwc": "7.5",
+   "reviewed": "29 May 2026"
+  },
+  "Norway": {
+   "accept": [
+    25
+   ],
+   "pwc": "25",
+   "reviewed": "25 June 2026"
+  },
+  "Oman": {
+   "accept": [
+    5
+   ],
+   "pwc": "5 (subject to specific exemptions and zero ratings prescribed under the Oman VAT Law)",
+   "reviewed": "07 July 2026"
+  },
+  "Pakistan": {
+   "accept": [
+    18
+   ],
+   "pwc": "For goods:18 For services: Ranges from 15% to 16% depending on the province.",
+   "reviewed": "24 August 2026"
+  },
+  "Palestine": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "12 August 2026"
+  },
+  "Panama": {
+   "accept": [
+    7
+   ],
+   "pwc": "Movable goods and services transfer tax: 7",
+   "reviewed": "04 August 2026"
+  },
+  "Papua New Guinea": {
+   "accept": [
+    10
+   ],
+   "pwc": "Goods and services tax: 10",
+   "reviewed": "23 September 2026"
+  },
+  "Paraguay": {
+   "accept": [
+    10
+   ],
+   "pwc": "10 (5% for sale and rent of immovables, some medicines, and agricultural, horticultural, and fruit products)",
+   "reviewed": "19 October 2026"
+  },
+  "Peru": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "13 July 2026"
+  },
+  "Philippines": {
+   "accept": [
+    12
+   ],
+   "pwc": "12",
+   "reviewed": "01 August 2026"
+  },
+  "Poland": {
+   "accept": [
+    23
+   ],
+   "pwc": "23",
+   "reviewed": "11 August 2026"
+  },
+  "Portugal": {
+   "accept": [
+    23
+   ],
+   "pwc": "23",
+   "reviewed": "24 July 2026"
+  },
+  "Puerto Rico": {
+   "accept": [
+    11.5
+   ],
+   "pwc": "Sales and use tax: 11.5% for tangible personal property and certain services; 4% for business-to-business services and designated services.",
+   "reviewed": "07 August 2026"
+  },
+  "Qatar": {
+   "none": true,
+   "pwc": "NA",
+   "reviewed": "17 September 2026"
+  },
+  "Romania": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "25 September 2026"
+  },
+  "Rwanda": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "23 September 2026"
+  },
+  "Saudi Arabia": {
+   "accept": [
+    15
+   ],
+   "pwc": "15 (5% prior to 1 July 2020)",
+   "reviewed": "29 July 2026"
+  },
+  "Senegal": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "07 August 2026"
+  },
+  "Serbia": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "07 August 2026"
+  },
+  "Slovakia": {
+   "accept": [
+    23
+   ],
+   "pwc": "23",
+   "reviewed": "09 September 2026"
+  },
+  "Slovenia": {
+   "accept": [
+    22
+   ],
+   "pwc": "22",
+   "reviewed": "15 July 2026"
+  },
+  "South Africa": {
+   "accept": [
+    15
+   ],
+   "pwc": "15",
+   "reviewed": "15 December 2026"
+  },
+  "South Korea": {
+   "accept": [
+    10
+   ],
+   "pwc": "10",
+   "reviewed": "04 June 2026"
+  },
+  "Spain": {
+   "accept": [
+    21
+   ],
+   "pwc": "21",
+   "reviewed": "30 June 2026"
+  },
+  "Sweden": {
+   "accept": [
+    25
+   ],
+   "pwc": "25",
+   "reviewed": "22 September 2026"
+  },
+  "Switzerland": {
+   "accept": [
+    8.1
+   ],
+   "pwc": "8.1",
+   "reviewed": "01 July 2026"
+  },
+  "Taiwan": {
+   "accept": [
+    5
+   ],
+   "pwc": "5% to general industries",
+   "reviewed": "20 August 2026"
+  },
+  "Tanzania": {
+   "accept": [
+    18
+   ],
+   "pwc": "Tanzania Mainland: 18%; 16% for B2C purchases where payments are made via bank or an approved electronic payment system (currently on hold pending issuance of a",
+   "reviewed": "09 September 2026"
+  },
+  "Thailand": {
+   "accept": [
+    7
+   ],
+   "pwc": "7",
+   "reviewed": "24 August 2026"
+  },
+  "Trinidad and Tobago": {
+   "accept": [
+    12.5
+   ],
+   "pwc": "12.5",
+   "reviewed": "02 June 2026"
+  },
+  "Tunisia": {
+   "accept": [
+    19
+   ],
+   "pwc": "19",
+   "reviewed": "28 November 2026"
+  },
+  "Turkey": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "09 September 2026"
+  },
+  "Uganda": {
+   "accept": [
+    18
+   ],
+   "pwc": "18",
+   "reviewed": "22 October 2026"
+  },
+  "Ukraine": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "30 June 2026"
+  },
+  "United Arab Emirates": {
+   "accept": [
+    5
+   ],
+   "pwc": "5",
+   "reviewed": "25 November 2026"
+  },
+  "United Kingdom": {
+   "accept": [
+    20
+   ],
+   "pwc": "20",
+   "reviewed": "23 July 2026"
+  },
+  "Uruguay": {
+   "accept": [
+    22
+   ],
+   "pwc": "22 (reduced 10% VAT rate applicable to certain goods and services).",
+   "reviewed": "02 September 2026"
+  },
+  "Uzbekistan": {
+   "accept": [
+    12
+   ],
+   "pwc": "12",
+   "reviewed": "27 August 2026"
+  },
+  "Venezuela": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "30 September 2026"
+  },
+  "Vietnam": {
+   "accept": [
+    10
+   ],
+   "pwc": "10",
+   "reviewed": "23 September 2026"
+  },
+  "Zambia": {
+   "accept": [
+    16
+   ],
+   "pwc": "16",
+   "reviewed": "25 November 2026"
+  },
+  "eSwatini": {
+   "accept": [
+    15
+   ],
+   "pwc": "15",
+   "reviewed": "17 November 2026"
+  }
+ }
+}
