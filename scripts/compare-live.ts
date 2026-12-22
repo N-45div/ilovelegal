@@ -12,6 +12,8 @@ const QUESTION = "What is the standard VAT or sales tax rate?"; // the site's fi
 // by scripts/eval.ts and scripts/audit.ts instead).
 const SKIP = new Set(["Antarctica", "Fr. S. Antarctic Lands", "Falkland Is.", "W. Sahara", "Somaliland", "N. Cyprus", "France", "United States of America"]);
 const MONID_CAP_USD = Number(process.env.COMPARE_MONID_CAP_USD ?? 2);
+// Savant input tokens across both models: 200M is $10 at SubQ's December price ($0.05/M), less where cached.
+const SAVANT_CAP_TOKENS = Number(process.env.COMPARE_SAVANT_CAP_TOKENS ?? 200_000_000);
 
 type ModelRun = { status: LiveResult["status"] | "error"; answer: string; quote: string; asWritten: string | null; rate: number | null;
   checks: LiveResult["checks"] | null; seconds: number; promptTokens: number; attempts: number; error?: string };
@@ -29,6 +31,7 @@ const done = new Map<string, Row>();
 if (existsSync(runFile)) for (const l of readFileSync(runFile, "utf8").split("\n").filter(Boolean)) { const r: Row = JSON.parse(l); done.set(r.country, r); }
 const todo = process.argv.includes("--report") ? [] : countries.filter((c) => (!only || only.includes(c)) && !done.has(c));
 let monid = [...done.values()].reduce((a, r) => a + r.monidUsd, 0);
+let tokens = [...done.values()].reduce((a, r) => a + Object.values(r.runs).reduce((b, x) => b + x.promptTokens, 0), 0);
 console.log(`${countries.length} countries, ${done.size} done, ${todo.length} to run, Monid so far $${monid.toFixed(3)}`);
 
 /** The rate the answer gives, in percent: the first "x %" / "x per cent" / "x percent" in it. */
@@ -62,6 +65,7 @@ let i = 0;
 async function worker() {
   while (i < todo.length) {
     if (monid >= MONID_CAP_USD) { console.log(`Monid cap $${MONID_CAP_USD} reached: stopping`); return; }
+    if (tokens >= SAVANT_CAP_TOKENS) { console.log(`Savant cap of ${SAVANT_CAP_TOKENS.toLocaleString("en-US")} input tokens reached: stopping`); return; }
     const idx = i++;
     const country = todo[idx];
     const order = countries.indexOf(country) % 2 === 0 ? [...MODELS] : [...MODELS].reverse();
@@ -73,10 +77,11 @@ async function worker() {
       row.runs[order[1]] = (await run(country, order[1], first.fetched)).r;
       row.official = isOfficial(row.url);
     } else row.fetchError = first.r.error || "no text fetched";
+    tokens += Object.values(row.runs).reduce((b, x) => b + x.promptTokens, 0);
     done.set(country, row);
     appendFileSync(runFile, JSON.stringify(row) + "\n");
     const s = (m: string) => { const r = row.runs[m]; return r ? `${r.status}${r.rate !== null ? ` ${r.rate}%` : ""} ${Math.round(r.seconds)}s` : "-"; };
-    console.log(`${country}: ${row.domain || row.fetchError} ${row.chars} chars | 1.4 ${s(MODELS[0])} | 1.5 ${s(MODELS[1])} | Monid $${monid.toFixed(3)}`);
+    console.log(`${country}: ${row.domain || row.fetchError} ${row.chars} chars | 1.4 ${s(MODELS[0])} | 1.5 ${s(MODELS[1])} | Monid $${monid.toFixed(3)} | Savant ${(tokens / 1e6).toFixed(1)}M tokens`);
   }
 }
 mkdirSync("eval/runs", { recursive: true });
