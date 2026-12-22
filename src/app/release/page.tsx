@@ -7,9 +7,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./release.css";
 
+const TITLE = "Savant 1.5 vs 1.4 · ilovelegal";
+const DESCRIPTION = "SubQ Savant 1.5 against 1.4, scored in code: the whole US tax code in one read, every country's VAT law in one prompt, and each country's own page.";
 export const metadata: Metadata = {
-  title: "Savant 1.5 vs 1.4 · ilovelegal",
-  description: "SubQ Savant 1.5 against 1.4, scored in code: the whole US tax code in one read, every country's VAT law in one prompt, and each country's own page.",
+  metadataBase: new URL("https://ilovelegal.dev"),
+  title: TITLE,
+  description: DESCRIPTION,
+  // The image comes from ./opengraph-image.tsx; X reads it from og:image.
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/release", siteName: "ilovelegal", type: "article" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 const OLD = "subq-savant-1.4", NEW = "subq-savant-1.5";
