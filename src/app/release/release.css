@@ -20,21 +20,48 @@
 .rel thead th { font-size: 13px; color: #4A6378; font-weight: 700; border-bottom: 2px solid #E7D8C8; }
 .rel tbody th { font-weight: 700; }
 .relModel { white-space: nowrap; }
-.relFirst td, .relFirst th { border-top: 2px solid #E7D8C8; }
 .relPending { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #F3F7FB; color: #4A6378; font-size: 13px; font-weight: 700; }
 .relErr { color: #8A4B0F; }
 .relMuted { color: #4A6378; font-size: 14px; }
 .relNote { font-size: 13px; color: #4A6378; }
-.relStats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.relStat { display: grid; gap: 4px; padding: 14px 16px; border-radius: 16px; background: #F3F7FB; font-size: 14px; }
-.relStat b { font-family: var(--font-display), system-ui, sans-serif; font-size: 18px; }
 .relDetails summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
-.relLive span { font-weight: 700; }
-.relLive.verified span { color: #24622C; }
-.relLive.flagged span, .relLive.error span { color: #8A4B0F; }
-.relLive.not_found span { color: #4A6378; }
-.relLive small { color: #4A6378; }
 .relFoot { font-size: 13px; color: #4A6378; line-height: 1.55; }
+/* Two series, validated (dataviz validate_palette.js, light, #FFFFFF): slot 1 blue, slot 2 orange. Orange is 2.88:1 on
+   white, so every bar carries a text label and every number is also in a table. */
+.rel { --s1: #257de0; --s2: #f47230; }
+.relSwatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.relSwatch.s1, .relBar.s1 { background: var(--s1); }
+.relSwatch.s2, .relBar.s2 { background: var(--s2); }
+.relLegend { display: flex; gap: 18px; font-size: 14px; font-weight: 700; color: #24506F; }
+.relTiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.relTile { padding: 16px 18px; border-radius: 16px; background: #F3F7FB; display: grid; gap: 6px; align-content: start; font-size: 14px; }
+.relTile ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; margin-top: 4px; color: #24506F; line-height: 1.4; }
+.relTile li b { color: #12304A; font-variant-numeric: tabular-nums; }
+.relTileHead { font-weight: 700; font-size: 16px; }
+.relTileHead small { display: block; margin-top: 2px; font-weight: 400; color: #4A6378; font-size: 13px; }
+.relBig { font-family: var(--font-display), system-ui, sans-serif; font-size: 44px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.relBig span { font-size: 24px; margin-left: 2px; }
+.relTileSub { color: #4A6378; font-size: 13px; }
+.relTileBoth { background: #FBFAF6; border: 1px solid #EFE5D8; }
+.relChart { display: grid; gap: 12px; margin: 4px 0; }
+.relChart figcaption { font-size: 14px; }
+.relChart figcaption span { color: #4A6378; }
+.relBucket { display: grid; gap: 4px; }
+.relBucket > p { font-size: 14px; font-weight: 700; }
+.relBucket > p span { font-weight: 400; color: #4A6378; margin-left: 6px; }
+.relBarRow { display: grid; grid-template-columns: minmax(0, 1fr) 118px; align-items: center; gap: 10px; }
+.relTrack { height: 14px; border-left: 1px solid #C9D6E2; }
+.relBar { display: block; height: 14px; border-radius: 0 4px 4px 0; }
+.relBarRow + .relBarRow { margin-top: 2px; }
+.relBarVal { font-size: 13px; color: #24506F; font-variant-numeric: tabular-nums; }
+.relNum { text-align: right !important; font-variant-numeric: tabular-nums; }
+.relV { display: inline-block; width: 1.2em; text-align: center; font-weight: 800; }
+.relV.right { color: #24622C; }
+.relV.made_up, .relV.wrong_country, .relV.right_not_from_page, .relV.error { color: #8A4B0F; }
+.relV.other_figure, .relV.not_found, .relV.no_figure { color: #4A6378; }
+.relCell { white-space: nowrap; font-size: 14px; }
+.relCell small { color: #4A6378; }
+.relMethod ol { display: grid; gap: 8px; padding-left: 20px; line-height: 1.55; max-width: 80ch; }
 @media (max-width: 760px) {
   .relHero { padding: 0 18px 28px; }
   .relMain { padding: 8px 18px 40px; }
