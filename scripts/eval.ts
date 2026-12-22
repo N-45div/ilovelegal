@@ -1,10 +1,12 @@
 // Run a benchmark set through the shipped AsOf pipeline and score it with FiscalQA Pro's strict check.
 //   npx tsx scripts/eval.ts <paper_r3|heldout|fresh> [workers=3] [--score]   (--score: rescore saved rows, no calls)
+//   SAVANT_MODEL=subq-savant-1.5 npx tsx scripts/eval.ts paper_r3            (another model: eval/*/paper_r3.subq-savant-1.5.*)
 // Resumable: finished questions are kept in eval/runs/<set>.jsonl. Summary -> eval/results/<set>.json
 import { readFileSync, writeFileSync, existsSync, appendFileSync, mkdirSync } from "node:fs";
 import { askAsOf, composeAnswer, decide, type AsOfResult } from "../src/lib/asof/pipeline";
 import { strictHit } from "../src/lib/asof/numbers";
 import { loadCorpus } from "../src/lib/asof/corpus";
+import { MODEL } from "../src/lib/asof/savant";
 
 await loadCorpus("fr"); // the benchmark sets are French
 
@@ -15,7 +17,9 @@ const workers = Number(process.argv.slice(3).find((a) => /^\d+$/.test(a)) ?? 3);
 const qs: Q[] = JSON.parse(readFileSync(`bench/${set}.json`, "utf8"));
 mkdirSync("eval/runs", { recursive: true });
 mkdirSync("eval/results", { recursive: true });
-const runFile = `eval/runs/${set}.jsonl`;
+// Another model (SAVANT_MODEL) keeps its own runs and results, next to the site model's.
+const tag = MODEL === "subq-savant-1.4" ? "" : `.${MODEL}`;
+const runFile = `eval/runs/${set}${tag}.jsonl`;
 
 type Row = { qid: string; set: string; date: string; gold: string; result: AsOfResult };
 const done = new Map<string, Row>();
@@ -74,5 +78,5 @@ const summary = {
   flagged_that_read_got_right: per.filter((p) => p.status === "flagged" && p.read).length,
   reasks: per.filter((p) => p.reasked).length,
 };
-writeFileSync(`eval/results/${set}.json`, JSON.stringify({ summary, per }, null, 1));
+writeFileSync(`eval/results/${set}${tag}.json`, JSON.stringify({ model: MODEL, summary, per }, null, 1));
 console.log(JSON.stringify(summary, null, 1));

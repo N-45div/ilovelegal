@@ -1,9 +1,10 @@
-// SubQ Savant 1.4, called directly on SubQ's OpenAI-compatible API (https://api.subq.ai/v1).
+// SubQ Savant, called directly on SubQ's OpenAI-compatible API (https://api.subq.ai/v1). The site runs 1.4;
+// SAVANT_MODEL names another checkpoint for a whole process (subq-savant-1.5), and one call can pass its own.
 // Auth: SUBQ_API_KEY from console.subq.ai. AI_GATEWAY_API_KEY (Vercel AI Gateway) still works as a fallback.
 
-const SUBQ = { endpoint: "https://api.subq.ai/v1/chat/completions", model: "subq-savant-1.4" };
-const GATEWAY = { endpoint: "https://ai-gateway.vercel.sh/v1/chat/completions", model: "subquadratic/subq-savant-1.4" };
-export const MODEL = SUBQ.model;
+export const MODEL = process.env.SAVANT_MODEL || "subq-savant-1.4";
+const SUBQ = { endpoint: "https://api.subq.ai/v1/chat/completions", model: MODEL };
+const GATEWAY = { endpoint: "https://ai-gateway.vercel.sh/v1/chat/completions", model: `subquadratic/${MODEL}` };
 
 export const savantKey = () => process.env.SUBQ_API_KEY ?? process.env.AI_GATEWAY_API_KEY ?? process.env.VERCEL_OIDC_TOKEN;
 
@@ -21,6 +22,8 @@ export type ChatOpts = {
   cacheKey?: string;
   /** Epoch ms after which no call or retry is started and a running call is cut (a serverless request's limit). */
   deadline?: number;
+  /** A SubQ model id for this call only (subq-savant-1.5); otherwise MODEL. */
+  model?: string;
 };
 
 export async function chat(system: string, user: string, opts: ChatOpts = {}): Promise<ChatResult> {
@@ -29,7 +32,7 @@ export async function chat(system: string, user: string, opts: ChatOpts = {}): P
   if (!key) throw new Error("Set SUBQ_API_KEY (console.subq.ai)");
   const api = direct ? SUBQ : GATEWAY;
   const body = JSON.stringify({
-    model: api.model,
+    model: opts.model ? (direct ? opts.model : `subquadratic/${opts.model}`) : api.model,
     // SubQ accepts only temperature 1 and rejects anything else; the gateway took 0 (the measured French runs).
     ...(direct ? {} : { temperature: 0 }),
     max_tokens: opts.maxTokens ?? 32000, // Savant reasons before answering: a 4k cap returned empty answers
