@@ -3,7 +3,7 @@
 // (page to Markdown, or the statute body as of a date) → Savant reads the whole text → code checks the answer.
 // It reads today's text (or, for the US, the text as of a date), not a history of dated versions: the UI says so.
 
-import { chat } from "../asof/savant";
+import { chat, MODEL } from "../asof/savant";
 import { discover, runTool, type ToolCall } from "./monid";
 
 export type StepKind = "discover" | "find" | "fetch" | "read" | "check";
@@ -24,7 +24,7 @@ export type LiveResult = {
   asWritten: string | null;
   tools: ToolCall[];
   costUsd: number;
-  savant: { promptTokens: number; seconds: number };
+  savant: { promptTokens: number; seconds: number; model?: string };
   /** Served from the route's cache: no tool was called again. */
   cached?: boolean;
 };
@@ -84,7 +84,18 @@ type StatuteBody = { plain?: string; content?: string; sourceUrl?: string; avail
 
 const MAX_CHARS = 2_500_000; // about 700k tokens: Savant reads the whole act, not snippets
 
-export async function* liveAnswer(input: { country: string; question: string; asOf?: string; deadline?: number }): AsyncGenerator<LiveEvent> {
+/** The official text one run fetched: another run can read the same text (a model comparison) without fetching it again. */
+export type Fetched = { text: string; url: string; title: string; statutes: boolean; inForceSince: string | null };
+
+export async function* liveAnswer(input: {
+  country: string; question: string; asOf?: string; deadline?: number;
+  /** A SubQ model id for the read (subq-savant-1.5); otherwise the site's model. */
+  model?: string;
+  /** Read this text instead of finding and fetching one (no tool is called). */
+  prefetched?: Fetched;
+  /** Called with the text once it is fetched. */
+  onFetched?: (f: Fetched) => void;
+}): AsyncGenerator<LiveEvent> {
   const { country, question, deadline } = input;
   const us = country === "United States of America";
   const tools: ToolCall[] = [];
@@ -92,71 +103,77 @@ export async function* liveAnswer(input: { country: string; question: string; as
   const done = (kind: StepKind, text: string, call?: ToolCall): LiveEvent =>
     step({ kind, state: call && !call.ok ? "failed" : "done", text, tool: call && `${call.provider} ${call.endpoint}`, costUsd: call?.costUsd, ms: call?.ms });
 
-  // 1. Discover: ask Monid which tools it has for official legal text in this country.
-  yield step({ kind: "discover", state: "running", text: "Asking Monid which tools can reach the official text" });
   let statutes = false;
-  try {
-    const found = await discover(us ? "official US statute text by section as of a date" : `official legislation text ${country}`, 5);
-    statutes = us && found.some((t) => t.provider === "vaquill");
-    yield done("discover", `${found.length} tools found${statutes ? " · US statutes index available" : " · using web search and page fetch"}`);
-  } catch {
-    yield done("discover", "Discovery unavailable · using web search and page fetch");
-  }
-
-  // 2 and 3. Find the official text and fetch all of it.
   let text = "", url = "", title = "";
   let inForceSince: string | null = null;
-  if (statutes) {
-    yield step({ kind: "find", state: "running", text: "Searching the US Code for the section" });
-    const s = await runTool<{ results?: StatuteHit[] }>("vaquill", "/us/statutes/search", { body: { query: question, corpusType: "USC", limit: 3 } }, "find the section", deadline);
-    tools.push(s.call);
-    const hit = s.output?.results?.[0];
-    yield done("find", hit ? `${hit.citation}${hit.title ? ` · ${hit.title}` : ""}` : "No section found", s.call);
-    if (hit) {
-      const when = input.asOf ?? new Date().toISOString().slice(0, 10);
-      yield step({ kind: "fetch", state: "running", text: `Fetching the official text as of ${when}` });
-      const body = (asOf?: string) => runTool<StatuteBody>("vaquill", "/us/statutes/section/{act_id}/body",
-        { pathParams: { act_id: hit.actId }, queryParams: { format: "operative", ...(asOf ? { asOf } : {}) } }, "fetch the text", deadline);
-      let b = await body(when);
-      tools.push(b.call);
-      let later = false;
-      const effective = b.output?.asOf?.currentVersionEffective ?? null;
-      // The index may hold only a text that took effect after the date asked (a later amendment): then the agent
-      // fetches that current text and says so, instead of serving it as the law on the date asked.
-      if (b.output?.available === false && b.output.asOf?.currentVersionEffective) {
-        yield done("fetch", `No text held for ${when}: the current text took effect ${b.output.asOf.currentVersionEffective}`, b.call);
-        yield step({ kind: "fetch", state: "running", text: "Fetching the current text instead" });
-        b = await body();
-        tools.push(b.call);
-        later = true;
-      }
-      text = b.output?.content || b.output?.plain || "";
-      inForceSince = b.output?.asOf?.currentVersionEffective ?? effective;
-      url = b.output?.sourceUrl ?? `https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section${hit.citation.match(/§\s*(\w+)/)?.[1] ?? ""}`;
-      title = later ? `${hit.citation}, current text` : `${hit.citation} as of ${when}`;
-      yield done("fetch", text ? `${text.length.toLocaleString("en-US")} characters${inForceSince ? ` · in force since ${inForceSince}${later ? `, after ${when}` : ""}` : ""}` : "The text could not be fetched", b.call);
-    }
+  if (input.prefetched) {
+    ({ text, url, title, statutes, inForceSince } = input.prefetched);
+    yield done("fetch", `${text.length.toLocaleString("en-US")} characters, fetched by an earlier run`);
   } else {
-    yield step({ kind: "find", state: "running", text: `Searching for ${country}'s official legal text` });
-    const objective = `The official, current legislation text of ${country} (from its government's legal database, in its official language) that states the answer to: ${question}`;
-    const s = await runTool<SearchOut>("parallel", "/search", { body: { objective, search_queries: [`${country} ${keywords(question)} law`, `${country} official legislation ${keywords(question)}`], mode: "fast", max_chars_total: 3000 } }, "find the official text", deadline);
-    tools.push(s.call);
-    const results = s.output?.results ?? [];
-    const pick = results.find((r) => isOfficial(r.url)) ?? results[0];
-    yield done("find", pick ? `${domainOf(pick.url)}${isOfficial(pick.url) ? " · official source" : " · not an official domain"}` : "Nothing found", s.call);
-    if (pick) {
-      yield step({ kind: "fetch", state: "running", text: `Fetching the whole page from ${domainOf(pick.url)}` });
-      const f = await runTool<ScrapeOut>("context.dev", "/web/scrape/markdown", { queryParams: { url: pick.url, includeLinks: true } }, "fetch the page", deadline);
-      tools.push(f.call);
-      text = unlink(f.output?.markdown ?? "");
-      url = f.output?.metadata?.finalUrl ?? pick.url;
-      title = f.output?.metadata?.title ?? pick.title ?? domainOf(url);
-      yield done("fetch", text ? `${text.length.toLocaleString("en-US")} characters of law text` : "The page could not be fetched", f.call);
+    // 1. Discover: ask Monid which tools it has for official legal text in this country.
+    yield step({ kind: "discover", state: "running", text: "Asking Monid which tools can reach the official text" });
+    try {
+      const found = await discover(us ? "official US statute text by section as of a date" : `official legislation text ${country}`, 5);
+      statutes = us && found.some((t) => t.provider === "vaquill");
+      yield done("discover", `${found.length} tools found${statutes ? " · US statutes index available" : " · using web search and page fetch"}`);
+    } catch {
+      yield done("discover", "Discovery unavailable · using web search and page fetch");
+    }
+
+    // 2 and 3. Find the official text and fetch all of it.
+    if (statutes) {
+      yield step({ kind: "find", state: "running", text: "Searching the US Code for the section" });
+      const s = await runTool<{ results?: StatuteHit[] }>("vaquill", "/us/statutes/search", { body: { query: question, corpusType: "USC", limit: 3 } }, "find the section", deadline);
+      tools.push(s.call);
+      const hit = s.output?.results?.[0];
+      yield done("find", hit ? `${hit.citation}${hit.title ? ` · ${hit.title}` : ""}` : "No section found", s.call);
+      if (hit) {
+        const when = input.asOf ?? new Date().toISOString().slice(0, 10);
+        yield step({ kind: "fetch", state: "running", text: `Fetching the official text as of ${when}` });
+        const body = (asOf?: string) => runTool<StatuteBody>("vaquill", "/us/statutes/section/{act_id}/body",
+          { pathParams: { act_id: hit.actId }, queryParams: { format: "operative", ...(asOf ? { asOf } : {}) } }, "fetch the text", deadline);
+        let b = await body(when);
+        tools.push(b.call);
+        let later = false;
+        const effective = b.output?.asOf?.currentVersionEffective ?? null;
+        // The index may hold only a text that took effect after the date asked (a later amendment): then the agent
+        // fetches that current text and says so, instead of serving it as the law on the date asked.
+        if (b.output?.available === false && b.output.asOf?.currentVersionEffective) {
+          yield done("fetch", `No text held for ${when}: the current text took effect ${b.output.asOf.currentVersionEffective}`, b.call);
+          yield step({ kind: "fetch", state: "running", text: "Fetching the current text instead" });
+          b = await body();
+          tools.push(b.call);
+          later = true;
+        }
+        text = b.output?.content || b.output?.plain || "";
+        inForceSince = b.output?.asOf?.currentVersionEffective ?? effective;
+        url = b.output?.sourceUrl ?? `https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section${hit.citation.match(/§\s*(\w+)/)?.[1] ?? ""}`;
+        title = later ? `${hit.citation}, current text` : `${hit.citation} as of ${when}`;
+        yield done("fetch", text ? `${text.length.toLocaleString("en-US")} characters${inForceSince ? ` · in force since ${inForceSince}${later ? `, after ${when}` : ""}` : ""}` : "The text could not be fetched", b.call);
+      }
+    } else {
+      yield step({ kind: "find", state: "running", text: `Searching for ${country}'s official legal text` });
+      const objective = `The official, current legislation text of ${country} (from its government's legal database, in its official language) that states the answer to: ${question}`;
+      const s = await runTool<SearchOut>("parallel", "/search", { body: { objective, search_queries: [`${country} ${keywords(question)} law`, `${country} official legislation ${keywords(question)}`], mode: "fast", max_chars_total: 3000 } }, "find the official text", deadline);
+      tools.push(s.call);
+      const results = s.output?.results ?? [];
+      const pick = results.find((r) => isOfficial(r.url)) ?? results[0];
+      yield done("find", pick ? `${domainOf(pick.url)}${isOfficial(pick.url) ? " · official source" : " · not an official domain"}` : "Nothing found", s.call);
+      if (pick) {
+        yield step({ kind: "fetch", state: "running", text: `Fetching the whole page from ${domainOf(pick.url)}` });
+        const f = await runTool<ScrapeOut>("context.dev", "/web/scrape/markdown", { queryParams: { url: pick.url, includeLinks: true } }, "fetch the page", deadline);
+        tools.push(f.call);
+        text = unlink(f.output?.markdown ?? "");
+        url = f.output?.metadata?.finalUrl ?? pick.url;
+        title = f.output?.metadata?.title ?? pick.title ?? domainOf(url);
+        yield done("fetch", text ? `${text.length.toLocaleString("en-US")} characters of law text` : "The page could not be fetched", f.call);
+      }
     }
   }
   const costUsd = () => tools.reduce((a, t) => a + t.costUsd, 0);
   if (!text) { yield { type: "error", message: "No official text could be fetched for this question." }; return; }
   text = text.slice(0, MAX_CHARS);
+  input.onFetched?.({ text, url, title, statutes, inForceSince });
 
   // 4. Savant reads the whole fetched text.
   yield step({ kind: "read", state: "running", text: `Savant reads all ${text.length.toLocaleString("en-US")} characters` });
@@ -168,7 +185,7 @@ export async function* liveAnswer(input: { country: string; question: string; as
     "AS WRITTEN: <the figure exactly as the quote writes it, in digits or words, e.g. 20 per cent, quinze por cento, 百分の七・八>",
     "If the document does not answer the question, reply exactly: ANSWER: NOT_FOUND",
   ].join("\n");
-  const r = await chat(system, `DOCUMENT (${title}):\n${text}\n\nQUESTION: ${question}`, { maxTokens: 16000, retries: 1, cacheKey: `live:${url}`, deadline });
+  const r = await chat(system, `DOCUMENT (${title}):\n${text}\n\nQUESTION: ${question}`, { maxTokens: 16000, retries: 1, cacheKey: `live:${url}`, deadline, model: input.model });
   const answer = r.text.match(/ANSWER:\s*([\s\S]*?)(?:\n\s*QUOTE:|$)/)?.[1]?.trim() ?? "";
   const quote = (r.text.match(/QUOTE:\s*([\s\S]*?)(?:\n\s*AS WRITTEN:|$)/)?.[1] ?? "").trim().replace(/^["“«]\s*|\s*["”»]$/g, "");
   const asWritten = (r.text.match(/AS WRITTEN:\s*(.+)/)?.[1] ?? "").trim().replace(/^["“«]\s*|\s*["”»]$/g, "");
@@ -194,7 +211,7 @@ export async function* liveAnswer(input: { country: string; question: string; as
       country, question, asOf: statutes ? input.asOf ?? null : null, inForceSince, status, answer: notFound ? "" : answer, quote,
       source: { url, title, domain: domainOf(url), official: officialSource, fetchedAt: new Date().toISOString(), chars: text.length },
       checks: { quoteInText, numberInQuote, officialSource }, asWritten: inWords ? asWritten : null, tools, costUsd: costUsd(),
-      savant: { promptTokens: r.usage.prompt_tokens ?? 0, seconds: r.seconds },
+      savant: { promptTokens: r.usage.prompt_tokens ?? 0, seconds: r.seconds, model: input.model ?? MODEL },
     },
   };
 }
