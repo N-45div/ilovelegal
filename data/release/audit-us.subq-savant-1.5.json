@@ -1,0 +1,1079 @@
+{
+ "model": "subq-savant-1.5",
+ "route": "openrouter",
+ "reasoningEffort": "low",
+ "country": "us",
+ "ranAt": "2026-12-22T16:47:28.625Z",
+ "versions": 444,
+ "sections": 29,
+ "findings": [
+  {
+   "section": "1",
+   "label": "V0019",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) subsection (i) shall not apply, and (B) this section (other than subsection (i)) shall be applied as provided in paragraphs (2) through (6).",
+   "effect": "Replaces the ordinary subsection (i) rate rules with the temporary 2018–2025 rate tables and related modifications, and the temporary regime ceases after 2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0018",
+    "V0019"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "1",
+   "label": "V0014",
+   "applies": "taxable years beginning in calendar year 1994",
+   "quote": "In prescribing the tables under paragraph (1) which apply with respect to taxable years beginning in calendar year 1994, the Secretary shall make no adjustment to the dollar amounts at which the 36 percent rate bracket begins or at which the 39.6 percent rate begins under any table contained in subsection (a), (b), (c), (d), or (e).",
+   "effect": "Disregards inflation adjustment for those two bracket thresholds for 1994 only.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0001",
+    "V0002",
+    "V0003",
+    "V0004",
+    "V0005",
+    "V0006",
+    "V0007",
+    "V0008",
+    "V0009",
+    "V0010",
+    "V0011",
+    "V0012",
+    "V0013",
+    "V0014"
+   ],
+   "editions": "1994–2013",
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0038",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, this section shall be applied as provided in paragraphs (2) through (7).",
+   "effect": "Applies the temporary $2,000 child credit, $400,000/$200,000 phaseout thresholds, $500 credit for other dependents, $1,400 refundable cap, $2,500 earned-income threshold, and Social Security number requirement for 2018–2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0036",
+    "V0037",
+    "V0038"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0038",
+   "applies": "taxable years beginning after December 31, 2020, and before January 1, 2022",
+   "quote": "In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022—",
+   "effect": "Provides the 2021 ARPA child-credit modifications, including full refundability and increased amounts for qualifying children, expiring after 2021.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0038"
+   ],
+   "editions": "2021–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0022",
+   "applies": "taxable years beginning in 1998",
+   "quote": "There shall be allowed as a credit against the tax imposed by this chapter for the taxable year with respect to each qualifying child of the taxpayer an amount equal to $500 ($400 in the case of taxable years beginning in 1998).",
+   "effect": "Sets the child credit at $400 instead of $500 for 1998 only.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0020",
+    "V0021",
+    "V0022"
+   ],
+   "editions": "1997–2000",
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0024",
+   "applies": "taxable years beginning in 2001, 2002, 2003, or 2004 and later years",
+   "quote": "In the case of any taxable year beginning in—The per child amount is— 2001, 2002, 2003, or 2004 $ 600 2005, 2006, 2007, or 2008 700 2009 800 2010 or thereafter 1,000.",
+   "effect": "Sets a temporary scheduled per-child amount, later amended for 2003–2004.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0023",
+    "V0024"
+   ],
+   "editions": "2001–2002",
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0025",
+   "applies": "taxable years beginning in 2003 or 2004 and later years",
+   "quote": "In the case of any taxable year beginning in—The per child amount is— 2003 or 2004 $1,000 2005, 2006, 2007, or 2008 700 2009 800 2010 or thereafter 1,000.",
+   "effect": "Raises the 2003–2004 per-child amount to $1,000 while preserving the temporary later amounts.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0025"
+   ],
+   "editions": "2003–2003",
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0025",
+   "applies": "taxable years beginning before January 1, 2005",
+   "quote": "15 percent (10 percent in the case of taxable years beginning before January 1, 2005) of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $10,000",
+   "effect": "Uses a 10 percent refundable phase-in rate before 2005 and 15 percent thereafter.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0023",
+    "V0024",
+    "V0025"
+   ],
+   "editions": "2001–2003",
+   "ends": 2005,
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0028",
+   "applies": "taxable year beginning in 2008",
+   "quote": "in the case of any taxable year beginning in 2008, the dollar amount in effect for such taxable year under paragraph (1)(B)(i) shall be $8,500.",
+   "effect": "Sets the earned-income threshold at $8,500 for 2008 only.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0028"
+   ],
+   "editions": "2008–2008",
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0029",
+   "applies": "taxable years beginning in 2009 or 2010",
+   "quote": "in the case of any taxable year beginning in 2009 or 2010, the dollar amount in effect for such taxable year under paragraph (1)(B)(i) shall be $3,000.",
+   "effect": "Sets the earned-income threshold at $3,000 for 2009 and 2010.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0029"
+   ],
+   "editions": "2009–2009",
+   "status": "verified"
+  },
+  {
+   "section": "24",
+   "label": "V0034",
+   "applies": "taxable years beginning after 2008 and before 2018",
+   "quote": "In the case of any taxable year beginning after 2008 and before 2018, paragraph (1)(B)(i) shall be applied by substituting \"$3,000\" for \"$10,000\".",
+   "effect": "Applies the $3,000 earned-income threshold for 2009 through 2017.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0034"
+   ],
+   "editions": "2014–2014",
+   "status": "verified"
+  },
+  {
+   "section": "25A",
+   "label": "V0401",
+   "applies": "taxable years beginning before January 1, 2003",
+   "quote": "The Lifetime Learning Credit for any taxpayer for any taxable year is an amount equal to 20 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year ... as does not exceed $10,000 ($5,000 in the case of taxable years beginning before January 1, 2003).",
+   "effect": "Limits the Lifetime Learning Credit base to $5,000 before 2003 and $10,000 thereafter.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0399",
+    "V0400",
+    "V0401",
+    "V0402",
+    "V0403",
+    "V0404",
+    "V0405",
+    "V0406",
+    "V0407",
+    "V0408",
+    "V0409"
+   ],
+   "editions": "1997–2017",
+   "ends": 2003,
+   "status": "verified"
+  },
+  {
+   "section": "25D",
+   "label": "V0422",
+   "applies": "property placed in service after December 31, 2034",
+   "quote": "The credit allowed under this section shall not apply to property placed in service after December 31, 2034.",
+   "effect": "Terminates the residential clean energy credit after 2034.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0422"
+   ],
+   "editions": "2022–2024",
+   "ends": 2035,
+   "status": "verified"
+  },
+  {
+   "section": "25D",
+   "label": "V0421",
+   "applies": "property placed in service after December 31, 2023",
+   "quote": "The credit allowed under this section shall not apply to property placed in service after December 31, 2023.",
+   "effect": "In the 2021 version, terminated the credit, including the then-included biomass fuel expenditure credit, after 2023.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0421"
+   ],
+   "editions": "2020–2021",
+   "ends": 2024,
+   "status": "verified"
+  },
+  {
+   "section": "30D",
+   "label": "V0435",
+   "applies": "vehicles placed in service after December 31, 2032",
+   "quote": "No credit shall be allowed under this section with respect to any vehicle placed in service after December 31, 2032.",
+   "effect": "Terminates the clean vehicle credit after 2032.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0434",
+    "V0435"
+   ],
+   "editions": "2022–2024",
+   "status": "verified"
+  },
+  {
+   "section": "32",
+   "label": "V0040",
+   "applies": "taxable year beginning in 1994",
+   "quote": "In the case of a taxable year beginning in 1994: In the case of an eligible individual with:The earned income amount is:The phaseout amount is: 1 qualifying child $7,750 $11,000 2 or more qualifying children $8,425 $11,000 No qualifying children $4,000 $5,000",
+   "effect": "Provides the transitional 1994 earned-income and phaseout amounts.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0039",
+    "V0040"
+   ],
+   "editions": "1994–1995",
+   "status": "verified"
+  },
+  {
+   "section": "32",
+   "label": "V0046",
+   "applies": "taxable years beginning in 1994 and 1995",
+   "quote": "Transitional percentages for 1995 ... Transitional percentages for 1994",
+   "effect": "Provides the transitional EITC credit and phaseout percentages for 1994 and 1995.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0039",
+    "V0040",
+    "V0041",
+    "V0042",
+    "V0043",
+    "V0044",
+    "V0045",
+    "V0046",
+    "V0047",
+    "V0048",
+    "V0049",
+    "V0050",
+    "V0051",
+    "V0052",
+    "V0053",
+    "V0054"
+   ],
+   "editions": "1994–2013",
+   "status": "verified"
+  },
+  {
+   "section": "32",
+   "label": "V0046",
+   "applies": "taxable years beginning in 2002 through 2007 and after 2007",
+   "quote": "In the case of a joint return filed by an eligible individual and such individual's spouse, the phaseout amount determined under subparagraph (A) shall be increased by— (i) $1,000 in the case of taxable years beginning in 2002, 2003, and 2004, (ii) $2,000 in the case of taxable years beginning in 2005, 2006, and 2007, and (iii) $3,000 in the case of taxable years beginning after 2007.",
+   "effect": "Temporarily increases the joint-return phaseout amount by the scheduled amounts by year.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0045",
+    "V0046",
+    "V0047",
+    "V0048",
+    "V0049",
+    "V0050",
+    "V0051",
+    "V0052",
+    "V0053",
+    "V0054"
+   ],
+   "editions": "2001–2013",
+   "status": "verified"
+  },
+  {
+   "section": "32",
+   "label": "V0052",
+   "applies": "taxable years beginning in 2009, 2010, 2011, or 2012",
+   "quote": "In the case of any taxable year beginning in 2009, 2010, 2011, or 2012— (A) Increased credit percentage for 3 or more qualifying children In the case of a taxpayer with 3 or more qualifying children, the credit percentage is 45 percent. (B) Reduction of marriage penalty (i) In general The dollar amount in effect under paragraph (2)(B) shall be $5,000.",
+   "effect": "Applies a 45 percent credit percentage and a $5,000 joint-return delay for those four years.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0051",
+    "V0052"
+   ],
+   "editions": "2010–2011",
+   "status": "verified"
+  },
+  {
+   "section": "32",
+   "label": "V0055",
+   "applies": "taxable years beginning after 2008 and before 2018",
+   "quote": "In the case of any taxable year beginning after 2008 and before 2018— (A) Increased credit percentage for 3 or more qualifying children In the case of a taxpayer with 3 or more qualifying children, the credit percentage is 45 percent. (B) Reduction of marriage penalty (i) In general The dollar amount in effect under paragraph (2)(B) shall be $5,000.",
+   "effect": "Extends the 45 percent credit percentage and $5,000 joint-return delay through 2017.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0053",
+    "V0054",
+    "V0055"
+   ],
+   "editions": "2012–2014",
+   "status": "verified"
+  },
+  {
+   "section": "32",
+   "label": "V0060",
+   "applies": "taxable years beginning after December 31, 2020, and before January 1, 2022",
+   "quote": "In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022—",
+   "effect": "Applies the 2021 ARPA childless-worker EITC modifications, including lower minimum age, no maximum age, higher percentages, and higher earned-income and phaseout amounts.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0060"
+   ],
+   "editions": "2021–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "36B",
+   "label": "V0442",
+   "applies": "taxable years beginning after December 31, 2020, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026— (I) clause (ii) shall not apply for purposes of adjusting premium percentages under this subparagraph, and (II) the following table shall be applied in lieu of the table contained in clause (i)",
+   "effect": "Applies temporary premium tax credit percentage tables for 2021–2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0442"
+   ],
+   "editions": "2022–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "36B",
+   "label": "V0442",
+   "applies": "taxable years beginning after December 31, 2020, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026, subparagraph (A) shall be applied without regard to \"but does not exceed 400 percent\".",
+   "effect": "",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0442"
+   ],
+   "editions": "2022–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "45",
+   "label": "V0080",
+   "applies": "wind facilities placed in service before January 1, 2022",
+   "quote": "In the case of any facility using wind to produce electricity which is placed in service before January 1, 2022, the amount of the credit determined under subsection (a) (determined after the application of paragraphs (1), (2), and (3) and without regard to this paragraph) shall be reduced by— (A) in the case of any facility the construction of which begins after December 31, 2016, and before January 1, 2018, 20 percent, (B) in the case of any facility the construction of which begins after December 31, 2017, and before January 1, 2019, 40 percent, (C) in the case of any facility the construction of which begins after December 31, 2018, and before January 1, 2020, 60 percent, and (D) in the case of any facility the construction of which begins after December 31, 2019, and before January 1, 2022, 40 percent.",
+   "effect": "Phases down the wind production credit according to construction-begin date for pre-2022 wind facilities.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0080"
+   ],
+   "editions": "2022–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "45",
+   "label": "V0080",
+   "applies": "wind facilities originally placed in service after December 31, 1993, with construction beginning before January 1, 2025",
+   "quote": "In the case of a facility using wind to produce electricity, the term \"qualified facility\" means any facility owned by the taxpayer which is originally placed in service after December 31, 1993, and the construction of which begins before January 1, 2025.",
+   "effect": "Wind facilities must begin construction before 2025 to qualify for the credit.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0080"
+   ],
+   "editions": "2022–2024",
+   "ends": 2025,
+   "status": "verified"
+  },
+  {
+   "section": "63",
+   "label": "V0119",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) Increase in standard deduction Paragraph (2) shall be applied— (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and (ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).",
+   "effect": "Raises the head-of-household and other standard deductions for 2018–2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0117",
+    "V0118",
+    "V0119"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "151",
+   "label": "V0142",
+   "applies": "taxable years beginning after December 31, 2005, and before January 1, 2010",
+   "quote": "In the case of taxable years beginning after December 31, 2005, and before January 1, 2010, the reduction under subparagraph (A) shall be equal to the applicable fraction of the amount which would (but for this subparagraph) be the amount of such reduction.",
+   "effect": "Reduces the personal-exemption phaseout for 2006–2009, with paragraph (3) terminating after 2009.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0141",
+    "V0142"
+   ],
+   "editions": "2005–2011",
+   "ends": 2010,
+   "status": "verified"
+  },
+  {
+   "section": "151",
+   "label": "V0147",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) Exemption amount The term \"exemption amount\" means zero.",
+   "effect": "Sets the personal exemption amount to zero for 2018–2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0147"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "163",
+   "label": "V0168",
+   "applies": "applicable high yield discount obligations issued from September 1, 2008, through December 31, 2009",
+   "quote": "This paragraph shall not apply to any applicable high yield discount obligation issued during the period beginning on September 1, 2008, and ending on December 31, 2009, in exchange (including an exchange resulting from a modification of the debt instrument) for an obligation which is not an applicable high yield discount obligation and the issuer (or obligor) of which is the same as the issuer (or obligor) of such applicable high yield discount obligation.",
+   "effect": "Suspends the AH YDO original-issue-discount rules for qualifying exchanges during that period.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0157",
+    "V0158",
+    "V0159",
+    "V0160",
+    "V0161",
+    "V0162",
+    "V0163",
+    "V0164",
+    "V0165",
+    "V0166",
+    "V0167",
+    "V0168"
+   ],
+   "editions": "2009–2024",
+   "status": "verified"
+  },
+  {
+   "section": "163",
+   "label": "V0168",
+   "applies": "amounts paid or accrued after December 31, 2021, or properly allocable to periods after that date",
+   "quote": "Clause (i) shall not apply to amounts— (I) paid or accrued after December 31, 2021, or (II) properly allocable to any period after such date.",
+   "effect": "Terminates the rule treating qualified mortgage insurance premiums as qualified residence interest after 2021.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0168"
+   ],
+   "editions": "2020–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "163",
+   "label": "V0168",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of taxable years beginning after December 31, 2017, and before January 1, 2026— (I) Disallowance of home equity indebtedness interest Subparagraph (A)(ii) shall not apply. (II) Limitation on acquisition indebtedness Subparagraph (B)(ii) shall be applied by substituting \"$750,000 ($375,000\" for \"$1,000,000 ($500,000\".",
+   "effect": "Disallows home-equity interest and lowers the acquisition-indebtedness limit to $750,000 ($375,000 separate) for 2018–2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0165",
+    "V0166",
+    "V0167",
+    "V0168"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "163",
+   "label": "V0168",
+   "applies": "taxable years beginning in 2019 or 2020",
+   "quote": "In the case of any taxable year beginning in 2019 or 2020, paragraph (1)(B) shall be applied by substituting \"50 percent\" for \"30 percent\".",
+   "effect": "Increases the business-interest deduction limit from 30 percent to 50 percent of adjusted taxable income for 2019 and 2020.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0168"
+   ],
+   "editions": "2020–2024",
+   "status": "verified"
+  },
+  {
+   "section": "164",
+   "label": "V0177",
+   "applies": "taxable years beginning after December 31, 2003, and before January 1, 2014",
+   "quote": "This paragraph shall apply to taxable years beginning after December 31, 2003, and before January 1, 2014.",
+   "effect": "Allows the election to deduct State and local general sales taxes in lieu of income taxes only through 2013 in that version.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0177",
+    "V0178"
+   ],
+   "editions": "2012–2013",
+   "ends": 2014,
+   "status": "verified"
+  },
+  {
+   "section": "164",
+   "label": "V0178",
+   "applies": "purchases after December 31, 2009",
+   "quote": "This paragraph shall not apply to purchases after December 31, 2009.",
+   "effect": "Terminates the qualified motor vehicle sales-tax deduction after 2009.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0175",
+    "V0176",
+    "V0177",
+    "V0178"
+   ],
+   "editions": "2009–2013",
+   "ends": 2010,
+   "status": "verified"
+  },
+  {
+   "section": "164",
+   "label": "V0182",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of an individual and a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) foreign real property taxes shall not be taken into account under subsection (a)(1), and (B) the aggregate amount of taxes taken into account under paragraphs (1), (2), and (3) of subsection (a) and paragraph (5) of this subsection for any taxable year shall not exceed $10,000 ($5,000 in the case of a married individual filing a separate return).",
+   "effect": "Disallows foreign real-property taxes and caps the State and local tax deduction at $10,000 ($5,000 separate) for 2018–2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0181",
+    "V0182"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "168",
+   "label": "V0207",
+   "applies": "property placed in service after September 27, 2017, through 2026, with phase-down percentages",
+   "quote": "For purposes of this subsection— (A) In general Except as otherwise provided in this paragraph, the term \"applicable percentage\" means— (i) in the case of property placed in service after September 27, 2017, and before January 1, 2023, 100 percent, (ii) in the case of property placed in service after December 31, 2022, and before January 1, 2024, 80 percent, (iii) in the case of property placed in service after December 31, 2023, and before January 1, 2025, 60 percent, (iv) in the case of property placed in service after December 31, 2024, and before January 1, 2026, 40 percent, and (v) in the case of property placed in service after December 31, 2025, and before January 1, 2027, 20 percent.",
+   "effect": "Allows temporary bonus depreciation, phased down from 100 percent to 20 percent for 2023–2026.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0202",
+    "V0203",
+    "V0204",
+    "V0205",
+    "V0206",
+    "V0207"
+   ],
+   "editions": "2017–2024",
+   "ends": 2023,
+   "status": "verified"
+  },
+  {
+   "section": "168",
+   "label": "V0207",
+   "applies": "property placed in service after December 31, 2021",
+   "quote": "This subsection shall not apply to property placed in service after December 31, 2021.",
+   "effect": "Terminates the Indian-reservation accelerated depreciation recovery periods after 2021.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0205",
+    "V0206",
+    "V0207"
+   ],
+   "editions": "2020–2024",
+   "ends": 2022,
+   "status": "verified"
+  },
+  {
+   "section": "170",
+   "label": "V0233",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of any contribution of cash to an organization described in subparagraph (A), the total amount of such contributions which may be taken into account under subsection (a) for any taxable year beginning after December 31, 2017, and before January 1, 2026, shall not exceed 60 percent of the taxpayer's contribution base for such year.",
+   "effect": "Raises the annual limit for cash charitable contributions to 60 percent of contribution base for 2018–2025.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0229",
+    "V0230",
+    "V0231",
+    "V0232",
+    "V0233"
+   ],
+   "editions": "2017–2024",
+   "ends": 2026,
+   "status": "verified"
+  },
+  {
+   "section": "170",
+   "label": "V0233",
+   "applies": "taxable year beginning in 2021",
+   "quote": "In the case of any taxable year beginning in 2021, if the individual does not elect to itemize deductions for such taxable year, the deduction under this section shall be equal to the deduction, not in excess of $300 ($600 in the case of a joint return), which would be determined under this section if the only charitable contributions taken into account in determining such deduction were contributions made in cash during such taxable year",
+   "effect": "Allows an above-the-line cash charitable deduction up to $300 ($600 joint) for non-itemizers in 2021 only.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0231",
+    "V0232",
+    "V0233"
+   ],
+   "editions": "2020–2024",
+   "status": "verified"
+  },
+  {
+   "section": "179",
+   "label": "V0251",
+   "applies": "taxable years beginning after 2007 and before 2010; after 2009 and before 2015; and after 2014",
+   "quote": "The aggregate cost which may be taken into account under subsection (a) for any taxable year shall not exceed— (A) $250,000 in the case of taxable years beginning after 2007 and before 2010, (B) $500,000 in the case of taxable years beginning after 2009 and before 2015, and (C) $25,000 in the case of taxable years beginning after 2014.",
+   "effect": "Sets temporary section 179 expensing limits for those periods.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0251"
+   ],
+   "editions": "2014–2014",
+   "status": "verified"
+  },
+  {
+   "section": "219",
+   "label": "V0266",
+   "applies": "taxable years beginning after December 31, 2009",
+   "quote": "(v) Termination This subparagraph shall not apply to taxable years beginning after December 31, 2009.",
+   "effect": "Terminates the special catch-up contribution for certain individuals after 2009.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0262",
+    "V0263",
+    "V0264",
+    "V0265",
+    "V0266"
+   ],
+   "editions": "2006–2013",
+   "ends": 2010,
+   "status": "verified"
+  },
+  {
+   "section": "223",
+   "label": "V0291",
+   "applies": "taxable years beginning in 2004 through 2008 and 2009 and thereafter",
+   "quote": "For taxable years beginning in:The additional contribution amount is: 2004 $500 2005 $600 2006 $700 2007 $800 2008 $900 2009 and thereafter $1,000.",
+   "effect": "Sets the HSA catch-up contribution amount for age 55 or older on a temporary rising schedule and $1,000 thereafter.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0286",
+    "V0287",
+    "V0288",
+    "V0289",
+    "V0290",
+    "V0291"
+   ],
+   "editions": "2014–2024",
+   "status": "verified"
+  },
+  {
+   "section": "223",
+   "label": "V0291",
+   "applies": "months beginning after March 31, 2022, and before January 1, 2023, and plan years beginning on or before December 31, 2021, or after December 31, 2022, and before January 1, 2025",
+   "quote": "In the case of— (i) months beginning after March 31, 2022, and before January 1, 2023, and (ii) plan years beginning on or before December 31, 2021, or after December 31, 2022, and before January 1, 2025, a plan shall not fail to be treated as a high deductible health plan by reason of failing to have a deductible for telehealth and other remote care services.",
+   "effect": "Provides a temporary telehealth/deductible safe harbor for HSAs during those periods.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0291"
+   ],
+   "editions": "2022–2024",
+   "ends": 2023,
+   "status": "verified"
+  },
+  {
+   "section": "402",
+   "label": "V0313",
+   "applies": "distributions during 2020",
+   "quote": "If all or any portion of a distribution during 2020 is treated as an eligible rollover distribution but would not be so treated if the minimum distribution requirements under section 401(a)(9) had applied during 2020, such distribution shall not be treated as an eligible rollover distribution for purposes of section 401(a)(31) or 3405(c) or subsection (f) of this section.",
+   "effect": "Treats certain 2020 distributions as not eligible rollover distributions for 2020 only.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0311",
+    "V0312",
+    "V0313"
+   ],
+   "editions": "2020–2024",
+   "status": "verified"
+  },
+  {
+   "section": "1202",
+   "label": "V0369",
+   "applies": "qualified small business stock acquired after the enactment of that paragraph and on or before the enactment of the Creating Small Business Jobs Act of 2010",
+   "quote": "In the case of qualified small business stock acquired after the date of the enactment of this paragraph and on or before the date of the enactment of the Creating Small Business Jobs Act of 2010— (A) paragraph (1) shall be applied by substituting \"75 percent\" for \"50 percent\", and (B) paragraph (2) shall not apply.",
+   "effect": "Provides a 75 percent exclusion for qualifying stock acquired in that limited period.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0363",
+    "V0364",
+    "V0365",
+    "V0366",
+    "V0367",
+    "V0368",
+    "V0369"
+   ],
+   "editions": "2010–2024",
+   "status": "verified"
+  },
+  {
+   "section": "1202",
+   "label": "V0369",
+   "applies": "gain attributable to periods after December 31, 2018",
+   "quote": "Subparagraph (A) shall not apply to gain attributable to periods after December 31, 2018.",
+   "effect": "Terminates the 60 percent empowerment-zone small-business-stock exclusion for gain attributable after 2018.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0364",
+    "V0365",
+    "V0366",
+    "V0367",
+    "V0368",
+    "V0369"
+   ],
+   "editions": "2012–2024",
+   "ends": 2019,
+   "status": "verified"
+  },
+  {
+   "section": "25D",
+   "label": "V0422",
+   "applies": "property placed in service after December 31, 2015, through December 31, 2034",
+   "quote": "For purposes of subsection (a), the applicable percentage shall be— (1) in the case of property placed in service after December 31, 2016, and before January 1, 2020, 30 percent, (2) in the case of property placed in service after December 31, 2019, and before January 1, 2022, 26 percent, (3) in the case of property placed in service after December 31, 2021, and before January 1, 2033, 30 percent, (4) in the case of property placed in service after December 31, 2032, and before January 1, 2034, 26 percent, and (5) in the case of property placed in service after December 31, 2033, and before January 1, 2035, 22 percent.",
+   "effect": "Sets scheduled residential clean-energy credit percentages and phases the credit down after 2032.",
+   "checks": {
+    "quoteInVersion": true,
+    "versionOfSection": true,
+    "periodInQuote": false
+   },
+   "printedIn": [
+    "V0422"
+   ],
+   "editions": "2022–2024",
+   "ends": 2020,
+   "status": "flagged"
+  },
+  {
+   "section": "55",
+   "label": "V0103",
+   "applies": "taxable years beginning after December 31, 2017, and before January 1, 2026",
+   "quote": "In the case of any taxable year beginning after December 31, 2017, and before January 1, 2026— (i) paragraph (1) shall be applied— (I) by substituting \"$109,400\" for \"$78,750\" in subparagraph (A), and (II) by substituting \"$70,300\" for \"$50,600\" in subparagraph (B), and (ii) paragraph (2) shall be applied— (I) by substituting \"$1,000,000\" for \"$150,000\" in subparagraph (A), (II) by substituting \"50 percent of the dollar amount applicable under subparagraph (A)\" for \"$112,500\" in subparagraph (B), and (III) in the case of a taxpayer described in paragraph (1)(D), without regard to the substitution under subclause (I).",
+   "effect": "Raises the AMT exemption amounts and phaseout thresholds for 2018–2025.",
+   "checks": {
+    "quoteInVersion": false,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0100",
+    "V0101"
+   ],
+   "editions": "2017–2018",
+   "ends": 2026,
+   "status": "flagged"
+  },
+  {
+   "section": "63",
+   "label": "V0109",
+   "applies": "taxable years beginning in 2003 through 2009",
+   "quote": "For taxable years beginning in calendar year—The applicable percentage is— 2003 and 2004 200 2005 174 2006 184 2007 187 2008 190 2009 and thereafter 200.",
+   "effect": "Temporarily increases the joint-return standard deduction percentage for 2003–2008 and restores 200 percent in 2009 and thereafter.",
+   "checks": {
+    "quoteInVersion": false,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [],
+   "editions": "",
+   "status": "flagged"
+  },
+  {
+   "section": "219",
+   "label": "V0260",
+   "applies": "taxable years beginning in 2002 through 2004, 2005 through 2007, and 2008 and thereafter",
+   "quote": "In the case of any taxable year beginning in: The deductible amount is: 2002 through 2004 $3,000 2005 through 2007 $4,000 2008 and thereafter $5,000.",
+   "effect": "Sets the IRA deduction limit on a temporary rising schedule.",
+   "checks": {
+    "quoteInVersion": false,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [],
+   "editions": "",
+   "status": "flagged"
+  },
+  {
+   "section": "408",
+   "label": "V0330",
+   "applies": "distributions made in taxable years beginning after December 31, 2014",
+   "quote": "This paragraph shall not apply to distributions made in taxable years beginning after December 31, 2014.",
+   "effect": "Terminates that version of the qualified charitable distribution exclusion after 2014.",
+   "checks": {
+    "quoteInVersion": false,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0331"
+   ],
+   "editions": "2014–2014",
+   "ends": 2015,
+   "status": "flagged"
+  },
+  {
+   "section": "408",
+   "label": "V0330",
+   "applies": "years beginning in 2002 through 2005 and 2005 or thereafter",
+   "quote": "For purposes of subparagraph (A)(ii), the applicable dollar amount shall be the amount determined in accordance with the following table: For years beginning in calendar year: 2002 $7,000 2003 $8,000 2004 $9,000 2005 or thereafter $10,000.",
+   "effect": "Sets the SIMPLE retirement account elective-deferral limit on a temporary rising schedule and $10,000 thereafter.",
+   "checks": {
+    "quoteInVersion": false,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [],
+   "editions": "",
+   "status": "flagged"
+  },
+  {
+   "section": "529",
+   "label": "V0350",
+   "applies": "expenses paid or incurred in 2009 or 2010",
+   "quote": "(iii) expenses paid or incurred in 2009 or 2010 for the purchase of any computer technology or equipment (as defined in section 170(e)(6)(F)(i)) or Internet access and related services, if such technology, equipment, or services are to be used by the beneficiary and the beneficiary's family during any of the years the beneficiary is enrolled at an eligible educational institution.",
+   "effect": "Treats computer technology and Internet costs as qualified higher-education expenses only for 2009–2010.",
+   "checks": {
+    "quoteInVersion": false,
+    "versionOfSection": true,
+    "periodInQuote": true
+   },
+   "printedIn": [
+    "V0348",
+    "V0349"
+   ],
+   "editions": "2009–2013",
+   "status": "flagged"
+  }
+ ],
+ "textSearch": {
+  "phrase": "\"after December 31, 2025\" or \"before January 1, 2026\"",
+  "sections": [
+   "1",
+   "24",
+   "36B",
+   "55",
+   "63",
+   "151",
+   "163",
+   "164",
+   "168",
+   "170",
+   "199A",
+   "529",
+   "2010"
+  ]
+ },
+ "seconds": 355.695,
+ "usage": {
+  "promptTokens": 2760742,
+  "cachedTokens": 0,
+  "completionTokens": 32768
+ },
+ "raw": "FINDING\nSECTION: 1\nVERSION: V0019\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) subsection (i) shall not apply, and (B) this section (other than subsection (i)) shall be applied as provided in paragraphs (2) through (6).\"\nEFFECT: Replaces the ordinary subsection (i) rate rules with the temporary 2018–2025 rate tables and related modifications, and the temporary regime ceases after 2025.\n\nFINDING\nSECTION: 1\nVERSION: V0014\nAPPLIES: taxable years beginning in calendar year 1994\nQUOTE: \"In prescribing the tables under paragraph (1) which apply with respect to taxable years beginning in calendar year 1994, the Secretary shall make no adjustment to the dollar amounts at which the 36 percent rate bracket begins or at which the 39.6 percent rate begins under any table contained in subsection (a), (b), (c), (d), or (e).\"\nEFFECT: Disregards inflation adjustment for those two bracket thresholds for 1994 only.\n\nFINDING\nSECTION: 24\nVERSION: V0038\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, this section shall be applied as provided in paragraphs (2) through (7).\"\nEFFECT: Applies the temporary $2,000 child credit, $400,000/$200,000 phaseout thresholds, $500 credit for other dependents, $1,400 refundable cap, $2,500 earned-income threshold, and Social Security number requirement for 2018–2025.\n\nFINDING\nSECTION: 24\nVERSION: V0038\nAPPLIES: taxable years beginning after December 31, 2020, and before January 1, 2022\nQUOTE: \"In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022—\"\nEFFECT: Provides the 2021 ARPA child-credit modifications, including full refundability and increased amounts for qualifying children, expiring after 2021.\n\nFINDING\nSECTION: 24\nVERSION: V0022\nAPPLIES: taxable years beginning in 1998\nQUOTE: \"There shall be allowed as a credit against the tax imposed by this chapter for the taxable year with respect to each qualifying child of the taxpayer an amount equal to $500 ($400 in the case of taxable years beginning in 1998).\"\nEFFECT: Sets the child credit at $400 instead of $500 for 1998 only.\n\nFINDING\nSECTION: 24\nVERSION: V0024\nAPPLIES: taxable years beginning in 2001, 2002, 2003, or 2004 and later years\nQUOTE: \"In the case of any taxable year beginning in—The per child amount is— 2001, 2002, 2003, or 2004 $ 600 2005, 2006, 2007, or 2008 700 2009 800 2010 or thereafter 1,000.\"\nEFFECT: Sets a temporary scheduled per-child amount, later amended for 2003–2004.\n\nFINDING\nSECTION: 24\nVERSION: V0025\nAPPLIES: taxable years beginning in 2003 or 2004 and later years\nQUOTE: \"In the case of any taxable year beginning in—The per child amount is— 2003 or 2004 $1,000 2005, 2006, 2007, or 2008 700 2009 800 2010 or thereafter 1,000.\"\nEFFECT: Raises the 2003–2004 per-child amount to $1,000 while preserving the temporary later amounts.\n\nFINDING\nSECTION: 24\nVERSION: V0025\nAPPLIES: taxable years beginning before January 1, 2005\nQUOTE: \"15 percent (10 percent in the case of taxable years beginning before January 1, 2005) of so much of the taxpayer's earned income (within the meaning of section 32) which is taken into account in computing taxable income for the taxable year as exceeds $10,000\"\nEFFECT: Uses a 10 percent refundable phase-in rate before 2005 and 15 percent thereafter.\n\nFINDING\nSECTION: 24\nVERSION: V0028\nAPPLIES: taxable year beginning in 2008\nQUOTE: \"in the case of any taxable year beginning in 2008, the dollar amount in effect for such taxable year under paragraph (1)(B)(i) shall be $8,500.\"\nEFFECT: Sets the earned-income threshold at $8,500 for 2008 only.\n\nFINDING\nSECTION: 24\nVERSION: V0029\nAPPLIES: taxable years beginning in 2009 or 2010\nQUOTE: \"in the case of any taxable year beginning in 2009 or 2010, the dollar amount in effect for such taxable year under paragraph (1)(B)(i) shall be $3,000.\"\nEFFECT: Sets the earned-income threshold at $3,000 for 2009 and 2010.\n\nFINDING\nSECTION: 24\nVERSION: V0034\nAPPLIES: taxable years beginning after 2008 and before 2018\nQUOTE: \"In the case of any taxable year beginning after 2008 and before 2018, paragraph (1)(B)(i) shall be applied by substituting \"$3,000\" for \"$10,000\".\"\nEFFECT: Applies the $3,000 earned-income threshold for 2009 through 2017.\n\nFINDING\nSECTION: 32\nVERSION: V0040\nAPPLIES: taxable year beginning in 1994\nQUOTE: \"In the case of a taxable year beginning in 1994: In the case of an eligible individual with:The earned income amount is:The phaseout amount is: 1 qualifying child $7,750 $11,000 2 or more qualifying children $8,425 $11,000 No qualifying children $4,000 $5,000\"\nEFFECT: Provides the transitional 1994 earned-income and phaseout amounts.\n\nFINDING\nSECTION: 32\nVERSION: V0046\nAPPLIES: taxable years beginning in 1994 and 1995\nQUOTE: \"Transitional percentages for 1995 ... Transitional percentages for 1994\"\nEFFECT: Provides the transitional EITC credit and phaseout percentages for 1994 and 1995.\n\nFINDING\nSECTION: 32\nVERSION: V0046\nAPPLIES: taxable years beginning in 2002 through 2007 and after 2007\nQUOTE: \"In the case of a joint return filed by an eligible individual and such individual's spouse, the phaseout amount determined under subparagraph (A) shall be increased by— (i) $1,000 in the case of taxable years beginning in 2002, 2003, and 2004, (ii) $2,000 in the case of taxable years beginning in 2005, 2006, and 2007, and (iii) $3,000 in the case of taxable years beginning after 2007.\"\nEFFECT: Temporarily increases the joint-return phaseout amount by the scheduled amounts by year.\n\nFINDING\nSECTION: 32\nVERSION: V0052\nAPPLIES: taxable years beginning in 2009, 2010, 2011, or 2012\nQUOTE: \"In the case of any taxable year beginning in 2009, 2010, 2011, or 2012— (A) Increased credit percentage for 3 or more qualifying children In the case of a taxpayer with 3 or more qualifying children, the credit percentage is 45 percent. (B) Reduction of marriage penalty (i) In general The dollar amount in effect under paragraph (2)(B) shall be $5,000.\"\nEFFECT: Applies a 45 percent credit percentage and a $5,000 joint-return delay for those four years.\n\nFINDING\nSECTION: 32\nVERSION: V0055\nAPPLIES: taxable years beginning after 2008 and before 2018\nQUOTE: \"In the case of any taxable year beginning after 2008 and before 2018— (A) Increased credit percentage for 3 or more qualifying children In the case of a taxpayer with 3 or more qualifying children, the credit percentage is 45 percent. (B) Reduction of marriage penalty (i) In general The dollar amount in effect under paragraph (2)(B) shall be $5,000.\"\nEFFECT: Extends the 45 percent credit percentage and $5,000 joint-return delay through 2017.\n\nFINDING\nSECTION: 32\nVERSION: V0060\nAPPLIES: taxable years beginning after December 31, 2020, and before January 1, 2022\nQUOTE: \"In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022—\"\nEFFECT: Applies the 2021 ARPA childless-worker EITC modifications, including lower minimum age, no maximum age, higher percentages, and higher earned-income and phaseout amounts.\n\nFINDING\nSECTION: 45\nVERSION: V0080\nAPPLIES: wind facilities placed in service before January 1, 2022\nQUOTE: \"In the case of any facility using wind to produce electricity which is placed in service before January 1, 2022, the amount of the credit determined under subsection (a) (determined after the application of paragraphs (1), (2), and (3) and without regard to this paragraph) shall be reduced by— (A) in the case of any facility the construction of which begins after December 31, 2016, and before January 1, 2018, 20 percent, (B) in the case of any facility the construction of which begins after December 31, 2017, and before January 1, 2019, 40 percent, (C) in the case of any facility the construction of which begins after December 31, 2018, and before January 1, 2020, 60 percent, and (D) in the case of any facility the construction of which begins after December 31, 2019, and before January 1, 2022, 40 percent.\"\nEFFECT: Phases down the wind production credit according to construction-begin date for pre-2022 wind facilities.\n\nFINDING\nSECTION: 45\nVERSION: V0080\nAPPLIES: wind facilities originally placed in service after December 31, 1993, with construction beginning before January 1, 2025\nQUOTE: \"In the case of a facility using wind to produce electricity, the term \"qualified facility\" means any facility owned by the taxpayer which is originally placed in service after December 31, 1993, and the construction of which begins before January 1, 2025.\"\nEFFECT: Wind facilities must begin construction before 2025 to qualify for the credit.\n\nFINDING\nSECTION: 55\nVERSION: V0103\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of any taxable year beginning after December 31, 2017, and before January 1, 2026— (i) paragraph (1) shall be applied— (I) by substituting \"$109,400\" for \"$78,750\" in subparagraph (A), and (II) by substituting \"$70,300\" for \"$50,600\" in subparagraph (B), and (ii) paragraph (2) shall be applied— (I) by substituting \"$1,000,000\" for \"$150,000\" in subparagraph (A), (II) by substituting \"50 percent of the dollar amount applicable under subparagraph (A)\" for \"$112,500\" in subparagraph (B), and (III) in the case of a taxpayer described in paragraph (1)(D), without regard to the substitution under subclause (I).\"\nEFFECT: Raises the AMT exemption amounts and phaseout thresholds for 2018–2025.\n\nFINDING\nSECTION: 63\nVERSION: V0109\nAPPLIES: taxable years beginning in 2003 through 2009\nQUOTE: \"For taxable years beginning in calendar year—The applicable percentage is— 2003 and 2004 200 2005 174 2006 184 2007 187 2008 190 2009 and thereafter 200.\"\nEFFECT: Temporarily increases the joint-return standard deduction percentage for 2003–2008 and restores 200 percent in 2009 and thereafter.\n\nFINDING\nSECTION: 63\nVERSION: V0119\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) Increase in standard deduction Paragraph (2) shall be applied— (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and (ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).\"\nEFFECT: Raises the head-of-household and other standard deductions for 2018–2025.\n\nFINDING\nSECTION: 151\nVERSION: V0142\nAPPLIES: taxable years beginning after December 31, 2005, and before January 1, 2010\nQUOTE: \"In the case of taxable years beginning after December 31, 2005, and before January 1, 2010, the reduction under subparagraph (A) shall be equal to the applicable fraction of the amount which would (but for this subparagraph) be the amount of such reduction.\"\nEFFECT: Reduces the personal-exemption phaseout for 2006–2009, with paragraph (3) terminating after 2009.\n\nFINDING\nSECTION: 151\nVERSION: V0147\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) Exemption amount The term \"exemption amount\" means zero.\"\nEFFECT: Sets the personal exemption amount to zero for 2018–2025.\n\nFINDING\nSECTION: 163\nVERSION: V0168\nAPPLIES: applicable high yield discount obligations issued from September 1, 2008, through December 31, 2009\nQUOTE: \"This paragraph shall not apply to any applicable high yield discount obligation issued during the period beginning on September 1, 2008, and ending on December 31, 2009, in exchange (including an exchange resulting from a modification of the debt instrument) for an obligation which is not an applicable high yield discount obligation and the issuer (or obligor) of which is the same as the issuer (or obligor) of such applicable high yield discount obligation.\"\nEFFECT: Suspends the AH YDO original-issue-discount rules for qualifying exchanges during that period.\n\nFINDING\nSECTION: 163\nVERSION: V0168\nAPPLIES: amounts paid or accrued after December 31, 2021, or properly allocable to periods after that date\nQUOTE: \"Clause (i) shall not apply to amounts— (I) paid or accrued after December 31, 2021, or (II) properly allocable to any period after such date.\"\nEFFECT: Terminates the rule treating qualified mortgage insurance premiums as qualified residence interest after 2021.\n\nFINDING\nSECTION: 163\nVERSION: V0168\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of taxable years beginning after December 31, 2017, and before January 1, 2026— (I) Disallowance of home equity indebtedness interest Subparagraph (A)(ii) shall not apply. (II) Limitation on acquisition indebtedness Subparagraph (B)(ii) shall be applied by substituting \"$750,000 ($375,000\" for \"$1,000,000 ($500,000\".\"\nEFFECT: Disallows home-equity interest and lowers the acquisition-indebtedness limit to $750,000 ($375,000 separate) for 2018–2025.\n\nFINDING\nSECTION: 163\nVERSION: V0168\nAPPLIES: taxable years beginning in 2019 or 2020\nQUOTE: \"In the case of any taxable year beginning in 2019 or 2020, paragraph (1)(B) shall be applied by substituting \"50 percent\" for \"30 percent\".\"\nEFFECT: Increases the business-interest deduction limit from 30 percent to 50 percent of adjusted taxable income for 2019 and 2020.\n\nFINDING\nSECTION: 164\nVERSION: V0177\nAPPLIES: taxable years beginning after December 31, 2003, and before January 1, 2014\nQUOTE: \"This paragraph shall apply to taxable years beginning after December 31, 2003, and before January 1, 2014.\"\nEFFECT: Allows the election to deduct State and local general sales taxes in lieu of income taxes only through 2013 in that version.\n\nFINDING\nSECTION: 164\nVERSION: V0178\nAPPLIES: purchases after December 31, 2009\nQUOTE: \"This paragraph shall not apply to purchases after December 31, 2009.\"\nEFFECT: Terminates the qualified motor vehicle sales-tax deduction after 2009.\n\nFINDING\nSECTION: 164\nVERSION: V0182\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of an individual and a taxable year beginning after December 31, 2017, and before January 1, 2026— (A) foreign real property taxes shall not be taken into account under subsection (a)(1), and (B) the aggregate amount of taxes taken into account under paragraphs (1), (2), and (3) of subsection (a) and paragraph (5) of this subsection for any taxable year shall not exceed $10,000 ($5,000 in the case of a married individual filing a separate return).\"\nEFFECT: Disallows foreign real-property taxes and caps the State and local tax deduction at $10,000 ($5,000 separate) for 2018–2025.\n\nFINDING\nSECTION: 168\nVERSION: V0207\nAPPLIES: property placed in service after September 27, 2017, through 2026, with phase-down percentages\nQUOTE: \"For purposes of this subsection— (A) In general Except as otherwise provided in this paragraph, the term \"applicable percentage\" means— (i) in the case of property placed in service after September 27, 2017, and before January 1, 2023, 100 percent, (ii) in the case of property placed in service after December 31, 2022, and before January 1, 2024, 80 percent, (iii) in the case of property placed in service after December 31, 2023, and before January 1, 2025, 60 percent, (iv) in the case of property placed in service after December 31, 2024, and before January 1, 2026, 40 percent, and (v) in the case of property placed in service after December 31, 2025, and before January 1, 2027, 20 percent.\"\nEFFECT: Allows temporary bonus depreciation, phased down from 100 percent to 20 percent for 2023–2026.\n\nFINDING\nSECTION: 168\nVERSION: V0207\nAPPLIES: property placed in service after December 31, 2021\nQUOTE: \"This subsection shall not apply to property placed in service after December 31, 2021.\"\nEFFECT: Terminates the Indian-reservation accelerated depreciation recovery periods after 2021.\n\nFINDING\nSECTION: 170\nVERSION: V0233\nAPPLIES: taxable years beginning after December 31, 2017, and before January 1, 2026\nQUOTE: \"In the case of any contribution of cash to an organization described in subparagraph (A), the total amount of such contributions which may be taken into account under subsection (a) for any taxable year beginning after December 31, 2017, and before January 1, 2026, shall not exceed 60 percent of the taxpayer's contribution base for such year.\"\nEFFECT: Raises the annual limit for cash charitable contributions to 60 percent of contribution base for 2018–2025.\n\nFINDING\nSECTION: 170\nVERSION: V0233\nAPPLIES: taxable year beginning in 2021\nQUOTE: \"In the case of any taxable year beginning in 2021, if the individual does not elect to itemize deductions for such taxable year, the deduction under this section shall be equal to the deduction, not in excess of $300 ($600 in the case of a joint return), which would be determined under this section if the only charitable contributions taken into account in determining such deduction were contributions made in cash during such taxable year\"\nEFFECT: Allows an above-the-line cash charitable deduction up to $300 ($600 joint) for non-itemizers in 2021 only.\n\nFINDING\nSECTION: 179\nVERSION: V0251\nAPPLIES: taxable years beginning after 2007 and before 2010; after 2009 and before 2015; and after 2014\nQUOTE: \"The aggregate cost which may be taken into account under subsection (a) for any taxable year shall not exceed— (A) $250,000 in the case of taxable years beginning after 2007 and before 2010, (B) $500,000 in the case of taxable years beginning after 2009 and before 2015, and (C) $25,000 in the case of taxable years beginning after 2014.\"\nEFFECT: Sets temporary section 179 expensing limits for those periods.\n\nFINDING\nSECTION: 219\nVERSION: V0260\nAPPLIES: taxable years beginning in 2002 through 2004, 2005 through 2007, and 2008 and thereafter\nQUOTE: \"In the case of any taxable year beginning in: The deductible amount is: 2002 through 2004 $3,000 2005 through 2007 $4,000 2008 and thereafter $5,000.\"\nEFFECT: Sets the IRA deduction limit on a temporary rising schedule.\n\nFINDING\nSECTION: 219\nVERSION: V0266\nAPPLIES: taxable years beginning after December 31, 2009\nQUOTE: \"(v) Termination This subparagraph shall not apply to taxable years beginning after December 31, 2009.\"\nEFFECT: Terminates the special catch-up contribution for certain individuals after 2009.\n\nFINDING\nSECTION: 223\nVERSION: V0291\nAPPLIES: taxable years beginning in 2004 through 2008 and 2009 and thereafter\nQUOTE: \"For taxable years beginning in:The additional contribution amount is: 2004 $500 2005 $600 2006 $700 2007 $800 2008 $900 2009 and thereafter $1,000.\"\nEFFECT: Sets the HSA catch-up contribution amount for age 55 or older on a temporary rising schedule and $1,000 thereafter.\n\nFINDING\nSECTION: 223\nVERSION: V0291\nAPPLIES: months beginning after March 31, 2022, and before January 1, 2023, and plan years beginning on or before December 31, 2021, or after December 31, 2022, and before January 1, 2025\nQUOTE: \"In the case of— (i) months beginning after March 31, 2022, and before January 1, 2023, and (ii) plan years beginning on or before December 31, 2021, or after December 31, 2022, and before January 1, 2025, a plan shall not fail to be treated as a high deductible health plan by reason of failing to have a deductible for telehealth and other remote care services.\"\nEFFECT: Provides a temporary telehealth/deductible safe harbor for HSAs during those periods.\n\nFINDING\nSECTION: 402\nVERSION: V0313\nAPPLIES: distributions during 2020\nQUOTE: \"If all or any portion of a distribution during 2020 is treated as an eligible rollover distribution but would not be so treated if the minimum distribution requirements under section 401(a)(9) had applied during 2020, such distribution shall not be treated as an eligible rollover distribution for purposes of section 401(a)(31) or 3405(c) or subsection (f) of this section.\"\nEFFECT: Treats certain 2020 distributions as not eligible rollover distributions for 2020 only.\n\nFINDING\nSECTION: 408\nVERSION: V0330\nAPPLIES: distributions made in taxable years beginning after December 31, 2014\nQUOTE: \"This paragraph shall not apply to distributions made in taxable years beginning after December 31, 2014.\"\nEFFECT: Terminates that version of the qualified charitable distribution exclusion after 2014.\n\nFINDING\nSECTION: 408\nVERSION: V0330\nAPPLIES: years beginning in 2002 through 2005 and 2005 or thereafter\nQUOTE: \"For purposes of subparagraph (A)(ii), the applicable dollar amount shall be the amount determined in accordance with the following table: For years beginning in calendar year: 2002 $7,000 2003 $8,000 2004 $9,000 2005 or thereafter $10,000.\"\nEFFECT: Sets the SIMPLE retirement account elective-deferral limit on a temporary rising schedule and $10,000 thereafter.\n\nFINDING\nSECTION: 529\nVERSION: V0350\nAPPLIES: expenses paid or incurred in 2009 or 2010\nQUOTE: \"(iii) expenses paid or incurred in 2009 or 2010 for the purchase of any computer technology or equipment (as defined in section 170(e)(6)(F)(i)) or Internet access and related services, if such technology, equipment, or services are to be used by the beneficiary and the beneficiary's family during any of the years the beneficiary is enrolled at an eligible educational institution.\"\nEFFECT: Treats computer technology and Internet costs as qualified higher-education expenses only for 2009–2010.\n\nFINDING\nSECTION: 1202\nVERSION: V0369\nAPPLIES: qualified small business stock acquired after the enactment of that paragraph and on or before the enactment of the Creating Small Business Jobs Act of 2010\nQUOTE: \"In the case of qualified small business stock acquired after the date of the enactment of this paragraph and on or before the date of the enactment of the Creating Small Business Jobs Act of 2010— (A) paragraph (1) shall be applied by substituting \"75 percent\" for \"50 percent\", and (B) paragraph (2) shall not apply.\"\nEFFECT: Provides a 75 percent exclusion for qualifying stock acquired in that limited period.\n\nFINDING\nSECTION: 1202\nVERSION: V0369\nAPPLIES: gain attributable to periods after December 31, 2018\nQUOTE: \"Subparagraph (A) shall not apply to gain attributable to periods after December 31, 2018.\"\nEFFECT: Terminates the 60 percent empowerment-zone small-business-stock exclusion for gain attributable after 2018.\n\nFINDING\nSECTION: 25A\nVERSION: V0401\nAPPLIES: taxable years beginning before January 1, 2003\nQUOTE: \"The Lifetime Learning Credit for any taxpayer for any taxable year is an amount equal to 20 percent of so much of the qualified tuition and related expenses paid by the taxpayer during the taxable year ... as does not exceed $10,000 ($5,000 in the case of taxable years beginning before January 1, 2003).\"\nEFFECT: Limits the Lifetime Learning Credit base to $5,000 before 2003 and $10,000 thereafter.\n\nFINDING\nSECTION: 25D\nVERSION: V0422\nAPPLIES: property placed in service after December 31, 2015, through December 31, 2034\nQUOTE: \"For purposes of subsection (a), the applicable percentage shall be— (1) in the case of property placed in service after December 31, 2016, and before January 1, 2020, 30 percent, (2) in the case of property placed in service after December 31, 2019, and before January 1, 2022, 26 percent, (3) in the case of property placed in service after December 31, 2021, and before January 1, 2033, 30 percent, (4) in the case of property placed in service after December 31, 2032, and before January 1, 2034, 26 percent, and (5) in the case of property placed in service after December 31, 2033, and before January 1, 2035, 22 percent.\"\nEFFECT: Sets scheduled residential clean-energy credit percentages and phases the credit down after 2032.\n\nFINDING\nSECTION: 25D\nVERSION: V0422\nAPPLIES: property placed in service after December 31, 2034\nQUOTE: \"The credit allowed under this section shall not apply to property placed in service after December 31, 2034.\"\nEFFECT: Terminates the residential clean energy credit after 2034.\n\nFINDING\nSECTION: 25D\nVERSION: V0421\nAPPLIES: property placed in service after December 31, 2023\nQUOTE: \"The credit allowed under this section shall not apply to property placed in service after December 31, 2023.\"\nEFFECT: In the 2021 version, terminated the credit, including the then-included biomass fuel expenditure credit, after 2023.\n\nFINDING\nSECTION: 30D\nVERSION: V0435\nAPPLIES: vehicles placed in service after December 31, 2032\nQUOTE: \"No credit shall be allowed under this section with respect to any vehicle placed in service after December 31, 2032.\"\nEFFECT: Terminates the clean vehicle credit after 2032.\n\nFINDING\nSECTION: 36B\nVERSION: V0442\nAPPLIES: taxable years beginning after December 31, 2020, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026— (I) clause (ii) shall not apply for purposes of adjusting premium percentages under this subparagraph, and (II) the following table shall be applied in lieu of the table contained in clause (i)\"\nEFFECT: Applies temporary premium tax credit percentage tables for 2021–2025.\n\nFINDING\nSECTION: 36B\nVERSION: V0442\nAPPLIES: taxable years beginning after December 31, 2020, and before January 1, 2026\nQUOTE: \"In the case of a taxable year beginning after December 31, 2020, and before January 1, 2026, subparagraph (A) shall be applied without regard to \"but does not exceed 400 percent\".\"\n"
+}

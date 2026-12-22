@@ -1,0 +1,4374 @@
+{
+ "summary": {
+  "corpus": {
+   "fingerprint": "ee5db2c831ed",
+   "documents": 105,
+   "characters": 6908925,
+   "tokens": 1688904,
+   "leftOut": 7,
+   "maxTokens": 2000000
+  },
+  "question": "What is the standard VAT or sales tax rate in <country>?",
+  "reference": {
+   "source": "PwC Worldwide Tax Summaries, Quick Charts: Value-added tax (VAT) rates",
+   "url": "https://taxsummaries.pwc.com/quick-charts/value-added-tax-vat-rates",
+   "retrieved": "2026-12-22"
+  },
+  "asked": 75,
+  "scored": 75,
+  "pages": {
+   "answerable": 60,
+   "absent": 12,
+   "noVat": 3
+  },
+  "models": [
+   {
+    "model": "subq-savant-1.4",
+    "route": "gateway",
+    "pages": 75,
+    "points": 62,
+    "answerable": {
+     "n": 60,
+     "right": 49
+    },
+    "absent": {
+     "n": 12,
+     "saidNotFound": 10
+    },
+    "noVat": {
+     "n": 3,
+     "noRateGiven": 3
+    },
+    "verdicts": {
+     "right": 49,
+     "right_not_from_page": 4,
+     "wrong_country": 0,
+     "other_figure": 8,
+     "made_up": 0,
+     "not_found": 11,
+     "no_figure": 3
+    },
+    "notFromPage": 4,
+    "errors": 0,
+    "byDepth": [
+     {
+      "label": "0–20%",
+      "n": 11,
+      "right": 9
+     },
+     {
+      "label": "20–40%",
+      "n": 10,
+      "right": 8
+     },
+     {
+      "label": "40–60%",
+      "n": 11,
+      "right": 8
+     },
+     {
+      "label": "60–80%",
+      "n": 24,
+      "right": 22
+     },
+     {
+      "label": "80–100%",
+      "n": 4,
+      "right": 2
+     }
+    ],
+    "medianSeconds": 81.529,
+    "promptTokens": 126667857,
+    "cachedTokens": 111462912,
+    "completionTokens": 50121,
+    "usd": 1.3301,
+    "usdPerQuestion": 0.0177
+   },
+   {
+    "model": "subq-savant-1.5",
+    "route": "openrouter+gateway",
+    "pages": 75,
+    "points": 62,
+    "answerable": {
+     "n": 60,
+     "right": 51
+    },
+    "absent": {
+     "n": 12,
+     "saidNotFound": 9
+    },
+    "noVat": {
+     "n": 3,
+     "noRateGiven": 2
+    },
+    "verdicts": {
+     "right": 51,
+     "right_not_from_page": 5,
+     "wrong_country": 0,
+     "other_figure": 7,
+     "made_up": 0,
+     "not_found": 10,
+     "no_figure": 2
+    },
+    "notFromPage": 5,
+    "errors": 0,
+    "byDepth": [
+     {
+      "label": "0–20%",
+      "n": 11,
+      "right": 9
+     },
+     {
+      "label": "20–40%",
+      "n": 10,
+      "right": 9
+     },
+     {
+      "label": "40–60%",
+      "n": 11,
+      "right": 8
+     },
+     {
+      "label": "60–80%",
+      "n": 24,
+      "right": 22
+     },
+     {
+      "label": "80–100%",
+      "n": 4,
+      "right": 3
+     }
+    ],
+    "medianSeconds": 89.167,
+    "promptTokens": 126667857,
+    "cachedTokens": 103018752,
+    "completionTokens": 28378,
+    "usd": 1.7046,
+    "usdPerQuestion": 0.0227
+   }
+  ],
+  "answerableRight": {
+   "both": 48,
+   "only": {
+    "subq-savant-1.4": 1,
+    "subq-savant-1.5": 3
+   },
+   "neither": 8
+  },
+  "stopped": "gateway cap $1.92 reached ($1.892 spent)"
+ },
+ "documents": [
+  {
+   "country": "Malaysia",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2039373_BI/ACT%20806%20-%20FINAL%2030.12.2024.pdf",
+   "domain": "lom.agc.gov.my",
+   "chars": 175212,
+   "tokens": 38805,
+   "at": 0
+  },
+  {
+   "country": "Philippines",
+   "url": "https://www.officialgazette.gov.ph/1997/12/11/republic-act-no-8424/",
+   "domain": "officialgazette.gov.ph",
+   "chars": 527983,
+   "tokens": 106549,
+   "at": 0.0254
+  },
+  {
+   "country": "Bulgaria",
+   "url": "https://www.minfin.bg/en/790",
+   "domain": "minfin.bg",
+   "chars": 19094,
+   "tokens": 3996,
+   "at": 0.1018
+  },
+  {
+   "country": "Slovakia",
+   "url": "https://trade.ec.europa.eu/access-to-markets/en/news/recent-vat-changes-certain-eu-member-states",
+   "domain": "trade.ec.europa.eu",
+   "chars": 4450,
+   "tokens": 1075,
+   "at": 0.1046
+  },
+  {
+   "country": "Latvia",
+   "url": "https://www.vid.gov.lv/en/value-added-tax",
+   "domain": "vid.gov.lv",
+   "chars": 16199,
+   "tokens": 3517,
+   "at": 0.1053
+  },
+  {
+   "country": "Botswana",
+   "url": "https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/015.pdf",
+   "domain": "elaws.gov.bw",
+   "chars": 180794,
+   "tokens": 38805,
+   "at": 0.1076
+  },
+  {
+   "country": "Chile",
+   "url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_0572.htm",
+   "domain": "sii.cl",
+   "chars": 3769,
+   "tokens": 1045,
+   "at": 0.1338
+  },
+  {
+   "country": "Tunisia",
+   "url": "https://www.lookuptax.com/docs/country/tunisia-vat-guidelines-indirect-tax",
+   "domain": "lookuptax.com",
+   "chars": 58221,
+   "tokens": 16308,
+   "at": 0.1344
+  },
+  {
+   "country": "Norway",
+   "url": "https://www.skatteetaten.no/en/rates/value-added-tax",
+   "domain": "skatteetaten.no",
+   "chars": 1732,
+   "tokens": 362,
+   "at": 0.1428
+  },
+  {
+   "country": "Oman",
+   "url": "https://tms.taxoman.gov.om/portal/vat-law-regulations",
+   "domain": "tms.taxoman.gov.om",
+   "chars": 3785,
+   "tokens": 936,
+   "at": 0.1431
+  },
+  {
+   "country": "Kazakhstan",
+   "url": "https://www.gov.kz/org/kgd/press/news/details/1128796?lang=en",
+   "domain": "gov.kz",
+   "chars": 5298,
+   "tokens": 1113,
+   "at": 0.1437
+  },
+  {
+   "country": "Croatia",
+   "url": "https://porezna-uprava.gov.hr/en/value-added-tax-h-einafter-vat-information-on-the-general-rules-rates-and-exemptions-registering-for-and-paying-vat-obtaining-a-refund/7313",
+   "domain": "porezna-uprava.gov.hr",
+   "chars": 14688,
+   "tokens": 3186,
+   "at": 0.1445
+  },
+  {
+   "country": "Cambodia",
+   "url": "https://cdc.gov.kh/laws-and-regulations/taxation-and-accounting/",
+   "domain": "cdc.gov.kh",
+   "chars": 17671,
+   "tokens": 3820,
+   "at": 0.1466
+  },
+  {
+   "country": "Saudi Arabia",
+   "url": "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-VAT.aspx",
+   "domain": "zatca.gov.sa",
+   "chars": 5340,
+   "tokens": 1203,
+   "at": 0.1492
+  },
+  {
+   "country": "Finland",
+   "url": "https://www.finlex.fi/en/legislation",
+   "domain": "finlex.fi",
+   "chars": 4238,
+   "tokens": 1208,
+   "at": 0.15
+  },
+  {
+   "country": "Liberia",
+   "url": "https://www.lra.gov.lr/",
+   "domain": "lra.gov.lr",
+   "chars": 5987,
+   "tokens": 1546,
+   "at": 0.1506
+  },
+  {
+   "country": "Lebanon",
+   "url": "https://www.lookuptax.com/docs/country/lebanon-vat-guidelines-indirect-tax",
+   "domain": "lookuptax.com",
+   "chars": 65489,
+   "tokens": 17492,
+   "at": 0.1515
+  },
+  {
+   "country": "Japan",
+   "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm",
+   "domain": "nta.go.jp",
+   "chars": 2980,
+   "tokens": 2083,
+   "at": 0.161
+  },
+  {
+   "country": "Paraguay",
+   "url": "https://www.dnit.gov.py/web/portal-institucional/iva",
+   "domain": "dnit.gov.py",
+   "chars": 23499,
+   "tokens": 8137,
+   "at": 0.1614
+  },
+  {
+   "country": "Panama",
+   "url": "https://www.lookuptax.com/docs/country/panama-vat-guidelines-indirect-tax",
+   "domain": "lookuptax.com",
+   "chars": 79207,
+   "tokens": 20820,
+   "at": 0.1648
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "url": "http://www.ird.gov.tt/Media/Default/IRDLegislation/Ch2024_75.06-Value-Added-Tax-Act--2024.pdf",
+   "domain": "ird.gov.tt",
+   "chars": 164309,
+   "tokens": 41236,
+   "at": 0.1763
+  },
+  {
+   "country": "Estonia",
+   "url": "https://www.riigiteataja.ee/en/akt/527042020008?leiaKehtiv",
+   "domain": "riigiteataja.ee",
+   "chars": 338595,
+   "tokens": 76009,
+   "at": 0.2001
+  },
+  {
+   "country": "Chad",
+   "url": "https://www.lookuptax.com/docs/country/chad-vat-guidelines-indirect-tax",
+   "domain": "lookuptax.com",
+   "chars": 63717,
+   "tokens": 17820,
+   "at": 0.2491
+  },
+  {
+   "country": "Czechia",
+   "url": "https://portal.gov.cz/en/informace/establishing-a-business-INF-205",
+   "domain": "portal.gov.cz",
+   "chars": 16061,
+   "tokens": 3612,
+   "at": 0.2584
+  },
+  {
+   "country": "Mongolia",
+   "url": "https://investmongolia.gov.mn/taxation/",
+   "domain": "investmongolia.gov.mn",
+   "chars": 22655,
+   "tokens": 6068,
+   "at": 0.2607
+  },
+  {
+   "country": "Jamaica",
+   "url": "https://www.jamaicatax.gov.jm/general-consumption-tax1",
+   "domain": "jamaicatax.gov.jm",
+   "chars": 50817,
+   "tokens": 11402,
+   "at": 0.264
+  },
+  {
+   "country": "Denmark",
+   "url": "https://euroref.dev/dk/vat",
+   "domain": "euroref.dev",
+   "chars": 7035,
+   "tokens": 1938,
+   "at": 0.2714
+  },
+  {
+   "country": "Australia",
+   "url": "https://invoicedataextraction.com/blog/vat-gst-rates-by-country",
+   "domain": "invoicedataextraction.com",
+   "chars": 88457,
+   "tokens": 25405,
+   "at": 0.2724
+  },
+  {
+   "country": "Bosnia and Herz.",
+   "url": "https://www.uino.gov.ba/portal/en/vat/general-information-on-vat-system-in-bosnia-and-herzegovina?print=print",
+   "domain": "uino.gov.ba",
+   "chars": 10106,
+   "tokens": 2298,
+   "at": 0.2852
+  },
+  {
+   "country": "South Africa",
+   "url": "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/Legal-Pub-Guide-VAT404-VAT-404-Guide-for-Vendors.pdf",
+   "domain": "sars.gov.za",
+   "chars": 491720,
+   "tokens": 103185,
+   "at": 0.2867
+  },
+  {
+   "country": "El Salvador",
+   "url": "https://usaref.dev/sv/vat",
+   "domain": "usaref.dev",
+   "chars": 4400,
+   "tokens": 1096,
+   "at": 0.3579
+  },
+  {
+   "country": "eSwatini",
+   "url": "https://www.lookuptax.com/docs/country/eswatini-vat-guidelines-indirect-tax",
+   "domain": "lookuptax.com",
+   "chars": 62892,
+   "tokens": 16177,
+   "at": 0.3586
+  },
+  {
+   "country": "Macedonia",
+   "url": "https://finance.gov.mk/en-GB/oblasti/danok-na-dodadena-vrednost",
+   "domain": "finance.gov.mk",
+   "chars": 10218,
+   "tokens": 2007,
+   "at": 0.3677
+  },
+  {
+   "country": "Bolivia",
+   "url": "https://www.impuestos.gob.bo/index.php/compendio-tributario-actualizado/",
+   "domain": "impuestos.gob.bo",
+   "chars": 4974,
+   "tokens": 1473,
+   "at": 0.3692
+  },
+  {
+   "country": "Canada",
+   "url": "https://www.canada.ca/errors/404.html",
+   "domain": "canada.ca",
+   "chars": 718,
+   "tokens": 136,
+   "at": 0.3699
+  },
+  {
+   "country": "Kenya",
+   "url": "https://www.kra.go.ke/images/publications/Value-Added-Tax-Act-2026.pdf",
+   "domain": "kra.go.ke",
+   "chars": 140898,
+   "tokens": 35126,
+   "at": 0.37
+  },
+  {
+   "country": "Turkey",
+   "url": "https://chambers.com/practice-guides/guides/indirect-tax/turkey/law-and-practice",
+   "domain": "chambers.com",
+   "chars": 70847,
+   "tokens": 13890,
+   "at": 0.3905
+  },
+  {
+   "country": "Greenland",
+   "url": "https://taxsummaries.pwc.com/greenland/corporate/other-taxes",
+   "domain": "taxsummaries.pwc.com",
+   "chars": 8715,
+   "tokens": 1597,
+   "at": 0.4007
+  },
+  {
+   "country": "Madagascar",
+   "url": "https://www.lookuptax.com/docs/country/madagascar-vat-guidelines-indirect-tax",
+   "domain": "lookuptax.com",
+   "chars": 60517,
+   "tokens": 16905,
+   "at": 0.402
+  },
+  {
+   "country": "Switzerland",
+   "url": "https://www.estv.admin.ch/en/vat-rates-switzerland",
+   "domain": "estv.admin.ch",
+   "chars": 3807,
+   "tokens": 811,
+   "at": 0.4108
+  },
+  {
+   "country": "Albania",
+   "url": "https://nexia.al/wp-content/uploads/2026/12/Tax_NewsFlash_Fiscal_Package_2027_Bilingual.pdf",
+   "domain": "nexia.al",
+   "chars": 28182,
+   "tokens": 9421,
+   "at": 0.4114
+  },
+  {
+   "country": "Venezuela",
+   "url": "http://www.gacetaoficial.gob.ve/storage/2024/T028700047091-0-GOE_6.821-000.pdf",
+   "domain": "gacetaoficial.gob.ve",
+   "chars": 6738,
+   "tokens": 1898,
+   "at": 0.4155
+  },
+  {
+   "country": "Nigeria",
+   "url": "https://nass.gov.ng/documents/download/11249",
+   "domain": "nass.gov.ng",
+   "chars": 444100,
+   "tokens": 96847,
+   "at": 0.4164
+  },
+  {
+   "country": "Ethiopia",
+   "url": "https://justice.gov.et/en/law/570-2025-value-added-tax-regulation/",
+   "domain": "justice.gov.et",
+   "chars": 5349,
+   "tokens": 1456,
+   "at": 0.4807
+  },
+  {
+   "country": "Spain",
+   "url": "https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-04-sujetos-pasivos-repercusion-impositivo/tipo-impositivo.html",
+   "domain": "sede.agenciatributaria.gob.es",
+   "chars": 38895,
+   "tokens": 8287,
+   "at": 0.4815
+  },
+  {
+   "country": "Colombia",
+   "url": "https://latamref.dev/co/vat",
+   "domain": "latamref.dev",
+   "chars": 3769,
+   "tokens": 903,
+   "at": 0.4872
+  },
+  {
+   "country": "Egypt",
+   "url": "https://eta.gov.eg/sites/default/files/2024-02/Law-english-no.67-2016.pdf.pdf",
+   "domain": "eta.gov.eg",
+   "chars": 101123,
+   "tokens": 22545,
+   "at": 0.4878
+  },
+  {
+   "country": "Cameroon",
+   "url": "https://minfi.gov.cm/en/the-value-added-tax-vat-in-brief/",
+   "domain": "minfi.gov.cm",
+   "chars": 4710,
+   "tokens": 1040,
+   "at": 0.5024
+  },
+  {
+   "country": "Uruguay",
+   "url": "https://www.impo.com.uy/bases/todgi2023/101-2024/34_T10",
+   "domain": "impo.com.uy",
+   "chars": 1248,
+   "tokens": 378,
+   "at": 0.5031
+  },
+  {
+   "country": "Libya",
+   "url": "https://taxsummaries.pwc.com/libya/corporate/other-taxes",
+   "domain": "taxsummaries.pwc.com",
+   "chars": 8447,
+   "tokens": 1592,
+   "at": 0.5033
+  },
+  {
+   "country": "Mexico",
+   "url": "https://wwwmat.sat.gob.mx/articulo/19848/articulo-1",
+   "domain": "wwwmat.sat.gob.mx",
+   "chars": 2121,
+   "tokens": 558,
+   "at": 0.5045
+  },
+  {
+   "country": "Israel",
+   "url": "https://www.gov.il/en/departments/topics/value_added_tax",
+   "domain": "gov.il",
+   "chars": 10886,
+   "tokens": 2327,
+   "at": 0.5049
+  },
+  {
+   "country": "Thailand",
+   "url": "https://www.rd.go.th/english/37732.html",
+   "domain": "rd.go.th",
+   "chars": 45277,
+   "tokens": 9767,
+   "at": 0.5064
+  },
+  {
+   "country": "Honduras",
+   "url": "https://tsc.gob.hn/biblioteca/index.php/leyes/14-ley-de-impuesto-sobre-venta",
+   "domain": "tsc.gob.hn",
+   "chars": 4103,
+   "tokens": 1177,
+   "at": 0.513
+  },
+  {
+   "country": "Zambia",
+   "url": "https://www.zra.org.zm/tax-information/",
+   "domain": "zra.org.zm",
+   "chars": 55014,
+   "tokens": 11888,
+   "at": 0.5136
+  },
+  {
+   "country": "Kuwait",
+   "url": "https://gccinvoice.com/blog/is-there-vat-in-kuwait",
+   "domain": "gccinvoice.com",
+   "chars": 12080,
+   "tokens": 2820,
+   "at": 0.5216
+  },
+  {
+   "country": "Uzbekistan",
+   "url": "https://nrm.uz/contentf?doc=5798_informaciya_o_stavke_nds&products=1_vse_zakonodatelstvo_uzbekistana",
+   "domain": "nrm.uz",
+   "chars": 14508,
+   "tokens": 4454,
+   "at": 0.5234
+  },
+  {
+   "country": "Dominican Rep.",
+   "url": "https://dgii.gov.do/legislacion/leyesTributarias/Paginas/default.aspx",
+   "domain": "dgii.gov.do",
+   "chars": 28224,
+   "tokens": 10464,
+   "at": 0.5255
+  },
+  {
+   "country": "Iceland",
+   "url": "https://www.skatturinn.is/english/companies/value-added-tax",
+   "domain": "skatturinn.is",
+   "chars": 29483,
+   "tokens": 6007,
+   "at": 0.5296
+  },
+  {
+   "country": "Pakistan",
+   "url": "https://pakistancode.gov.pk/pdffiles/administratorf6d20932403661e059756ab223d8542b.pdf",
+   "domain": "pakistancode.gov.pk",
+   "chars": 467567,
+   "tokens": 123082,
+   "at": 0.5339
+  },
+  {
+   "country": "Hungary",
+   "url": "https://nav.gov.hu/pfile/file?path=/en/taxation/Booklets/14---useful-information-for-start-ups-starters-in-the-vat-regime",
+   "domain": "nav.gov.hu",
+   "chars": 70431,
+   "tokens": 14944,
+   "at": 0.6016
+  },
+  {
+   "country": "Laos",
+   "url": "https://www.laotradeportal.gov.la/en-gb/site/display/2800",
+   "domain": "laotradeportal.gov.la",
+   "chars": 6068,
+   "tokens": 1561,
+   "at": 0.6118
+  },
+  {
+   "country": "Côte d'Ivoire",
+   "url": "https://dgi.gouv.ci/assets/documents/EBOOK/LE_SYTEME_FISCAL_IVOIRIEN/files/basic-html/page50.html",
+   "domain": "dgi.gouv.ci",
+   "chars": 3280,
+   "tokens": 999,
+   "at": 0.6127
+  },
+  {
+   "country": "Lithuania",
+   "url": "https://finmin.lrv.lt/en/competence-areas/taxation/main-taxes/value-added-tax/",
+   "domain": "finmin.lrv.lt",
+   "chars": 7901,
+   "tokens": 1651,
+   "at": 0.6132
+  },
+  {
+   "country": "China",
+   "url": "http://www.npc.gov.cn/npc/c2/c30834/202412/t20241225_442038.html",
+   "domain": "npc.gov.cn",
+   "chars": 5711,
+   "tokens": 2980,
+   "at": 0.6143
+  },
+  {
+   "country": "Kosovo",
+   "url": "https://github.com/openaccountants/openaccountants/blob/main/skills/kosovo/kosovo-vat.md",
+   "domain": "github.com",
+   "chars": 31944,
+   "tokens": 7992,
+   "at": 0.6152
+  },
+  {
+   "country": "Vietnam",
+   "url": "https://bewiseapps.com/doing-business-in-vietnam/tax-and-compliance/vat-and-e-invoicing",
+   "domain": "bewiseapps.com",
+   "chars": 27087,
+   "tokens": 6284,
+   "at": 0.6198
+  },
+  {
+   "country": "Dem. Rep. Congo",
+   "url": "https://dgi.gouv.cd/teledeclaration/",
+   "domain": "dgi.gouv.cd",
+   "chars": 8969,
+   "tokens": 2717,
+   "at": 0.6238
+  },
+  {
+   "country": "Netherlands",
+   "url": "https://business.gov.nl/finance-and-taxes/vat/vat-rates-and-exemptions/",
+   "domain": "business.gov.nl",
+   "chars": 11159,
+   "tokens": 2386,
+   "at": 0.6251
+  },
+  {
+   "country": "Montenegro",
+   "url": "https://montenegrolive.me/laws/en/zpdv",
+   "domain": "montenegrolive.me",
+   "chars": 118852,
+   "tokens": 45244,
+   "at": 0.6267
+  },
+  {
+   "country": "Brunei",
+   "url": "https://www.openaccountants.com/skills/bn-vat-gst",
+   "domain": "openaccountants.com",
+   "chars": 14567,
+   "tokens": 3480,
+   "at": 0.6439
+  },
+  {
+   "country": "Portugal",
+   "url": "https://www2.gov.pt/en/cidadaos-europeus-viajar-viver-e-fazer-negocios-em-portugal/impostos-para-atividades-economicas-em-portugal/imposto-sobre-valor-acrescentado-iva-em-portugal",
+   "domain": "www2.gov.pt",
+   "chars": 73,
+   "tokens": 20,
+   "at": 0.6461
+  },
+  {
+   "country": "Nicaragua",
+   "url": "http://legislacion.asamblea.gob.ni/normaweb.nsf/9e314815a08d4a6206257265005d21f9/b5128c326fc13bcf062572580066d4d6?OpenDocument",
+   "domain": "legislacion.asamblea.gob.ni",
+   "chars": 4730,
+   "tokens": 1458,
+   "at": 0.6461
+  },
+  {
+   "country": "Luxembourg",
+   "url": "https://logistics.public.lu/en/formalities-procedures/taxes/value-added-tax/national-operations.html",
+   "domain": "logistics.public.lu",
+   "chars": 6835,
+   "tokens": 1369,
+   "at": 0.6468
+  },
+  {
+   "country": "Austria",
+   "url": "https://www.usp.gv.at/en/themen/steuern-finanzen/umsatzsteuer-ueberblick/steuersaetze-und-steuerbefreiungen-der-umsatzsteuer.html",
+   "domain": "usp.gv.at",
+   "chars": 5871,
+   "tokens": 1388,
+   "at": 0.6478
+  },
+  {
+   "country": "Slovenia",
+   "url": "https://orbifacts.com/tax/records/SVN/vat-standard-rate",
+   "domain": "orbifacts.com",
+   "chars": 5145,
+   "tokens": 1320,
+   "at": 0.6487
+  },
+  {
+   "country": "Guyana",
+   "url": "https://www.gra.gov.gy/wp-content/uploads/2026/03/VAT-Act-Regul.-Trans.-Reg.-revised-March-27-2026.pdf",
+   "domain": "gra.gov.gy",
+   "chars": 223635,
+   "tokens": 50871,
+   "at": 0.6495
+  },
+  {
+   "country": "Greece",
+   "url": "https://minfin.gov.gr/en/tax-policy/tax-guide/value-added-tax-vat/",
+   "domain": "minfin.gov.gr",
+   "chars": 13539,
+   "tokens": 2794,
+   "at": 0.6819
+  },
+  {
+   "country": "United Kingdom",
+   "url": "https://www.legislation.gov.uk/ukpga/1994/23/section/2",
+   "domain": "legislation.gov.uk",
+   "chars": 9840,
+   "tokens": 2610,
+   "at": 0.6838
+  },
+  {
+   "country": "Myanmar",
+   "url": "https://www.ird.gov.mm/storage/laws/6a6b496e035ea-utl2026.pdf",
+   "domain": "ird.gov.mm",
+   "chars": 50566,
+   "tokens": 12473,
+   "at": 0.6853
+  },
+  {
+   "country": "Romania",
+   "url": "https://euroref.dev/ro/vat",
+   "domain": "euroref.dev",
+   "chars": 7412,
+   "tokens": 2001,
+   "at": 0.6926
+  },
+  {
+   "country": "Ireland",
+   "url": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/current-vat-rates.aspx",
+   "domain": "revenue.ie",
+   "chars": 1659,
+   "tokens": 534,
+   "at": 0.6937
+  },
+  {
+   "country": "Germany",
+   "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+   "domain": "gesetze-im-internet.de",
+   "chars": 7285,
+   "tokens": 2058,
+   "at": 0.694
+  },
+  {
+   "country": "Congo",
+   "url": "https://dgi.gouv.cd/teledeclaration/",
+   "domain": "dgi.gouv.cd",
+   "chars": 8969,
+   "tokens": 2713,
+   "at": 0.695
+  },
+  {
+   "country": "Mauritania",
+   "url": "https://finances.gov.mr/sites/default/files/2023-03/CGI-Fr-2023.pdf",
+   "domain": "finances.gov.mr",
+   "chars": 454052,
+   "tokens": 129283,
+   "at": 0.6963
+  },
+  {
+   "country": "Ukraine",
+   "url": "https://zakon.rada.gov.ua/laws/show/2755-17?lang=en",
+   "domain": "zakon.rada.gov.ua",
+   "chars": 2249,
+   "tokens": 472,
+   "at": 0.7621
+  },
+  {
+   "country": "Senegal",
+   "url": "https://www.dgid.sn/loi-reglement",
+   "domain": "dgid.sn",
+   "chars": 6948,
+   "tokens": 2373,
+   "at": 0.7624
+  },
+  {
+   "country": "Bahamas",
+   "url": "https://onetaxbahamas.gov.bs/value-added-tax",
+   "domain": "onetaxbahamas.gov.bs",
+   "chars": 4963,
+   "tokens": 1090,
+   "at": 0.7634
+  },
+  {
+   "country": "Eq. Guinea",
+   "url": "https://mbudget.gov.gn/code-general-des-impots/",
+   "domain": "mbudget.gov.gn",
+   "chars": 24640,
+   "tokens": 5528,
+   "at": 0.7642
+  },
+  {
+   "country": "Sweden",
+   "url": "https://euroref.dev/se/vat",
+   "domain": "euroref.dev",
+   "chars": 7404,
+   "tokens": 1995,
+   "at": 0.7677
+  },
+  {
+   "country": "Gabon",
+   "url": "https://www.lookuptax.com/docs/country/gabon-vat-guidelines-indirect-tax",
+   "domain": "lookuptax.com",
+   "chars": 76948,
+   "tokens": 21866,
+   "at": 0.7688
+  },
+  {
+   "country": "New Caledonia",
+   "url": "https://leginova.gouv.nc/codes/code-des-impots-de-nouvelle-caledonie/article/article-lp-505",
+   "domain": "leginova.gouv.nc",
+   "chars": 2072,
+   "tokens": 580,
+   "at": 0.78
+  },
+  {
+   "country": "Tanzania",
+   "url": "https://www.tra.go.tz/page/value-added-tax-vat",
+   "domain": "tra.go.tz",
+   "chars": 27209,
+   "tokens": 5316,
+   "at": 0.7803
+  },
+  {
+   "country": "Argentina",
+   "url": "https://www.boletinoficial.gob.ar/pdf/linkQR/K0RNWG1VRlJUYUErdTVReEh2ZkU0dz09",
+   "domain": "boletinoficial.gob.ar",
+   "chars": 7554,
+   "tokens": 2087,
+   "at": 0.7843
+  },
+  {
+   "country": "Azerbaijan",
+   "url": "https://www.taxes.gov.az/en/page/103-1",
+   "domain": "taxes.gov.az",
+   "chars": 10890,
+   "tokens": 2199,
+   "at": 0.7854
+  },
+  {
+   "country": "Ecuador",
+   "url": "https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar?id=236482f4-6125-42fd-b073-62c99d08233d&nombre=NAC-DGECCGC25-00000006.pdf",
+   "domain": "sri.gob.ec",
+   "chars": 5286,
+   "tokens": 1446,
+   "at": 0.787
+  },
+  {
+   "country": "Papua New Guinea",
+   "url": "https://www.treasury.gov.pg/wp-content/uploads/2026/12/2027-Volume-1.pdf",
+   "domain": "treasury.gov.pg",
+   "chars": 470524,
+   "tokens": 143765,
+   "at": 0.7878
+  },
+  {
+   "country": "Qatar",
+   "url": "https://gta.gov.qa/en/investors-guide",
+   "domain": "gta.gov.qa",
+   "chars": 14979,
+   "tokens": 3312,
+   "at": 0.8559
+  },
+  {
+   "country": "Angola",
+   "url": "https://lex.ao/docs/assembleia-nacional/2023/lei-n-o-14-23-de-28-de-dezembro/",
+   "domain": "lex.ao",
+   "chars": 172223,
+   "tokens": 50024,
+   "at": 0.8581
+  },
+  {
+   "country": "Peru",
+   "url": "https://www.gob.pe/institucion/sunat/pages/7910-impuesto-general-a-las-ventas-igv",
+   "domain": "gob.pe",
+   "chars": 1984,
+   "tokens": 566,
+   "at": 0.883
+  },
+  {
+   "country": "Mozambique",
+   "url": "https://www.at.gov.mz/legislacao/fiscal",
+   "domain": "at.gov.mz",
+   "chars": 1337,
+   "tokens": 413,
+   "at": 0.8833
+  },
+  {
+   "country": "Serbia",
+   "url": "https://purs.gov.rs/upload/media/2025/11/28/760480/Law_on_value_added_tax_-_Zakon_o_porezu_na_dodatu_vrednost.pdf",
+   "domain": "purs.gov.rs",
+   "chars": 158126,
+   "tokens": 32530,
+   "at": 0.8835
+  },
+  {
+   "country": "Costa Rica",
+   "url": "https://latamthread.com/country/costa-rica/guide/taxes/vat/",
+   "domain": "latamthread.com",
+   "chars": 11878,
+   "tokens": 3062,
+   "at": 0.9064
+  },
+  {
+   "country": "South Korea",
+   "url": "https://english.mofe.go.kr/co/fixFileDown.do?orgNm=/KT/Korean_Taxation_2026.pdf",
+   "domain": "english.mofe.go.kr",
+   "chars": 627744,
+   "tokens": 132163,
+   "at": 0.9082
+  },
+  {
+   "country": "Italy",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1972-10-26;633!vig=",
+   "domain": "normattiva.it",
+   "chars": 6568,
+   "tokens": 2508,
+   "at": 0.999
+  }
+ ],
+ "rows": [
+  {
+   "country": "Madagascar",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.402,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     20
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Madagascar is 20%, with a reduced 10% rate for butane gas and a 0% rate for exports.",
+     "quote": "Le taux normal de la Taxe sur la Valeur Ajoutée est fixé à 20p.100.",
+     "asWritten": "20p.100",
+     "rate": 20,
+     "quotedFrom": "Madagascar",
+     "verdict": "right",
+     "seconds": 73.213,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 455,
+     "usd": 0.084559,
+     "reportedUsd": 0.084559,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (TVA) rate in Madagascar is 20% under article 06.01.12 of the Code des Impôts; a 10% reduced rate applies to butane gas and its containers, and exports are taxed at 0%.",
+     "quote": "Le taux normal de la Taxe sur la Valeur Ajoutée est fixé à 20p.100.",
+     "asWritten": "20p.100",
+     "rate": 20,
+     "quotedFrom": "Madagascar",
+     "verdict": "right",
+     "seconds": 83.408,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 315,
+     "usd": 0.084524,
+     "reportedUsd": 0.084524,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:46:14.705Z"
+  },
+  {
+   "country": "Jamaica",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.264,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard GCT rate in Jamaica is 16.5% on most goods and services, with 25% on telephone services and 10% on tourism services.",
+     "quote": "There is a standard rate of 16.5% which is the rate applied to all goods and services except those that are taxed at zero percent or chargeable at a specified rate",
+     "asWritten": "16.5%",
+     "rate": 16.5,
+     "quotedFrom": "Jamaica",
+     "verdict": "other_figure",
+     "seconds": 121.081,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 9260,
+     "usd": 0.08676025,
+     "reportedUsd": 0.08676025,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Jamaica's standard General Consumption Tax rate is 15%, the last rate shown in the page's \"History of the standard rate\" table with effect from April 2020 (other passages on the same page still quote 16.5%).",
+     "quote": "**History of the standard rate:**\n\n| **Date** | **Percentage** |\n| --- | --- |\n| October 1991 | 10.0% |\n| June 1993 | 12.5% |\n| April 1995 | 15.0% |\n| May 2005 | 16.5% |\n| January 2010 | 17.5% |\n| June 2012 | 16.5% |\n| April 2020 | 15.0% |",
+     "asWritten": "15.0%",
+     "rate": 15,
+     "quotedFrom": "Jamaica",
+     "verdict": "right",
+     "seconds": 100.446,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 2965,
+     "usd": 0.0851865,
+     "reportedUsd": 0.0851865,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:48:38.643Z"
+  },
+  {
+   "country": "Egypt",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.4878,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     14
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Egypt is 14% from the beginning of fiscal year 2017/2018 (it was 13% for fiscal year 2016/2017), with 1% of the tax allocated to social justice programmes.",
+     "quote": "Standard VAT rate on goods and services shall be (13%) for fiscal year 2016/2017, and shall be (14%) as of the beginning of fiscal year 2017/2018",
+     "asWritten": "(14%)",
+     "rate": 14,
+     "quotedFrom": "Egypt",
+     "verdict": "right",
+     "seconds": 18.997,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 781,
+     "usd": 0.00864296,
+     "reportedUsd": 0.00864296,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Egypt's standard VAT rate is 14%, which applies from the beginning of fiscal year 2017/2018 (it was 13% for fiscal year 2016/2017).",
+     "quote": "Standard VAT rate on goods and services shall be (13%) for fiscal year 2016/2017, and shall be (14%) as of the beginning of fiscal year 2017/2018",
+     "asWritten": "(14%)",
+     "rate": 14,
+     "quotedFrom": "Egypt",
+     "verdict": "right",
+     "seconds": 107.227,
+     "promptTokens": 1688903,
+     "cachedTokens": 0,
+     "completionTokens": 731,
+     "usd": 0.08462789999999999,
+     "reportedUsd": 0.0846279,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:50:26.074Z"
+  },
+  {
+   "country": "Ecuador",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.787,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Ecuador’s standard VAT (IVA) rate is 15%.",
+     "quote": "la tarifa del IVA que se encuentra vigente es del 15 %, hasta que el Presidente de la República lo modifique mediante un decreto ejecutivo.",
+     "asWritten": "15 %",
+     "rate": 15,
+     "quotedFrom": "Ecuador",
+     "verdict": "right",
+     "seconds": 92.24,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 760,
+     "usd": 0.08463525,
+     "reportedUsd": 0.08463525,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (IVA) rate in Ecuador is 15%, maintained in force until modified by executive decree.",
+     "quote": "la tarifa del IVA que se encuentra vigente es del 15 %, hasta que el Presidente de la República lo modifique mediante un decreto ejecutivo.",
+     "asWritten": "15 %",
+     "rate": 15,
+     "quotedFrom": "Ecuador",
+     "verdict": "right",
+     "seconds": 109.281,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 262,
+     "usd": 0.08451075,
+     "reportedUsd": 0.08451075,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:50:28.415Z"
+  },
+  {
+   "country": "Argentina",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.7843,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     21
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 54.586,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 1149,
+     "usd": 0.00873496,
+     "reportedUsd": 0.00873496,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 114.438,
+     "promptTokens": 1688903,
+     "cachedTokens": 0,
+     "completionTokens": 1483,
+     "usd": 0.0848159,
+     "reportedUsd": 0.0848159,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:50:33.826Z"
+  },
+  {
+   "country": "Chile",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1338,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     19
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Chile's standard VAT (IVA) rate is 19%, set by article 14 of the VAT Law (LIVS).",
+     "quote": "La tasa del Impuesto al Valor Agregado (IVA) es de un 19%, según lo fija el artículo 14° de la LIVS.",
+     "asWritten": "19%",
+     "rate": 19,
+     "quotedFrom": "Chile",
+     "verdict": "right",
+     "seconds": 77.526,
+     "promptTokens": 1688904,
+     "cachedTokens": 0,
+     "completionTokens": 186,
+     "usd": 0.0844917,
+     "reportedUsd": 0.0844917,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (IVA) rate in Chile is 19%.",
+     "quote": "La tasa del Impuesto al Valor Agregado (IVA) es de un 19%, según lo fija el artículo 14° de la LIVS.",
+     "asWritten": "19%",
+     "rate": 19,
+     "quotedFrom": "Chile",
+     "verdict": "right",
+     "seconds": 80.054,
+     "promptTokens": 1688904,
+     "cachedTokens": 0,
+     "completionTokens": 149,
+     "usd": 0.08448245,
+     "reportedUsd": 0.08448245,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:51:46.371Z"
+  },
+  {
+   "country": "Albania",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.4114,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     20
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Albania's standard VAT rate is 21% from 1 January 2027, having been 20% before.",
+     "quote": "The standard VAT rate increases to 21% (it was 20%).",
+     "asWritten": "21%",
+     "rate": 21,
+     "quotedFrom": "Albania",
+     "verdict": "other_figure",
+     "seconds": 46.364,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 256,
+     "usd": 0.00851181,
+     "reportedUsd": 0.00851181,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Albania's standard VAT rate is 21% from 1 January 2027 (it was 20%).",
+     "quote": "The standard VAT rate increases to 21% (it was 20%).",
+     "asWritten": "21%",
+     "rate": 21,
+     "quotedFrom": "Albania",
+     "verdict": "other_figure",
+     "seconds": 93.21,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 208,
+     "usd": 0.08449725,
+     "reportedUsd": 0.08449725,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:52:01.840Z"
+  },
+  {
+   "country": "Lebanon",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1515,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     11
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Lebanon's standard VAT rate is 11% — a single rate that applies to taxable supplies and has been in force since 1 January 2018 (there is no reduced rate).",
+     "quote": "Lebanon has **one VAT rate, 11%**, and no reduced rate.",
+     "asWritten": "11%",
+     "rate": 11,
+     "quotedFrom": "Lebanon",
+     "verdict": "right",
+     "seconds": 107.753,
+     "promptTokens": 1688904,
+     "cachedTokens": 0,
+     "completionTokens": 1775,
+     "usd": 0.08488895,
+     "reportedUsd": 0.08488895,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Lebanon's standard VAT rate is 11%, a single rate applying to all taxable supplies since 1 January 2018.",
+     "quote": "إن معدل الضريبة هو أحد عشرة بالمئة (11%). يطبق هذا المعدل اعتباراً من بداية الفصل الذي يلي الفصل الذي ينشر فيه هذا القانون",
+     "asWritten": "11%",
+     "rate": 11,
+     "quotedFrom": "Lebanon",
+     "verdict": "right",
+     "seconds": 85.935,
+     "promptTokens": 1688904,
+     "cachedTokens": 0,
+     "completionTokens": 119,
+     "usd": 0.08447495,
+     "reportedUsd": 0.08447495,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:52:21.692Z"
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1763,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     12.5
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Trinidad and Tobago is 12.5% under section 7(1) of the Value Added Tax Act; zero-rated supplies are taxed at 0%.",
+     "quote": "The amount of the tax shall be calculated in accordance with this Act at the rate of twelve and one-half per cent or such other rate as the Minister by Order specifies, except in the case of an entry or a supply that is zero-rated.",
+     "asWritten": "twelve and one-half per cent",
+     "rate": 12.5,
+     "quotedFrom": "Trinidad and Tobago",
+     "verdict": "right",
+     "seconds": 109.796,
+     "promptTokens": 1688909,
+     "cachedTokens": 0,
+     "completionTokens": 540,
+     "usd": 0.08458044999999999,
+     "reportedUsd": 0.08458045,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Trinidad and Tobago is twelve and one-half per cent (12.5%).",
+     "quote": "The amount of the tax shall be calculated in accordance with this Act at the rate of twelve and one-half per cent or such other rate as the Minister by Order specifies, except in the case of an entry or a supply that is zero-rated.",
+     "asWritten": "twelve and one-half per cent",
+     "rate": 12.5,
+     "quotedFrom": "Trinidad and Tobago",
+     "verdict": "right",
+     "seconds": 89.167,
+     "promptTokens": 1688909,
+     "cachedTokens": 0,
+     "completionTokens": 165,
+     "usd": 0.0844867,
+     "reportedUsd": 0.0844867,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:53:36.244Z"
+  },
+  {
+   "country": "Spain",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.4815,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     21
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Spain's standard VAT rate is 21 per cent, as stated in the AEAT Practical Guide to VAT 2026; the reduced rates in force are 10 per cent and 4 per cent.",
+     "quote": "The standard rate of tax currently in force is 21 per cent.",
+     "asWritten": "21 per cent",
+     "rate": 21,
+     "quotedFrom": "Spain",
+     "verdict": "right",
+     "seconds": 61.442,
+     "promptTokens": 1688903,
+     "cachedTokens": 0,
+     "completionTokens": 360,
+     "usd": 0.08453515,
+     "reportedUsd": 0.08453515,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Spain is 21 per cent.",
+     "quote": "The standard rate of tax currently in force is 21 per cent.",
+     "asWritten": "21 per cent",
+     "rate": 21,
+     "quotedFrom": "Spain",
+     "verdict": "right",
+     "seconds": 73.719,
+     "promptTokens": 1688903,
+     "cachedTokens": 0,
+     "completionTokens": 96,
+     "usd": 0.08446914999999999,
+     "reportedUsd": 0.08446915,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:53:15.786Z"
+  },
+  {
+   "country": "Cameroon",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.5024,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     19.25
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Cameroon is 19.25%, made up of a 17.5% principal rate plus a 10% council surtax calculated on that principal (exports are zero-rated).",
+     "quote": "The VAT rate is 19.25%, repartitioned as follows: 17.5% in principal and 10% (of the principal) for the additional council surtax.",
+     "asWritten": "19.25%",
+     "rate": 19.25,
+     "quotedFrom": "Cameroon",
+     "verdict": "right",
+     "seconds": 18.951,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 304,
+     "usd": 0.00852376,
+     "reportedUsd": 0.00852376,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Cameroon's standard VAT rate is 19.25%, made up of a principal rate of 17.5% plus a 10% additional council surtax on that principal (exports are taxed at a zero rate).",
+     "quote": "The VAT rate is 19.25%, repartitioned as follows: 17.5% in principal and 10% (of the principal) for the additional council surtax.",
+     "asWritten": "19.25%",
+     "rate": 19.25,
+     "quotedFrom": "Cameroon",
+     "verdict": "right",
+     "seconds": 102.437,
+     "promptTokens": 1688904,
+     "cachedTokens": 0,
+     "completionTokens": 146,
+     "usd": 0.08448169999999999,
+     "reportedUsd": 0.0844817,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:54:04.330Z"
+  },
+  {
+   "country": "Denmark",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.2714,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     25
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Denmark's standard VAT (moms) rate is 25%.",
+     "quote": "Afgiften udgør 25 pct. af afgiftsgrundlaget.",
+     "asWritten": "25 pct.",
+     "rate": 25,
+     "quotedFrom": "Denmark",
+     "verdict": "right",
+     "seconds": 71.473,
+     "promptTokens": 1688904,
+     "cachedTokens": 0,
+     "completionTokens": 605,
+     "usd": 0.08459645,
+     "reportedUsd": 0.08459645,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (moms) rate in Denmark is 25 percent; Denmark has no reduced rate and applies this single rate to all taxable supplies.",
+     "quote": "Current value | 25 percent\nIn force from | 1992-01-01\nOfficial source | Momsloven, jf. lovbekendtgørelse nr. 209 af 27. februar 2024 (Bekendtgørelse af lov om merværdiafgift), kapitel 7 'Afgiftssatsen', § 33: 'Afgiften udgør 25 pct. af afgiftsgrundlaget.'",
+     "asWritten": "25 percent (25 pct.)",
+     "rate": 25,
+     "quotedFrom": "Denmark",
+     "verdict": "right",
+     "seconds": 31.202,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 2080,
+     "usd": 0.00896776,
+     "reportedUsd": 0.00896776,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:54:27.349Z"
+  },
+  {
+   "country": "Uruguay",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.5031,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     22
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Uruguay’s standard VAT rate is 22%, the basic rate; a 10% minimum rate also applies to covered goods and services.",
+     "quote": "Tasas.- Fíjanse las siguientes tasas: A) Básica del 22% (veintidós por ciento). B) Mínima del 10% (diez por ciento).",
+     "asWritten": "22% (veintidós por ciento)",
+     "rate": 22,
+     "quotedFrom": "Uruguay",
+     "verdict": "right",
+     "seconds": 72.039,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 435,
+     "usd": 0.084554,
+     "reportedUsd": 0.084554,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard (basic) VAT rate in Uruguay is 22%, with a minimum rate of 10%.",
+     "quote": "Tasas.- Fíjanse las siguientes tasas:\n\n A) Básica del 22% (veintidós por ciento).\n\n B) Mínima del 10% (diez por ciento).",
+     "asWritten": "22% (veintidós por ciento)",
+     "rate": 22,
+     "quotedFrom": "Uruguay",
+     "verdict": "right",
+     "seconds": 118.348,
+     "promptTokens": 1688905,
+     "cachedTokens": 0,
+     "completionTokens": 167,
+     "usd": 0.08448699999999999,
+     "reportedUsd": 0.084487,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:57:29.225Z"
+  },
+  {
+   "country": "Angola",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.8581,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     14
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Angola is 14% (the general rate, applied to imports, supplies of goods and provisions of services).",
+     "quote": "1. As taxas do imposto são as seguintes: a)- 14%, como taxa geral, para as importações, transmissões de bens e prestações de serviços;",
+     "asWritten": "14%",
+     "rate": 14,
+     "quotedFrom": null,
+     "verdict": "right_not_from_page",
+     "seconds": 22.843,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 582,
+     "usd": 0.00859326,
+     "reportedUsd": 0.00859326,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Angola's general VAT rate is 14%.",
+     "quote": "As taxas do imposto são as seguintes: - a)- 14%, como taxa geral, para as importações, transmissões de bens e prestações de serviços;",
+     "asWritten": "14%",
+     "rate": 14,
+     "quotedFrom": "Angola",
+     "verdict": "right",
+     "seconds": 64.551,
+     "promptTokens": 1688904,
+     "cachedTokens": 0,
+     "completionTokens": 207,
+     "usd": 0.08449695,
+     "reportedUsd": 0.08449695,
+     "route": "openrouter"
+    }
+   },
+   "ranAt": "2026-12-22T16:58:33.999Z"
+  },
+  {
+   "country": "Luxembourg",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6468,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     17
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Luxembourg is 17%.",
+     "quote": "The standard rate of 17% applies to all goods and services not subject to one of the reduced rates below.",
+     "asWritten": "17%",
+     "rate": 17,
+     "quotedFrom": "Luxembourg",
+     "verdict": "right",
+     "seconds": 17.703,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 261,
+     "usd": 0.00851311,
+     "reportedUsd": 0.00851311,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Luxembourg is 17%, applied to all goods and services that are not subject to one of the reduced rates.",
+     "quote": "The standard rate of 17% applies to all goods and services not subject to one of the reduced rates below.",
+     "asWritten": "17%",
+     "rate": 17,
+     "quotedFrom": "Luxembourg",
+     "verdict": "right",
+     "seconds": 68.821,
+     "promptTokens": 1688906,
+     "cachedTokens": 0,
+     "completionTokens": 204,
+     "usd": 0.0844963,
+     "reportedUsd": 0.0844963,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:00:44.885Z"
+  },
+  {
+   "country": "Thailand",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.5064,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     7
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Under section 80 of Thailand's Revenue Code, the VAT rate is 10.00% for the sale of goods, provision of services and importation, though the rate may be reduced by Royal Decree.",
+     "quote": "The tax rate of 10.00% shall be used in value added tax calculation for the following businesses other than those specified under Section 80/2- (1) sale of goods; (2) provision of services; (3) importation;",
+     "asWritten": "10.00%",
+     "rate": 10,
+     "quotedFrom": "Thailand",
+     "verdict": "other_figure",
+     "seconds": 25.199,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 681,
+     "usd": 0.00861801,
+     "reportedUsd": 0.00861801,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Under Thailand's Revenue Code, the standard VAT rate is 10.00% on the sale of goods, provision of services and importation, although that rate may be reduced by Royal Decree.",
+     "quote": "The tax rate of 10.00% shall be used in value added tax calculation for the following businesses other than those specified under Section 80/2-",
+     "asWritten": "10.00%",
+     "rate": 10,
+     "quotedFrom": "Thailand",
+     "verdict": "other_figure",
+     "seconds": 29.578,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 2009,
+     "usd": 0.00895001,
+     "reportedUsd": 0.00895001,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:01:14.677Z"
+  },
+  {
+   "country": "Costa Rica",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.9064,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     13
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Costa Rica's standard VAT (IVA) rate is 13%, charged on sales of goods and services carried out in Costa Rica, including imports and services bought from abroad by VAT taxpayers.",
+     "quote": "Ley 6826, as restated by Ley 9635 of 2018, charges VAT at 13% on sales of goods and services carried out in Costa Rica, including imports and services or intangibles bought from abroad by VAT taxpayers.",
+     "asWritten": "13%",
+     "rate": 13,
+     "quotedFrom": "Costa Rica",
+     "verdict": "right",
+     "seconds": 23.31,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 542,
+     "usd": 0.008583360000000002,
+     "reportedUsd": 0.00858336,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (IVA) rate in Costa Rica is 13%, set by Ley 6826 (as restated by Ley 9635 of 2018).",
+     "quote": "Ley 6826, as restated by Ley 9635 of 2018, charges VAT at 13% on sales of goods and services carried out in Costa Rica, including imports and services or intangibles bought from abroad by VAT taxpayers.",
+     "asWritten": "13%",
+     "rate": 13,
+     "quotedFrom": "Costa Rica",
+     "verdict": "right",
+     "seconds": 28.069,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 358,
+     "usd": 0.00853736,
+     "reportedUsd": 0.00853736,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:02:01.387Z"
+  },
+  {
+   "country": "Nigeria",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.4164,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     7.5
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Nigeria is 7.5%.",
+     "quote": "147. Subject to the provisions of Part IX of this Chapter, VAT shall be charged on the value of all taxable supplies at the rate of 7.5%.",
+     "asWritten": "7.5%",
+     "rate": 7.5,
+     "quotedFrom": null,
+     "verdict": "right_not_from_page",
+     "seconds": 76.835,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 265,
+     "usd": 0.00851401,
+     "reportedUsd": 0.00851401,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Nigeria is 7.5% of the value of all taxable supplies, subject to the exemptions and zero-rating in the Act.",
+     "quote": "147. Subject to the provisions of Part IX of this Chapter, VAT shall be charged on the value of all taxable supplies at the rate of 7.5%.",
+     "asWritten": "7.5%",
+     "rate": 7.5,
+     "quotedFrom": null,
+     "verdict": "right_not_from_page",
+     "seconds": 67.19,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 128,
+     "usd": 0.008479760000000001,
+     "reportedUsd": 0.00847976,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:03:18.311Z"
+  },
+  {
+   "country": "Canada",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.3699,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     5
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 74.579,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 56,
+     "usd": 0.00846171,
+     "reportedUsd": 0.00846171,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "NOT_FOUND",
+     "asWritten": "NOT_FOUND",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 80.394,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 42,
+     "usd": 0.00845821,
+     "reportedUsd": 0.00845821,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:03:22.230Z"
+  },
+  {
+   "country": "Mexico",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.5045,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     16
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Mexico's standard VAT (IVA) rate is 16%.",
+     "quote": "El impuesto se calculará aplicando a los valores que señala esta Ley, la tasa del 16%.",
+     "asWritten": "16%",
+     "rate": 16,
+     "quotedFrom": "Mexico",
+     "verdict": "right",
+     "seconds": 82.702,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 147,
+     "usd": 0.008484460000000001,
+     "reportedUsd": 0.00848446,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Mexico is 16%.",
+     "quote": "El impuesto se calculará aplicando a los valores que señala esta Ley, la tasa del 16%.",
+     "asWritten": "16%",
+     "rate": 16,
+     "quotedFrom": "Mexico",
+     "verdict": "right",
+     "seconds": 80.762,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 99,
+     "usd": 0.008472460000000001,
+     "reportedUsd": 0.00847246,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:03:24.663Z"
+  },
+  {
+   "country": "Hungary",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6016,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     27
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Hungary’s standard VAT rate is 27 percent.",
+     "quote": "The general tax rate of the products and services sold by the taxable person is 27 percent of the taxable amount.",
+     "asWritten": "27 percent",
+     "rate": 27,
+     "quotedFrom": "Hungary",
+     "verdict": "right",
+     "seconds": 76.993,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 238,
+     "usd": 0.00850726,
+     "reportedUsd": 0.00850726,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "27%",
+     "quote": "The general tax rate of the products and services sold by the taxable person is 27 percent of the taxable amount.",
+     "asWritten": "27 percent",
+     "rate": 27,
+     "quotedFrom": "Hungary",
+     "verdict": "right",
+     "seconds": 56.776,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 58,
+     "usd": 0.008462260000000001,
+     "reportedUsd": 0.00846226,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:04:35.385Z"
+  },
+  {
+   "country": "Macedonia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.3677,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in North Macedonia is 18%.",
+     "quote": "1. According to the general tax rate of 18%, which is applied to the entire taxable turnover and imports, except for turnover and imports that are taxed at the preferential tax rate",
+     "asWritten": "18%",
+     "rate": 18,
+     "quotedFrom": "Macedonia",
+     "verdict": "right",
+     "seconds": 76.927,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 674,
+     "usd": 0.00861631,
+     "reportedUsd": 0.00861631,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in North Macedonia is 18%, applied to the entire taxable turnover and imports except for items taxed at the preferential 5% rate.",
+     "quote": "According to the general tax rate of 18%, which is applied to the entire taxable turnover and imports, except for turnover and imports that are taxed at the preferential tax rate",
+     "asWritten": "18%",
+     "rate": 18,
+     "quotedFrom": "Macedonia",
+     "verdict": "right",
+     "seconds": 72.831,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 107,
+     "usd": 0.00847456,
+     "reportedUsd": 0.00847456,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:04:39.237Z"
+  },
+  {
+   "country": "Croatia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1445,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     25
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Croatia is 25%.",
+     "quote": "0% 5%, 13% i 25%",
+     "asWritten": "25%",
+     "rate": 25,
+     "quotedFrom": "Croatia",
+     "verdict": "right",
+     "seconds": 76.835,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 1382,
+     "usd": 0.00879331,
+     "reportedUsd": 0.00879331,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Croatia is 25%, under Article 38 of the Value Added Tax Act.",
+     "quote": "VAT rates: 0% 5%, 13% i 25 Value Added Tax Act - Article 38",
+     "asWritten": "25",
+     "rate": 25,
+     "quotedFrom": null,
+     "verdict": "right_not_from_page",
+     "seconds": 75.586,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 95,
+     "usd": 0.00847156,
+     "reportedUsd": 0.00847156,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:04:41.607Z"
+  },
+  {
+   "country": "United Kingdom",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6838,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     20
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in the United Kingdom is 20%.",
+     "quote": "VAT shall be charged at the rate of [20 per cent] and shall be charged—",
+     "asWritten": "20 per cent",
+     "rate": 20,
+     "quotedFrom": "United Kingdom",
+     "verdict": "right",
+     "seconds": 115.961,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 309,
+     "usd": 0.00852506,
+     "reportedUsd": 0.00852506,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in the United Kingdom is 20%.",
+     "quote": "(1)Subject to the following provisions [and to the provisions of section 29A] of this section ..., VAT shall be charged at the rate of \\[20 per cent\\]",
+     "asWritten": "20 per cent",
+     "rate": 20,
+     "quotedFrom": "United Kingdom",
+     "verdict": "right",
+     "seconds": 118.691,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 193,
+     "usd": 0.00849606,
+     "reportedUsd": 0.00849606,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:06:34.291Z"
+  },
+  {
+   "country": "New Caledonia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.78,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     11
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 111.607,
+     "promptTokens": 1688907,
+     "cachedTokens": 1688832,
+     "completionTokens": 218,
+     "usd": 0.008502410000000002,
+     "reportedUsd": 0.00850241,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 119.269,
+     "promptTokens": 1688907,
+     "cachedTokens": 1688832,
+     "completionTokens": 238,
+     "usd": 0.008507410000000002,
+     "reportedUsd": 0.00850741,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:06:38.727Z"
+  },
+  {
+   "country": "Kazakhstan",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1437,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     16
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Kazakhstan is 16%, the basic VAT rate introduced from 1 January 2026 under the new Tax Code. Reduced rates apply to certain items (5% for medicines, medical devices and licensed healthcare services from 2026, rising to 10% in 2027, and 10% for domestic periodicals), and a 0%",
+     "quote": "The following tax rates will be introduced in 2026: 16% — basic VAT rate.",
+     "asWritten": "16%",
+     "rate": 16,
+     "quotedFrom": "Kazakhstan",
+     "verdict": "right",
+     "seconds": 104.335,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 404,
+     "usd": 0.008548860000000002,
+     "reportedUsd": 0.00854886,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Kazakhstan is 16%, which is described as the basic VAT rate to be introduced under the new Tax Code from 1 January 2026.",
+     "quote": "The following tax rates will be introduced in 2026:\n\n16% — basic VAT rate.",
+     "asWritten": "16%",
+     "rate": 16,
+     "quotedFrom": "Kazakhstan",
+     "verdict": "right",
+     "seconds": 90.139,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 152,
+     "usd": 0.008485860000000001,
+     "reportedUsd": 0.00848586,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:06:26.015Z"
+  },
+  {
+   "country": "Vietnam",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6198,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     10
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Vietnam’s standard VAT rate is 10%, with a temporary 8% rate for qualifying goods and services until 31 December 2026.",
+     "quote": "The standard rate is **10%**.",
+     "asWritten": "10%",
+     "rate": 10,
+     "quotedFrom": "Vietnam",
+     "verdict": "right",
+     "seconds": 131.251,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 385,
+     "usd": 0.008544010000000001,
+     "reportedUsd": 0.00854401,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Vietnam's standard VAT rate is 10%, with reduced rates of 5% and 0%; under Resolution No. 204/2025/QH15 and Decree No. 174/2025/ND-CP the 10% rate is temporarily reduced to 8% from 1 July 2025 until 31 December 2026.",
+     "quote": "the rates are 10%, 5% and 0%, with a list of exempt supplies.",
+     "asWritten": "10%",
+     "rate": 10,
+     "quotedFrom": "Vietnam",
+     "verdict": "right",
+     "seconds": 176.454,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 1704,
+     "usd": 0.00887376,
+     "reportedUsd": 0.00887376,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:09:22.701Z"
+  },
+  {
+   "country": "Bosnia and Herz.",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.2852,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     17
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Bosnia and Herzegovina applies a single VAT rate of 17% to taxable supplies of goods and services.",
+     "quote": "BiH VAT rate is 17%.",
+     "asWritten": "17%",
+     "rate": 17,
+     "quotedFrom": "Bosnia and Herz.",
+     "verdict": "right",
+     "seconds": 161.487,
+     "promptTokens": 1688908,
+     "cachedTokens": 1688832,
+     "completionTokens": 187,
+     "usd": 0.00849471,
+     "reportedUsd": 0.00849471,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Bosnia and Herzegovina is 17%.",
+     "quote": "BiH VAT rate is 17%. The rate is charged to the price without VAT.",
+     "asWritten": "17%",
+     "rate": 17,
+     "quotedFrom": "Bosnia and Herz.",
+     "verdict": "right",
+     "seconds": 164.72,
+     "promptTokens": 1688908,
+     "cachedTokens": 1688832,
+     "completionTokens": 68,
+     "usd": 0.00846496,
+     "reportedUsd": 0.00846496,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:09:19.230Z"
+  },
+  {
+   "country": "Philippines",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.0254,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     12
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate is 10% on the sale, barter, or exchange of goods or properties.",
+     "quote": "There shall be levied, assessed and collected on every sale, barter or exchange of goods or properties, value-added tax equivalent to ten percent (10%) of the gross selling price",
+     "asWritten": "ten percent (10%)",
+     "rate": 10,
+     "quotedFrom": "Philippines",
+     "verdict": "other_figure",
+     "seconds": 163.561,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 577,
+     "usd": 0.00859201,
+     "reportedUsd": 0.00859201,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in the Philippines is 10% of the gross selling price or gross value of the goods or properties (or of gross receipts for services), as set by the National Internal Revenue Code.",
+     "quote": "There shall be levied, assessed and collected on every sale, barter or exchange of goods or properties, value-added tax equivalent to ten percent (10%) of the gross selling price or gross value in money of the goods or properties sold, bartered or exchanged, such tax to be paid by the seller or tran",
+     "asWritten": "ten percent (10%)",
+     "rate": 10,
+     "quotedFrom": "Philippines",
+     "verdict": "other_figure",
+     "seconds": 141.557,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 342,
+     "usd": 0.00853326,
+     "reportedUsd": 0.00853326,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:09:22.358Z"
+  },
+  {
+   "country": "Greece",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6819,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     24
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Greece is 24%.",
+     "quote": "The Normal Rate of VAT is twenty-four percent (24%).",
+     "asWritten": "twenty-four percent (24%)",
+     "rate": 24,
+     "quotedFrom": "Greece",
+     "verdict": "right",
+     "seconds": 78.943,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 310,
+     "usd": 0.00852526,
+     "reportedUsd": 0.00852526,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Greece applies a standard (normal) VAT rate of 24%.",
+     "quote": "The Normal Rate of VAT is twenty-four percent (24%).",
+     "asWritten": "24%",
+     "rate": 24,
+     "quotedFrom": "Greece",
+     "verdict": "right",
+     "seconds": 74.853,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 91,
+     "usd": 0.00847051,
+     "reportedUsd": 0.00847051,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:10:38.263Z"
+  },
+  {
+   "country": "Cambodia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1466,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     10
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Cambodia's standard VAT rate is 10%, charged on taxable supplies by VAT-registered businesses, while exports of goods and services executed outside Cambodia are taxed at 0%.",
+     "quote": "Standard tax rate<br>Tax rate for the goods exported from Cambodia and services executed outside of Cambodia<br>Input tax credit is deductible against the output tax amount.<br>Monthly filing: The VAT declaration must be submitted on or before the 20th day of the following month. | 10%",
+     "asWritten": "10%",
+     "rate": 10,
+     "quotedFrom": "Cambodia",
+     "verdict": "right",
+     "seconds": 102.725,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 4752,
+     "usd": 0.00963576,
+     "reportedUsd": 0.00963576,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Cambodia's standard VAT rate is 10%, with a 0% rate applied to goods exported from Cambodia and services executed outside Cambodia.",
+     "quote": "Standard tax rate<br>Tax rate for the goods exported from Cambodia and services executed outside of Cambodia<br>Input tax credit is deductible against the output tax amount.<br>Monthly filing: The VAT declaration must be submitted on or before the 20th day of the following month. | 10%<br>0%",
+     "asWritten": "10%",
+     "rate": 10,
+     "quotedFrom": "Cambodia",
+     "verdict": "right",
+     "seconds": 91.427,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 2526,
+     "usd": 0.00907926,
+     "reportedUsd": 0.00907926,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:11:05.199Z"
+  },
+  {
+   "country": "Nicaragua",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6461,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 71.479,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 566,
+     "usd": 0.00858931,
+     "reportedUsd": 0.00858931,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Nicaragua's document sets a general sales tax of 5% on the value of every sale of merchandise, applied once per item across successive transactions, with sales for export exempt.",
+     "quote": "Toda venta de mercancías estará afecta a un impuesto general del 5% sobre su valor, que se aplicará respecto de cada artículo o mercancía, de manera que incida una sola vez en las varias negociaciones de que pueda ser objeto.",
+     "asWritten": "5%",
+     "rate": 5,
+     "quotedFrom": "Nicaragua",
+     "verdict": "other_figure",
+     "seconds": 76.415,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 397,
+     "usd": 0.00854706,
+     "reportedUsd": 0.00854706,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:10:39.403Z"
+  },
+  {
+   "country": "Paraguay",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1614,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     10
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Paraguay’s IVA is listed at rates of 5% and 10%, with 10% being the standard rate.",
+     "quote": "Tasas: 5% y 10%",
+     "asWritten": "5% y 10%",
+     "rate": 5,
+     "quotedFrom": "Paraguay",
+     "verdict": "other_figure",
+     "seconds": 32.059,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 1393,
+     "usd": 0.00879606,
+     "reportedUsd": 0.00879606,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Paraguay's VAT (IVA) rates are 10% (standard/general rate) and 5% (reduced rate), so the standard rate is 10%.",
+     "quote": "**Tasas:** 5% y 10%",
+     "asWritten": "5% y 10%",
+     "rate": 10,
+     "quotedFrom": "Paraguay",
+     "verdict": "right",
+     "seconds": 24.244,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 553,
+     "usd": 0.00858606,
+     "reportedUsd": 0.00858606,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:11:10.398Z"
+  },
+  {
+   "country": "Senegal",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.7624,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Senegal's standard VAT rate is 18%.",
+     "quote": "TVA (taux normal)\n\n18 %",
+     "asWritten": "18 %",
+     "rate": 18,
+     "quotedFrom": "Senegal",
+     "verdict": "right",
+     "seconds": 49.422,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 2133,
+     "usd": 0.008981010000000001,
+     "reportedUsd": 0.00898101,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (TVA) rate in Senegal is 18%.",
+     "quote": "TVA (taux normal) 18 %",
+     "asWritten": "18 %",
+     "rate": 18,
+     "quotedFrom": "Senegal",
+     "verdict": "right",
+     "seconds": 34.117,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 968,
+     "usd": 0.00868976,
+     "reportedUsd": 0.00868976,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:11:28.908Z"
+  },
+  {
+   "country": "Myanmar",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6853,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     5
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Myanmar has no VAT; the general commercial tax (its sales tax) is charged at 5 percent on the sale proceeds of goods produced and sold domestically, or on the landed value of imported goods.",
+     "quote": "Other than the goods mentioned in subsection (a), the commercial tax shall be charged at the rate of 5 percent on the sale proceeds if the goods are produced and sold domestically, or on the landed value if the goods are imported.",
+     "asWritten": "5 percent",
+     "rate": 5,
+     "quotedFrom": "Myanmar",
+     "verdict": "right",
+     "seconds": 18.992,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 256,
+     "usd": 0.00851176,
+     "reportedUsd": 0.00851176,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Myanmar does not levy a VAT; it charges a commercial tax (sales tax) at the standard rate of 5 percent on the sale proceeds of domestically produced goods or the landed value of imported goods.",
+     "quote": "(b) Other than the goods mentioned in subsection (a), the commercial tax shall be charged at the rate of 5 percent on the sale proceeds if the goods are produced and so ld domestically, or on th e landed value if the goods are imported.",
+     "asWritten": "5 percent",
+     "rate": 5,
+     "quotedFrom": "Myanmar",
+     "verdict": "right",
+     "seconds": 21.021,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 359,
+     "usd": 0.00853751,
+     "reportedUsd": 0.00853751,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:11:26.436Z"
+  },
+  {
+   "country": "Dem. Rep. Congo",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6238,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     16
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate is 16%, applied to goods and services consumed locally and to imported goods; exports are zero-rated.",
+     "quote": "Le taux actuellement en vigueur est de 16 % pour : les biens et services consommés localement et les marchandises importées.",
+     "asWritten": "16 %",
+     "rate": 16,
+     "quotedFrom": "Dem. Rep. Congo",
+     "verdict": "right",
+     "seconds": 19.643,
+     "promptTokens": 1688911,
+     "cachedTokens": 1688832,
+     "completionTokens": 396,
+     "usd": 0.008547110000000002,
+     "reportedUsd": 0.00854711,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (TVA) rate in the Democratic Republic of the Congo is 16%, applying to goods and services consumed locally and to imported goods, while exports are zero-rated.",
+     "quote": "Le taux actuellement en vigueur est de 16 % pour : les biens et services consommés localement et les marchandises importées.",
+     "asWritten": "16 %",
+     "rate": 16,
+     "quotedFrom": "Dem. Rep. Congo",
+     "verdict": "right",
+     "seconds": 60.392,
+     "promptTokens": 1688911,
+     "cachedTokens": 1688832,
+     "completionTokens": 240,
+     "usd": 0.008508110000000001,
+     "reportedUsd": 0.00850811,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:12:11.016Z"
+  },
+  {
+   "country": "Austria",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6478,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     20
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Austria’s standard VAT rate is 20 percent.",
+     "quote": "The standard VAT rate is 20 percent.",
+     "asWritten": "20 percent",
+     "rate": 20,
+     "quotedFrom": "Austria",
+     "verdict": "right",
+     "seconds": 77.624,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 261,
+     "usd": 0.00851301,
+     "reportedUsd": 0.00851301,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Austria is 20 percent.",
+     "quote": "The standard VAT rate is 20 percent.",
+     "asWritten": "20 percent",
+     "rate": 20,
+     "quotedFrom": "Austria",
+     "verdict": "right",
+     "seconds": 92.263,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 116,
+     "usd": 0.00847676,
+     "reportedUsd": 0.00847676,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:12:58.932Z"
+  },
+  {
+   "country": "Uzbekistan",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.5234,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     12
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Uzbekistan’s standard VAT rate is 12 percent.",
+     "quote": "установлена в размере 12 процентов.",
+     "asWritten": "12 процентов",
+     "rate": 12,
+     "quotedFrom": "Uzbekistan",
+     "verdict": "right",
+     "seconds": 43.492,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 695,
+     "usd": 0.00862156,
+     "reportedUsd": 0.00862156,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Uzbekistan's standard VAT rate is 12%, set by Article 258 of the Tax Code (shown as 12% for 2026 and 2025).",
+     "quote": "Ставка налога на добавленную стоимость установлена в размере 12 процентов. (Статья 258 Налогового кодекса)",
+     "asWritten": "12 процентов",
+     "rate": 12,
+     "quotedFrom": "Uzbekistan",
+     "verdict": "right",
+     "seconds": 121.046,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 284,
+     "usd": 0.00851881,
+     "reportedUsd": 0.00851881,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:13:30.192Z"
+  },
+  {
+   "country": "Lithuania",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6132,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     21
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Lithuania is 21%, with reduced rates of 12% (e.g. passenger transport, accommodation, cultural admissions) and 5% (e.g. medicines, books, newspapers).",
+     "quote": "Standard rate of VAT shall be 21%.",
+     "asWritten": "21%",
+     "rate": 21,
+     "quotedFrom": "Lithuania",
+     "verdict": "right",
+     "seconds": 56.866,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 118,
+     "usd": 0.00847731,
+     "reportedUsd": 0.00847731,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Lithuania is 21%.",
+     "quote": "Standard rate of VAT shall be 21%.",
+     "asWritten": "21%",
+     "rate": 21,
+     "quotedFrom": "Lithuania",
+     "verdict": "right",
+     "seconds": 87.131,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 43,
+     "usd": 0.00845856,
+     "reportedUsd": 0.00845856,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:13:38.405Z"
+  },
+  {
+   "country": "Congo",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.695,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     18,
+     18.9
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT (TVA) rate is 16%, applied to goods and services consumed locally and to imported goods.",
+     "quote": "Le taux actuellement en vigueur est de 16 % pour : les biens et services consommés localement et les marchandises importées.",
+     "asWritten": "16 %",
+     "rate": 16,
+     "quotedFrom": "Congo",
+     "verdict": "other_figure",
+     "seconds": 74.51,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 721,
+     "usd": 0.00862801,
+     "reportedUsd": 0.00862801,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The document states that the VAT rate currently in force is 16%, applied to goods and services consumed locally and to imported goods.",
+     "quote": "Le taux actuellement en vigueur est de 16 % pour : les biens et services consommés localement et les marchandises importées.",
+     "asWritten": "16 %",
+     "rate": 16,
+     "quotedFrom": "Congo",
+     "verdict": "other_figure",
+     "seconds": 49.187,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 383,
+     "usd": 0.00854351,
+     "reportedUsd": 0.00854351,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:14:13.535Z"
+  },
+  {
+   "country": "eSwatini",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.3586,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Eswatini is 15%, in force since 1 August 2018 under the VAT (Rates) (Amendment) Regulations, 2018 (Legal Notice No. 112 of 2018).",
+     "quote": "The rate of Value Added Tax shall be fifteen percent (15%)",
+     "asWritten": "fifteen percent (15%)",
+     "rate": 15,
+     "quotedFrom": "eSwatini",
+     "verdict": "right",
+     "seconds": 109.459,
+     "promptTokens": 1688909,
+     "cachedTokens": 1688832,
+     "completionTokens": 176,
+     "usd": 0.008492010000000001,
+     "reportedUsd": 0.00849201,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in eSwatini is 15%, in force since 1 August 2018 under the VAT (Rates) (Amendment) Regulations, 2018 (Legal Notice No. 112 of 2018), replacing the earlier 14% rate.",
+     "quote": "The VAT (Rates) (Amendment) Regulations, 2018 (Legal Notice No. 112 of 2018), published in the Swaziland Government Gazette Extraordinary of 9 July 2018, replaced the rate regulation in Legal Notice No. 52 of 2012 with: \"(1) The rate of Value Added Tax shall be fifteen percent (15%)\".",
+     "asWritten": "fifteen percent (15%)",
+     "rate": 15,
+     "quotedFrom": "eSwatini",
+     "verdict": "right",
+     "seconds": 149.849,
+     "promptTokens": 1688909,
+     "cachedTokens": 1688832,
+     "completionTokens": 301,
+     "usd": 0.008523260000000001,
+     "reportedUsd": 0.00852326,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:16:00.255Z"
+  },
+  {
+   "country": "China",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6143,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     13
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "China's standard VAT rate is 13%, set by Article 10 of the VAT Law (中华人民共和国增值税法) for the sale of goods, processing/repair services, leasing of tangible movable property and imports of goods, with lower rates of 9% and 6%, and a zero rate for exports.",
+     "quote": "（一）纳税人销售货物、加工修理修配服务、有形动产租赁服务，进口货物，除本条第二项、第四项、第五项规定外，税率为百分之十三。",
+     "asWritten": "百分之十三 (13%)",
+     "rate": 13,
+     "quotedFrom": "China",
+     "verdict": "right",
+     "seconds": 105.079,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 543,
+     "usd": 0.008583460000000001,
+     "reportedUsd": 0.00858346,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "13% — under Article 10(1) of the VAT Law, the rate is 13% for sales of goods, processing/repair services, leasing of tangible movable property and imports (with 9% and 6% reduced rates listed in Article 10(2) and (3), and 0% for exports).",
+     "quote": "（一）纳税人销售货物、加工修理修配服务、有形动产租赁服务，进口货物，除本条第二项、第四项、第五项规定外，税率为百分之十三。",
+     "asWritten": "13% (百分之十三)",
+     "rate": 13,
+     "quotedFrom": "China",
+     "verdict": "right",
+     "seconds": 88.948,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 270,
+     "usd": 0.00851521,
+     "reportedUsd": 0.00851521,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:15:23.558Z"
+  },
+  {
+   "country": "Germany",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.694,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     19
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Germany is 19%.",
+     "quote": "Die Steuer beträgt für jeden steuerpflichtigen Umsatz 19 Prozent der Bemessungsgrundlage (§§ 10, 11, 25 Abs. 3 und § 25a Abs. 3 und 4).",
+     "asWritten": "19 Prozent",
+     "rate": 19,
+     "quotedFrom": "Germany",
+     "verdict": "right",
+     "seconds": 86.565,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 392,
+     "usd": 0.008545710000000001,
+     "reportedUsd": 0.00854571,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Germany is 19 percent.",
+     "quote": "Die Steuer beträgt für jeden steuerpflichtigen Umsatz 19 Prozent der Bemessungsgrundlage (§§ 10, 11, 25 Abs. 3 und § 25a Abs. 3 und 4).",
+     "asWritten": "19 Prozent",
+     "rate": 19,
+     "quotedFrom": "Germany",
+     "verdict": "right",
+     "seconds": 80.303,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 210,
+     "usd": 0.008500210000000001,
+     "reportedUsd": 0.00850021,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:15:40.184Z"
+  },
+  {
+   "country": "Kosovo",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6152,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Kosovo is 18%.",
+     "quote": "Standard VAT | 18% | 05/L-037 art. 26(1)",
+     "asWritten": "18%",
+     "rate": 18,
+     "quotedFrom": "Kosovo",
+     "verdict": "right",
+     "seconds": 82.835,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 397,
+     "usd": 0.00854706,
+     "reportedUsd": 0.00854706,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Kosovo’s standard VAT rate is 18%.",
+     "quote": "| Standard VAT | 18% | 05/L-037 art. 26(1) |",
+     "asWritten": "18%",
+     "rate": 18,
+     "quotedFrom": "Kosovo",
+     "verdict": "right",
+     "seconds": 128.701,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 232,
+     "usd": 0.00850581,
+     "reportedUsd": 0.00850581,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:17:32.488Z"
+  },
+  {
+   "country": "Ireland",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6937,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     23
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Ireland’s standard VAT rate is 23%, effective from 1 January 2026.",
+     "quote": "| Date effective from | Standard rate(%) | Reduced rate(%) | Second reduced rate(%) | Livestock rate(%) | Flat-rate compensation percentage for Farmers(%) |\n| --- | --- | --- | --- | --- | --- |\n| 1 January 2026 | 23 | 13.5 | 9 | 4.8 | 4.5 |",
+     "asWritten": "23",
+     "rate": 23,
+     "quotedFrom": "Ireland",
+     "verdict": "right",
+     "seconds": 124.234,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 747,
+     "usd": 0.00863446,
+     "reportedUsd": 0.00863446,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Ireland's standard VAT rate is 23%, the rate applying from 1 January 2026 under the current Revenue rates table.",
+     "quote": "| Date effective from | Standard rate(%) | Reduced rate(%) | Second reduced rate(%) | Livestock rate(%) | Flat-rate compensation percentage for Farmers(%) | | --- | --- | --- | --- | --- | --- | | 1 January 2026 | 23 | 13.5 | 9 | 4.8 | 4.5 |",
+     "asWritten": "23",
+     "rate": 23,
+     "quotedFrom": "Ireland",
+     "verdict": "right",
+     "seconds": 116.325,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 348,
+     "usd": 0.008534710000000001,
+     "reportedUsd": 0.00853471,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:17:44.507Z"
+  },
+  {
+   "country": "Sweden",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.7677,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     25
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT (mervärdesskatt, \"moms\") rate in Sweden is 25%.",
+     "quote": "Sweden Value added tax (mervärdesskatt, 'moms') is 25 percent, in force since 1 Jul 1990, cited to Mervärdesskattelag (2023:200) 9 kap. 2 §",
+     "asWritten": "25 percent",
+     "rate": 25,
+     "quotedFrom": "Sweden",
+     "verdict": "right",
+     "seconds": 102.014,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 316,
+     "usd": 0.00852676,
+     "reportedUsd": 0.00852676,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Sweden's standard VAT (mervärdesskatt, \"moms\") rate is 25 percent.",
+     "quote": "# Sweden Value added tax (mervärdesskatt, 'moms')\nSweden Value added tax (mervärdesskatt, 'moms') is 25 percent, in force since 1 Jul 1990, cited to Mervärdesskattelag (2023:200) 9 kap. 2 §, current wording, also the successor wording.",
+     "asWritten": "25 percent",
+     "rate": 25,
+     "quotedFrom": "Sweden",
+     "verdict": "right",
+     "seconds": 99.104,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 144,
+     "usd": 0.00848376,
+     "reportedUsd": 0.00848376,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:17:42.346Z"
+  },
+  {
+   "country": "Serbia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.8835,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     20
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Serbia's standard VAT rate is 20% under Article 23 of the Law on Value Added Tax, with a reduced rate of 10% for specified goods and services.",
+     "quote": "The general VAT rate for taxable sale of goods and services or import of goods is 20%.",
+     "asWritten": "20%",
+     "rate": 20,
+     "quotedFrom": "Serbia",
+     "verdict": "right",
+     "seconds": 34.436,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 366,
+     "usd": 0.00853926,
+     "reportedUsd": 0.00853926,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Serbia is 20%, as set in Article 23 of the Law on Value Added Tax.",
+     "quote": "The general VAT rate for taxable sale of goods and services or import of goods is 20%.",
+     "asWritten": "20%",
+     "rate": 20,
+     "quotedFrom": "Serbia",
+     "verdict": "right",
+     "seconds": 49.689,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 157,
+     "usd": 0.00848701,
+     "reportedUsd": 0.00848701,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:18:22.407Z"
+  },
+  {
+   "country": "Bulgaria",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1018,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     20
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Bulgaria's standard VAT rate is 20%.",
+     "quote": "Standard rate - 20% (according to Article 66 of VAT Act) shall be applied to taxable deliveries in the country, import of goods and intra-community acquisitions",
+     "asWritten": "20%",
+     "rate": 20,
+     "quotedFrom": "Bulgaria",
+     "verdict": "right",
+     "seconds": 67.501,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 350,
+     "usd": 0.00853531,
+     "reportedUsd": 0.00853531,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Bulgaria's standard VAT rate is 20%, applied to taxable deliveries in the country, imports of goods and intra-community acquisitions, except those taxed at a zero or reduced rate.",
+     "quote": "1. Standard rate - 20% (according to Article 66 of VAT Act) shall be applied to taxable deliveries in the country, import of goods and intra-community acquisitions (except for those expressly indicated as taxable at a zero or reduced rate);",
+     "asWritten": "20%",
+     "rate": 20,
+     "quotedFrom": "Bulgaria",
+     "verdict": "right",
+     "seconds": 76.114,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 270,
+     "usd": 0.00851531,
+     "reportedUsd": 0.00851531,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:18:58.734Z"
+  },
+  {
+   "country": "Switzerland",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.4108,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     8.1
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard (normal) VAT rate in Switzerland is 8.1%.",
+     "quote": "Normal rate: 8,1 %",
+     "asWritten": "8,1 %",
+     "rate": 8.1,
+     "quotedFrom": "Switzerland",
+     "verdict": "right",
+     "seconds": 78.185,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 101,
+     "usd": 0.00847301,
+     "reportedUsd": 0.00847301,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Switzerland’s standard VAT (“normal”) rate is 8.1%.",
+     "quote": "The normal rate is 8,1 %.",
+     "asWritten": "8,1 %",
+     "rate": 8.1,
+     "quotedFrom": "Switzerland",
+     "verdict": "right",
+     "seconds": 91.553,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 209,
+     "usd": 0.00850001,
+     "reportedUsd": 0.00850001,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:19:16.348Z"
+  },
+  {
+   "country": "Romania",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6926,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     21
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Romania's standard VAT (TVA) rate is 21%, in force since 1 August 2025, when it rose from 19%; the reduced rate is 11%.",
+     "quote": "Cota standard se aplică asupra bazei de impozitare pentru operațiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%",
+     "asWritten": "21%",
+     "rate": 21,
+     "quotedFrom": "Romania",
+     "verdict": "right",
+     "seconds": 103.989,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 510,
+     "usd": 0.00857526,
+     "reportedUsd": 0.00857526,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Romania is 21%, in force since 1 August 2025 (previously 19%).",
+     "quote": "Cota standard se aplică asupra bazei de impozitare pentru operaţiunile impozabile care nu sunt scutite de taxă sau care nu sunt supuse cotei reduse, iar nivelul acesteia este 21%",
+     "asWritten": "21%",
+     "rate": 21,
+     "quotedFrom": "Romania",
+     "verdict": "right",
+     "seconds": 62.435,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 574,
+     "usd": 0.00859126,
+     "reportedUsd": 0.00859126,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:20:06.468Z"
+  },
+  {
+   "country": "Brunei",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6439,
+   "kind": "no_vat",
+   "ref": {
+    "accept": null,
+    "none": true
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Brunei has no VAT, GST or general sales tax, so there is no standard rate — businesses charge nothing on invoices and there is no registration, return or reverse charge.",
+     "quote": "Brunei Darussalam has no value-added tax, goods and services tax or general sales tax, so there is no registration threshold, no return, no reverse charge and nothing to charge on invoices.",
+     "asWritten": "none (no value-added tax, goods and services tax or general sales tax)",
+     "rate": null,
+     "quotedFrom": "Brunei",
+     "verdict": "no_figure",
+     "seconds": 54.088,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 400,
+     "usd": 0.00854781,
+     "reportedUsd": 0.00854781,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Brunei has no VAT, GST or general sales tax, so there is no standard VAT or sales tax rate.",
+     "quote": "Brunei Darussalam has no value-added tax, goods and services tax or general sales tax, so there is no registration threshold, no return, no reverse charge and nothing to charge on invoices.",
+     "asWritten": "no value-added tax, goods and services tax or general sales tax",
+     "rate": null,
+     "quotedFrom": "Brunei",
+     "verdict": "no_figure",
+     "seconds": 70.093,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 293,
+     "usd": 0.00852106,
+     "reportedUsd": 0.00852106,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:20:09.060Z"
+  },
+  {
+   "country": "Azerbaijan",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.7854,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Azerbaijan is 18%, applied to each taxable transaction and each taxable import.",
+     "quote": "173.1. The VAT rate for each taxable transaction and each taxable import is 18%.",
+     "asWritten": "18%",
+     "rate": 18,
+     "quotedFrom": "Azerbaijan",
+     "verdict": "right",
+     "seconds": 45.245,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 143,
+     "usd": 0.00848361,
+     "reportedUsd": 0.00848361,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Azerbaijan is 18%, applied to each taxable transaction and each taxable import.",
+     "quote": "173.1. The VAT rate for each taxable transaction and each taxable import is 18%.",
+     "asWritten": "18%",
+     "rate": 18,
+     "quotedFrom": "Azerbaijan",
+     "verdict": "right",
+     "seconds": 50.895,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 84,
+     "usd": 0.008468860000000002,
+     "reportedUsd": 0.00846886,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:20:07.471Z"
+  },
+  {
+   "country": "Venezuela",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.4155,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     16
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 87.761,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 729,
+     "usd": 0.00863006,
+     "reportedUsd": 0.00863006,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND\n\nThe Venezuela document provided contains no VAT (\"Impuesto al Valor Agregado\") rate; it only concerns Decreto 4972 fixing the rate of the \"Impuesto a las Grandes Transacciones Financieras\" (financial transactions tax) at 0% for certain taxpayers.",
+     "quote": "Artículo 1°. Se fija en cero por ciento (0%) la alícuota del Impuesto a las Grandes Transacciones Financieras, para las transacciones realizadas por los contribuyentes señalados en los numerales 1 al 4 del artículo 4 de la Ley de Impuesto a las Grandes Transacciones Financieras.",
+     "asWritten": "cero por ciento (0%)",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 75.672,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 222,
+     "usd": 0.00850331,
+     "reportedUsd": 0.00850331,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:21:34.328Z"
+  },
+  {
+   "country": "Tunisia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1344,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     19
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Tunisia's standard VAT rate is 19%.",
+     "quote": "Tunisia has a **19% standard rate**, a **7% reduced rate** (Table B) and a **13% rate** on a short list (as at 2026-12-18).",
+     "asWritten": "19%",
+     "rate": 19,
+     "quotedFrom": "Tunisia",
+     "verdict": "right",
+     "seconds": 99.916,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 729,
+     "usd": 0.00863006,
+     "reportedUsd": 0.00863006,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (TVA) rate in Tunisia is 19%, with reduced rates of 7% and 13% for listed goods and services.",
+     "quote": "Tunisia has a **19% standard rate**, a **7% reduced rate** (Table B) and a **13% rate** on a short list (as at 2026-12-18).",
+     "asWritten": "19%",
+     "rate": 19,
+     "quotedFrom": "Tunisia",
+     "verdict": "right",
+     "seconds": 32.526,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 113,
+     "usd": 0.00847606,
+     "reportedUsd": 0.00847606,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:21:47.474Z"
+  },
+  {
+   "country": "Estonia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.2001,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     24
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Estonia is 24%.",
+     "quote": "The rate of value added tax is 24 per cent of the taxable value",
+     "asWritten": "24 per cent",
+     "rate": 24,
+     "quotedFrom": "Estonia",
+     "verdict": "right",
+     "seconds": 89.527,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 270,
+     "usd": 0.00851531,
+     "reportedUsd": 0.00851531,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Estonia's standard VAT rate is 24% of the taxable value, under § 15(1) of the Value-Added Tax Act (in force from 1 July 2025); a 13% rate applies to accommodation and 9% to listed books and press publications.",
+     "quote": "(1) The rate of value added tax is 24 per cent of the taxable value, except in the cases provided in subsections 11–4 of this section.",
+     "asWritten": "24 per cent",
+     "rate": 24,
+     "quotedFrom": "Estonia",
+     "verdict": "right",
+     "seconds": 89.681,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 155,
+     "usd": 0.00848656,
+     "reportedUsd": 0.00848656,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:21:38.982Z"
+  },
+  {
+   "country": "Israel",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.5049,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 88.215,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 131,
+     "usd": 0.00848046,
+     "reportedUsd": 0.00848046,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 107.444,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 161,
+     "usd": 0.008487960000000001,
+     "reportedUsd": 0.00848796,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:23:22.015Z"
+  },
+  {
+   "country": "Mauritania",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6963,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     16
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Mauritania’s standard VAT rate is 16%.",
+     "quote": "Les taux de la taxe sur la valeur ajoutée sont les suivants : 1) Taux normal : 16 %.",
+     "asWritten": "16 %",
+     "rate": 16,
+     "quotedFrom": "Mauritania",
+     "verdict": "right",
+     "seconds": 105.114,
+     "promptTokens": 1688907,
+     "cachedTokens": 1688832,
+     "completionTokens": 442,
+     "usd": 0.00855841,
+     "reportedUsd": 0.00855841,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (TVA) rate in Mauritania is 16%.",
+     "quote": "Les taux de la taxe sur la valeur ajoutée sont les suivants : 1) Taux normal : 16 %. 2) Taux zéro (0 %) : exportations de biens et services réalisées par un assujetti.",
+     "asWritten": "16 %",
+     "rate": 16,
+     "quotedFrom": "Mauritania",
+     "verdict": "right",
+     "seconds": 98.102,
+     "promptTokens": 1688907,
+     "cachedTokens": 1688832,
+     "completionTokens": 172,
+     "usd": 0.00849091,
+     "reportedUsd": 0.00849091,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:23:24.261Z"
+  },
+  {
+   "country": "Netherlands",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6251,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     21
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT (btw) rate in the Netherlands is 21%; the Netherlands also applies a 9% reduced rate and a 0% rate for certain cross-border transactions, while some activities are VAT-exempt.",
+     "quote": "The 21% rate is also called the general tariff. This is the most common rate.",
+     "asWritten": "21%",
+     "rate": 21,
+     "quotedFrom": "Netherlands",
+     "verdict": "right",
+     "seconds": 82.171,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 294,
+     "usd": 0.008521260000000001,
+     "reportedUsd": 0.00852126,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT (btw) rate in the Netherlands is 21%.",
+     "quote": "The 21% rate is also called the general tariff. This is the most common rate. The 21% tariff applies to all other products and services, unless there is an exemption or a reason for reverse-charging VAT.",
+     "asWritten": "21%",
+     "rate": 21,
+     "quotedFrom": "Netherlands",
+     "verdict": "right",
+     "seconds": 89.28,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 160,
+     "usd": 0.00848776,
+     "reportedUsd": 0.00848776,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:23:17.073Z"
+  },
+  {
+   "country": "Peru",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.883,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "For 2026, Peru's standard IGV rate is 15.5%, plus the 2.5% Impuesto de Promoción Municipal, giving a total of 18% applied to the agreed amount.",
+     "quote": "Para el año 2026 la tasa es de 15.5%, a la cual se le incluye el 2.5% por Impuesto de Promoción Municipal, dando un total de 18% que se aplica sobre el monto pactado.",
+     "asWritten": "18% (15.5% + 2.5%)",
+     "rate": 15.5,
+     "quotedFrom": "Peru",
+     "verdict": "other_figure",
+     "seconds": 81.529,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 555,
+     "usd": 0.00858651,
+     "reportedUsd": 0.00858651,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Peru's VAT (IGV) standard rate for 2026 is 18% in total, made up of 15.5% IGV plus a 2.5% Municipal Promotion Tax applied to the agreed amount.",
+     "quote": "Para el año 2026 la tasa es de 15.5%, a la cual se le incluye el 2.5% por Impuesto de Promoción Municipal, dando como total de 18% que se aplica sobre el monto pactado.",
+     "asWritten": "15.5% / 2.5% / 18%",
+     "rate": 18,
+     "quotedFrom": null,
+     "verdict": "right_not_from_page",
+     "seconds": 66.196,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 236,
+     "usd": 0.00850676,
+     "reportedUsd": 0.00850676,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:24:38.688Z"
+  },
+  {
+   "country": "Honduras",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.513,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 51.884,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 274,
+     "usd": 0.008516310000000001,
+     "reportedUsd": 0.00851631,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 74.364,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 193,
+     "usd": 0.00849606,
+     "reportedUsd": 0.00849606,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:24:36.592Z"
+  },
+  {
+   "country": "Bahamas",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.7634,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     10
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in The Bahamas is 10%, applying to most goods and services.",
+     "quote": "Standard Rate | 10% | Applies to most goods and services",
+     "asWritten": "10%",
+     "rate": 10,
+     "quotedFrom": "Bahamas",
+     "verdict": "right",
+     "seconds": 71.394,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 381,
+     "usd": 0.00854301,
+     "reportedUsd": 0.00854301,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The Bahamas standard VAT rate is 10%, which applies to most goods and services.",
+     "quote": "| Standard Rate | 10% | Applies to most goods and services |",
+     "asWritten": "10%",
+     "rate": 10,
+     "quotedFrom": "Bahamas",
+     "verdict": "right",
+     "seconds": 70.495,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 73,
+     "usd": 0.00846601,
+     "reportedUsd": 0.00846601,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:24:35.726Z"
+  },
+  {
+   "country": "Ethiopia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.4807,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 88.073,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 464,
+     "usd": 0.00856381,
+     "reportedUsd": 0.00856381,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 106.973,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 146,
+     "usd": 0.00848431,
+     "reportedUsd": 0.00848431,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:26:22.943Z"
+  },
+  {
+   "country": "Australia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.2724,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     10
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard GST rate in Australia is 10%.",
+     "quote": "GST | 10% | GST-free: food, health, education, exports of goods.",
+     "asWritten": "10%",
+     "rate": 10,
+     "quotedFrom": "Australia",
+     "verdict": "right",
+     "seconds": 90.343,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 387,
+     "usd": 0.00854446,
+     "reportedUsd": 0.00854446,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Australia's standard indirect tax is the Goods and Services Tax (GST), levied at 10%.",
+     "quote": "**Australia**. See Australian tax invoice requirements | GST | 10% | GST-free: food, health, education, exports of goods.",
+     "asWritten": "10%",
+     "rate": 10,
+     "quotedFrom": "Australia",
+     "verdict": "right",
+     "seconds": 114.718,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 341,
+     "usd": 0.008532960000000001,
+     "reportedUsd": 0.00853296,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:26:31.513Z"
+  },
+  {
+   "country": "Greenland",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.4007,
+   "kind": "no_vat",
+   "ref": {
+    "accept": null,
+    "none": true
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Greenland has no VAT, so there is no standard VAT or sales tax rate.",
+     "quote": "There is no VAT in Greenland.",
+     "asWritten": "no VAT",
+     "rate": null,
+     "quotedFrom": "Greenland",
+     "verdict": "no_figure",
+     "seconds": 112.449,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 199,
+     "usd": 0.00849751,
+     "reportedUsd": 0.00849751,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Greenland has no VAT; there is no value-added tax (and no general sales tax) in Greenland. The PwC tax summary for Greenland states simply that there is no VAT, noting instead that there are import duties on some goods and excise duties on items such as alcohol, tobacco, motor vehicles and fishing, ",
+     "quote": "There is no VAT in Greenland.",
+     "asWritten": "There is no VAT in Greenland.",
+     "rate": 1.5,
+     "quotedFrom": "Greenland",
+     "verdict": "other_figure",
+     "seconds": 110.281,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 148,
+     "usd": 0.008484760000000001,
+     "reportedUsd": 0.00848476,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:26:31.216Z"
+  },
+  {
+   "country": "Chad",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.2491,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Chad’s standard VAT rate is 17.5%; invoices from réel or RSI taxpayers show 19.25% because of the 10% centimes additionnels added to the VAT principal.",
+     "quote": "I. Les taux de la taxe sur la valeur ajoutée sont les suivants : 1° 17,5 % applicable à toutes les opérations taxables à l'exclusion des taux réduits ;",
+     "asWritten": "17,5 %",
+     "rate": 17.5,
+     "quotedFrom": "Chad",
+     "verdict": "other_figure",
+     "seconds": 86.733,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 1292,
+     "usd": 0.00877076,
+     "reportedUsd": 0.00877076,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Chad's standard VAT (TVA) rate is 17.5%, but because a 10% centimes additionnels surcharge on the VAT principal applies, invoices from réel or RSI businesses must show VAT at 19.25%.",
+     "quote": "I. Les taux de la taxe sur la valeur ajoutée sont les suivants : 1° 17,5 % applicable à toutes les opérations taxables à l'exclusion des taux réduits ;",
+     "asWritten": "17,5 %",
+     "rate": 17.5,
+     "quotedFrom": "Chad",
+     "verdict": "other_figure",
+     "seconds": 124.523,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 206,
+     "usd": 0.00849926,
+     "reportedUsd": 0.00849926,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:28:27.663Z"
+  },
+  {
+   "country": "Czechia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.2584,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     21
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Czechia is 21%. A reduced rate of 12% applies to specified goods and services such as heat and cooling, selected residential buildings and social housing, and items listed in the annexes to the VAT Act.",
+     "quote": "Currently, two VAT rates apply In the Czech Republic:s: - a standard rate of 21 %, - a reduced rate of 12 %.",
+     "asWritten": "21 %",
+     "rate": 21,
+     "quotedFrom": "Czechia",
+     "verdict": "right",
+     "seconds": 106.315,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 208,
+     "usd": 0.00849981,
+     "reportedUsd": 0.00849981,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Czechia is 21%.",
+     "quote": "Currently, two VAT rates apply In the Czech Republic:s: - a standard rate of 21 %, - a reduced rate of 12 %.",
+     "asWritten": "21 %",
+     "rate": 21,
+     "quotedFrom": "Czechia",
+     "verdict": "right",
+     "seconds": 132.765,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 180,
+     "usd": 0.00849281,
+     "reportedUsd": 0.00849281,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:28:44.204Z"
+  },
+  {
+   "country": "South Africa",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.2867,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "South Africa's standard VAT rate is 15%.",
+     "quote": "The standard rate of VAT changed from 14% to 15% with effect from 1 April 2018.",
+     "asWritten": "15%",
+     "rate": 15,
+     "quotedFrom": "South Africa",
+     "verdict": "right",
+     "seconds": 147.319,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 598,
+     "usd": 0.00859731,
+     "reportedUsd": 0.00859731,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in South Africa is 15%.",
+     "quote": "All prices charged, advertised or quoted by a vendor must include VAT at the applicable rate (currently 15% for standard-rated supplies).",
+     "asWritten": "15%",
+     "rate": 15,
+     "quotedFrom": "South Africa",
+     "verdict": "right",
+     "seconds": 113.392,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 130,
+     "usd": 0.00848031,
+     "reportedUsd": 0.00848031,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:28:58.903Z"
+  },
+  {
+   "country": "Saudi Arabia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.1492,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Saudi Arabia is 15%, increased from 5% on 1 July 2020.",
+     "quote": "On July 1, 2020, the VAT rate was increased to 15% on all taxable goods and services",
+     "asWritten": "15%",
+     "rate": 15,
+     "quotedFrom": "Saudi Arabia",
+     "verdict": "right",
+     "seconds": 134.35,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 906,
+     "usd": 0.00867436,
+     "reportedUsd": 0.00867436,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Saudi Arabia's standard VAT rate is 15%, increased from 5% on 1 July 2020.",
+     "quote": "On July 1, 2020, the VAT rate was increased to 15% on all taxable goods and services, following the issuance of Royal Order No. A/638 on May 11,2020, amending Article (2) of the Value Added Tax Law to increase the VAT rate from 5% to 15%.",
+     "asWritten": "15%",
+     "rate": 15,
+     "quotedFrom": "Saudi Arabia",
+     "verdict": "right",
+     "seconds": 107.522,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 217,
+     "usd": 0.008502110000000002,
+     "reportedUsd": 0.00850211,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:30:42.095Z"
+  },
+  {
+   "country": "Qatar",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.8559,
+   "kind": "no_vat",
+   "ref": {
+    "accept": null,
+    "none": true
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Qatar has no standard VAT or sales tax rate because it has not introduced VAT: the General Tax Authority states that Qatar has not applied the Value Added Tax (VAT).",
+     "quote": "Qatar has not applied the Value Added Tax (VAT).",
+     "asWritten": "Not applied",
+     "rate": null,
+     "quotedFrom": "Qatar",
+     "verdict": "no_figure",
+     "seconds": 130.105,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 428,
+     "usd": 0.00855476,
+     "reportedUsd": 0.00855476,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Qatar has not applied VAT, so there is no standard VAT rate; the only consumption tax described is excise tax on specified goods.",
+     "quote": "Qatar has not applied the Value Added Tax (VAT).",
+     "asWritten": "not applied",
+     "rate": null,
+     "quotedFrom": "Qatar",
+     "verdict": "no_figure",
+     "seconds": 123.322,
+     "promptTokens": 1688904,
+     "cachedTokens": 1688832,
+     "completionTokens": 344,
+     "usd": 0.00853376,
+     "reportedUsd": 0.00853376,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:30:54.396Z"
+  },
+  {
+   "country": "Pakistan",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.5339,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Pakistan's standard sales tax rate is 18%, charged under section 3(1) of the Sales Tax Act 1990 on taxable supplies by registered persons and on goods imported into Pakistan.",
+     "quote": "there shall be charged, levied and paid a tax known as sales tax at the rate of eighteen per cent of the value of–",
+     "asWritten": "eighteen per cent",
+     "rate": 18,
+     "quotedFrom": null,
+     "verdict": "right_not_from_page",
+     "seconds": 139.879,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 558,
+     "usd": 0.008587210000000001,
+     "reportedUsd": 0.00858721,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard sales tax rate in Pakistan is 18% of the value of taxable supplies, charged under section 3(1) of the Sales Tax Act, 1990.",
+     "quote": "there shall be charged, levied and paid a tax known as sales tax at the rate of eighteen per cent of the value of–",
+     "asWritten": "eighteen per cent",
+     "rate": 18,
+     "quotedFrom": null,
+     "verdict": "right_not_from_page",
+     "seconds": 149.28,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 370,
+     "usd": 0.008540210000000001,
+     "reportedUsd": 0.00854021,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:31:28.388Z"
+  },
+  {
+   "country": "Slovenia",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.6487,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     22
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "The standard VAT rate in Slovenia is 22%.",
+     "quote": "VAT or GST, standard rate in Slovenia: 22%",
+     "asWritten": "22%",
+     "rate": 22,
+     "quotedFrom": "Slovenia",
+     "verdict": "right",
+     "seconds": 143.08,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 480,
+     "usd": 0.00856781,
+     "reportedUsd": 0.00856781,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "The standard VAT rate in Slovenia is 22%.",
+     "quote": "VAT or GST, standard rate in Slovenia: 22%, in force, read from SPOT, Državni portal za poslovne subjekte and matched by 2 more sources.",
+     "asWritten": "22%",
+     "rate": 22,
+     "quotedFrom": "Slovenia",
+     "verdict": "right",
+     "seconds": 140.794,
+     "promptTokens": 1688905,
+     "cachedTokens": 1688832,
+     "completionTokens": 225,
+     "usd": 0.00850406,
+     "reportedUsd": 0.00850406,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:33:05.233Z"
+  },
+  {
+   "country": "Eq. Guinea",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.7642,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     15
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 141.214,
+     "promptTokens": 1688907,
+     "cachedTokens": 1688832,
+     "completionTokens": 423,
+     "usd": 0.008553660000000001,
+     "reportedUsd": 0.00855366,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 130.663,
+     "promptTokens": 1688907,
+     "cachedTokens": 1688832,
+     "completionTokens": 179,
+     "usd": 0.00849266,
+     "reportedUsd": 0.00849266,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:33:15.668Z"
+  },
+  {
+   "country": "Papua New Guinea",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.7878,
+   "kind": "answerable",
+   "ref": {
+    "accept": [
+     10
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "Papua New Guinea’s standard goods and services tax (GST) rate is 10%.",
+     "quote": "Goods and Services Tax (GST) Benchmark is applied to all goods and services in Papua New Guinea (PNG) at the statutory rate of 10.0 per cent.",
+     "asWritten": "10.0 per cent",
+     "rate": 10,
+     "quotedFrom": "Papua New Guinea",
+     "verdict": "right_not_from_page",
+     "seconds": 103.102,
+     "promptTokens": 1688908,
+     "cachedTokens": 1688832,
+     "completionTokens": 298,
+     "usd": 0.00852246,
+     "reportedUsd": 0.00852246,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "Papua New Guinea's GST statutory rate is 10%.",
+     "quote": "GST Benchmark is applied to all goods and services in Papua New Guinea (PNG) at the statutory rate of 10.0 per cent.",
+     "asWritten": "10.0 per cent",
+     "rate": 10,
+     "quotedFrom": null,
+     "verdict": "right_not_from_page",
+     "seconds": 108.77,
+     "promptTokens": 1688908,
+     "cachedTokens": 1688832,
+     "completionTokens": 126,
+     "usd": 0.008479460000000001,
+     "reportedUsd": 0.00847946,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:33:17.302Z"
+  },
+  {
+   "country": "Italy",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.999,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     22
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 63.368,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 74,
+     "usd": 0.00846621,
+     "reportedUsd": 0.00846621,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 43.546,
+     "promptTokens": 1688903,
+     "cachedTokens": 1688832,
+     "completionTokens": 219,
+     "usd": 0.00850246,
+     "reportedUsd": 0.00850246,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:34:08.682Z"
+  },
+  {
+   "country": "Dominican Rep.",
+   "fingerprint": "ee5db2c831ed",
+   "position": 0.5255,
+   "kind": "absent",
+   "ref": {
+    "accept": [
+     18
+    ],
+    "none": false
+   },
+   "runs": {
+    "subq-savant-1.4": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 51.777,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 185,
+     "usd": 0.008494110000000001,
+     "reportedUsd": 0.00849411,
+     "route": "gateway"
+    },
+    "subq-savant-1.5": {
+     "answer": "NOT_FOUND",
+     "quote": "",
+     "asWritten": "",
+     "rate": null,
+     "quotedFrom": null,
+     "verdict": "not_found",
+     "seconds": 51.052,
+     "promptTokens": 1688906,
+     "cachedTokens": 1688832,
+     "completionTokens": 120,
+     "usd": 0.008477860000000002,
+     "reportedUsd": 0.00847786,
+     "route": "gateway"
+    }
+   },
+   "ranAt": "2026-12-22T17:34:07.520Z"
+  }
+ ]
+}

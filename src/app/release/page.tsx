@@ -23,7 +23,7 @@ function load<T>(rel: string): T | null {
   return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as T) : null;
 }
 
-type Audit = { route?: string; seconds: number; usage: { promptTokens: number; cachedTokens: number; completionTokens: number }; findings: { status: string }[]; versions: number; error?: string };
+type Audit = { route?: string; reasoningEffort?: string | null; seconds: number; usage: { promptTokens: number; cachedTokens: number; completionTokens: number }; findings: { status: string }[]; versions: number; error?: string };
 type Verdict = "right" | "right_not_from_page" | "wrong_country" | "other_figure" | "made_up" | "not_found" | "no_figure" | "error";
 type Kind = "answerable" | "absent" | "no_vat";
 type Bucket = { label: string; n: number; right: number };
@@ -32,10 +32,10 @@ type ModelSum = {
   absent: { n: number; saidNotFound: number }; noVat: { n: number; noRateGiven: number }; verdicts: Partial<Record<Verdict, number>>;
   notFromPage: number; errors: number; byDepth: Bucket[]; byLength?: Bucket[]; medianSeconds: number | null; usd: number;
 };
-type Run = { verdict: Verdict; rate: number | null; seconds: number; quotedFrom?: string | null };
+type Run = { verdict: Verdict; rate: number | null; seconds: number; quotedFrom?: string | null; route?: string };
 type Summary = { scored: number; pages: Record<"answerable" | "absent" | "noVat", number>; models: ModelSum[]; answerableRight: { both: number; only: Record<string, number>; neither: number }; reference: { source: string; url: string; retrieved: string }; stopped: string | null };
 type Live = { summary: Summary & { countries: number; fetched: number; monidUsd: number }; rows: { country: string; domain: string; official: boolean; chars: number; kind: Kind | null; refCount: number; refAt: number | null; ref: { accept: number[] | null; none: boolean }; fetchError?: string; runs: Record<string, Run> }[] };
-type Haystack = { summary: Summary & { corpus: { documents: number; characters: number; tokens: number } }; rows: { country: string; position: number; kind: Kind; ref: { accept: number[] | null; none: boolean }; runs: Record<string, Run> }[] };
+type Haystack = { summary: Summary & { asked: number; corpus: { documents: number; characters: number; tokens: number } }; rows: { country: string; position: number; kind: Kind; ref: { accept: number[] | null; none: boolean }; runs: Record<string, Run> }[] };
 
 const audits: Record<string, Audit | null> = { [OLD]: load("data/demo/audit-us.json"), [NEW]: load(`data/release/audit-us.${NEW}.json`) };
 const live = load<Live>("data/release/live.json");
@@ -46,6 +46,8 @@ const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
 const mins = (s: number) => (s >= 90 ? `${(s / 60).toFixed(1)} min` : `${Math.round(s)} s`);
 const usd = (x: number) => (x < 0.01 ? `$${x.toFixed(4)}` : `$${x.toFixed(2)}`);
 const refText = (r: { accept: number[] | null; none: boolean }) => (r.none ? "no VAT" : r.accept ? r.accept.map((a) => `${a}%`).join(" or ") : "–");
+/** A model's routes as the summary lists them ("gateway+openrouter"), in words. */
+const routes = (r: string) => r.split("+").map((x) => ROUTE[x] ?? x).join(" and ");
 const Pending = () => <span className="relPending">Not run yet</span>;
 
 const VERDICT: Record<Verdict, [string, string]> = {
@@ -73,7 +75,7 @@ function Scoreboard({ s, kinds }: { s: Summary; kinds: string }) {
     <div className="relTiles">
       {s.models.map((m, i) => (
         <div key={m.model} className="relTile">
-          <p className="relTileHead"><i className={`relSwatch s${i + 1}`} />{label(m.model)} <small>via {ROUTE[m.route] ?? m.route}</small></p>
+          <p className="relTileHead"><i className={`relSwatch s${i + 1}`} />{label(m.model)} <small>via {routes(m.route)}</small></p>
           <p className="relBig">{pct(m.points, m.pages)}<span>%</span></p>
           <p className="relTileSub">{m.points} of {m.pages} {kinds} scored right</p>
           <ul>
@@ -154,6 +156,7 @@ function Cell({ r }: { r?: Run }) {
 export default function Release() {
   const ls = live?.summary, hs = hay?.summary;
   const spent = (s?: Summary) => s?.models.reduce((a, m) => a + m.usd, 0) ?? 0;
+  const orAsked = hay?.rows.filter((r) => r.runs[NEW]?.route === "openrouter").length ?? 0;
   return (
     <div className="rel">
       <div className="relHero">
@@ -178,7 +181,8 @@ export default function Release() {
           <h2 id="hay">{hs ? `${hs.corpus.documents} countries' VAT law in one prompt, ${n(hs.corpus.tokens)} tokens` : "Every country's VAT law in one prompt"}</h2>
           <p>
             Every official page the agent fetched goes into one prompt, whole, each marked with its country. Then each model
-            is asked one country&rsquo;s standard rate. Every other country&rsquo;s rate is in the prompt too, as a distractor,
+            is asked one country&rsquo;s standard rate{hs && hs.asked < hs.corpus.documents ? <>, for {hs.asked} of the {hs.corpus.documents} countries</> : null}.
+            Every other country&rsquo;s rate is in the prompt too, as a distractor,
             so code also catches the one mistake only a long prompt allows: a quote copied from <b>another country&rsquo;s</b> law.
           </p>
           {!hs ? <p><Pending /></p> : <>
@@ -235,6 +239,17 @@ export default function Release() {
               })}</tbody>
             </table>
           </div>
+          {MODELS.map((m) => {
+            const a = audits[m];
+            if (!a || a.error || (!a.reasoningEffort && a.usage.completionTokens < 32768)) return null;
+            return (
+              <p key={m} className="relNote">
+                {label(m)}
+                {a.reasoningEffort ? <> ran at {a.reasoningEffort} reasoning effort: {ROUTE[a.route ?? "subq"]} allows it 32,768 output tokens, reasoning included, and at its default and at medium effort it spent all of them reasoning and wrote no answer</> : null}
+                {a.usage.completionTokens >= 32768 ? <>{a.reasoningEffort ? ". Here too" : ":"} its answer reached that limit, so its list may be cut short: {a.findings.filter((f) => f.status === "verified").length} verified rules is a floor</> : null}.
+              </p>
+            );
+          })}
         </section>
 
         <section className="relCard" aria-labelledby="live">
@@ -279,10 +294,16 @@ export default function Release() {
             <li><b>Fair reads.</b> Both models read the same text with the same prompt and no temperature set; which one reads first alternates. A read that failed on one side leaves that country out for both.</li>
           </ol>
           <p className="relNote">
-            Savant 1.4 ran through the {ROUTE.gateway}, 1.5 through {ROUTE.openrouter}: both list the two models at the same
-            price ($0.05 per million input tokens, $0.25 per million output). Spent: one prompt {usd(spent(hs))}, live {usd(spent(ls))}
-            {ls ? <>, Monid {usd(ls.monidUsd)}</> : null}. PwC&rsquo;s table can lag a law, and a page can be out of date: every row is listed above so you can check it.
-            {ls?.stopped || hs?.stopped ? ` A run stopped early (${[hs?.stopped, ls?.stopped].filter(Boolean).join("; ")}): its countries come from a fixed shuffled order, so they are a fair sample.` : ""}
+            SubQ serves both models behind the {ROUTE.gateway} and {ROUTE.openrouter}, which list them at the same price
+            ($0.05 per million input tokens, $0.25 per million output); each scoreboard names the route its model used, at its
+            default reasoning effort.
+            {orAsked ? <> In the one-prompt test the first {orAsked} questions sent 1.5 through {ROUTE.openrouter}, which did not
+            serve the 1.7M-token prompt from cache (each read cost $0.085), so the rest went through the {ROUTE.gateway}, which did
+            ($0.009).</> : null}
+            {hs && hs.asked < hs.corpus.documents ? <> A spending cap stopped it after {hs.asked} of the {hs.corpus.documents} countries:
+            questions come in a fixed shuffled order, so those asked are a fair sample.</> : null}
+            {" "}Spent on Savant: one prompt {usd(spent(hs))}, live {usd(spent(ls))}{ls ? <>, and {usd(ls.monidUsd)} on Monid to find and fetch the pages</> : null}.
+            PwC&rsquo;s table can lag a law, and a page can be out of date: every row is listed above so you can check it.
           </p>
         </section>
 
