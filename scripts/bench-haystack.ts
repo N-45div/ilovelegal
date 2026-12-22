@@ -1,14 +1,15 @@
 // One prompt, every country: Savant 1.4 against 1.5 on finding one country's rate among all of them.
 //   npx tsx scripts/bench-haystack.ts [workers=2] [--limit=N] [--report]
 // Run scripts/compare-live.ts first: it fetches each country's official page (eval/runs/pages/, local). This puts
-// those pages, whole, into one prompt (up to HAYSTACK_MAX_TOKENS, default 1.2M), each marked with its country,
-// and asks each model the site's question for one country at a time. Every other country's rate is a distractor.
+// those pages, whole, into one prompt (pages up to HAYSTACK_MAX_PAGE_TOKENS, 150k, within HAYSTACK_MAX_TOKENS,
+// 2M), each marked with its country, and asks each model the site's question for one country at a time. Every
+// other country's rate is a distractor.
 // The corpus is the same prefix for every question, so after the first read each route serves it from cache.
 // Scoring is code, as in compare-live.ts, plus one failure only a long prompt has: a quote found word for word
 // in ANOTHER country's document (wrong country). The position of the asked country's document in the prompt
 // is kept, so results can be read by depth.
 // Keys: by default 1.4 on the Vercel AI Gateway (AI_GATEWAY_API_KEY), 1.5 on OpenRouter (OPENROUTER_API_KEY).
-// Caps: HAYSTACK_USD_CAP dollars a route (default 1.5), from the tokens each read reports; HTTP 402 stops all.
+// Caps: HAYSTACK_USD_CAP dollars a route (default 1.2), from the tokens each read reports; HTTP 402 stops all.
 // Resumable: eval/runs/haystack.jsonl (local). Report -> data/release/haystack.json
 import { readFileSync, writeFileSync, existsSync, appendFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -19,8 +20,11 @@ import { pageFile, rateOf, REF, usdOf } from "./bench-common";
 const MODELS = ["subq-savant-1.4", "subq-savant-1.5"] as const;
 const ROUTES = (process.env.COMPARE_ROUTES ?? "gateway,openrouter").split(",") as Route[];
 const routeOf = (m: string) => ROUTES[MODELS.indexOf(m as (typeof MODELS)[number])];
-const MAX_TOKENS = Number(process.env.HAYSTACK_MAX_TOKENS ?? 1_200_000);
-const USD_CAP = Number(process.env.HAYSTACK_USD_CAP ?? 1.5);
+const MAX_TOKENS = Number(process.env.HAYSTACK_MAX_TOKENS ?? 2_000_000);
+// The few pages over this many tokens (whole codes, 150k to 600k each) are left out: they would make the corpus
+// several times longer, and every question pay for it, for a handful of countries.
+const MAX_PAGE_TOKENS = Number(process.env.HAYSTACK_MAX_PAGE_TOKENS ?? 150_000);
+const USD_CAP = Number(process.env.HAYSTACK_USD_CAP ?? 1.2);
 const QUESTION = (c: string) => `What is the standard VAT or sales tax rate in ${c}?`;
 const order = (salt: string) => (a: string, b: string) => {
   const h = (n: string) => createHash("sha256").update(`${salt}:${n}`).digest("hex");
@@ -39,7 +43,7 @@ const docs: Doc[] = [];
 let budget = MAX_TOKENS, skipped = 0;
 for (const r of [...liveRows].sort((a, b) => order("haystack-doc")(a.country, b.country))) {
   const t = tokensOf(r);
-  if (t > budget) { skipped++; continue; }
+  if (t > MAX_PAGE_TOKENS || t > budget) { skipped++; continue; }
   budget -= t;
   docs.push({ country: r.country, url: r.url, domain: r.domain, chars: r.chars, tokens: t, text: readFileSync(pageFile(r.country), "utf8"), at: 0 });
 }
@@ -117,7 +121,7 @@ console.log(`corpus ${fingerprint}: ${docs.length} documents, ${corpus.length.to
 
 async function ask(country: string, model: string): Promise<Run> {
   const route = routeOf(model);
-  const r = await chat(SYSTEM, `${corpus}\n\nQUESTION (${country}): ${QUESTION(country)}`, { model, route, temperature: null, maxTokens: 16000, retries: 2 });
+  const r = await chat(SYSTEM, `${corpus}\n\nQUESTION (${country}): ${QUESTION(country)}`, { model, route, temperature: null, maxTokens: 32000, retries: 2 });
   const u = r.usage;
   const tokens = { promptTokens: u.prompt_tokens ?? 0, cachedTokens: u.prompt_tokens_details?.cached_tokens ?? 0, completionTokens: u.completion_tokens ?? 0 };
   const usd = usdOf(tokens.promptTokens, tokens.cachedTokens, tokens.completionTokens);

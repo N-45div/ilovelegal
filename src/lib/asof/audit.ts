@@ -135,6 +135,8 @@ async function longChat(system: string, user: string, ep: ReturnType<typeof endp
   const https = await import("node:https");
   const body = JSON.stringify({
     model: ep.model, max_tokens: 100000, stream: true, stream_options: { include_usage: true },
+    // OpenRouter caps 1.5 at 32,768 output tokens, reasoning included: SAVANT_REASONING_EFFORT can leave room to answer.
+    ...(process.env.SAVANT_REASONING_EFFORT ? { reasoning_effort: process.env.SAVANT_REASONING_EFFORT } : {}),
     ...(ep.route === "subq" ? { prompt_cache_key: cache } : {}),
     ...(ep.route === "openrouter" ? { usage: { include: true } } : {}),
     messages: [{ role: "system", content: system }, { role: "user", content: user }],

@@ -23,5 +23,5 @@ console.log(JSON.stringify({ error: r.error, seconds: r.seconds, usage: r.usage,
 for (const f of r.findings) console.log(`${f.status === "verified" ? "✓" : "✗"} § ${f.section} ${f.label} [${f.editions}] ${JSON.stringify(f.checks)} | ${f.applies} | ${f.effect.slice(0, 120)}`);
 if (r.error || !v.length) { console.log("not saved"); process.exit(2); }
 mkdirSync(file.slice(0, file.lastIndexOf("/")), { recursive: true });
-writeFileSync(file, JSON.stringify({ model: MODEL, route: defaultRoute(), ...r }, null, 1) + "\n");
+writeFileSync(file, JSON.stringify({ model: MODEL, route: defaultRoute(), reasoningEffort: process.env.SAVANT_REASONING_EFFORT ?? null, ...r }, null, 1) + "\n");
 console.log(`saved to ${file}`);
