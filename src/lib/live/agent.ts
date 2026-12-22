@@ -3,7 +3,7 @@
 // (page to Markdown, or the statute body as of a date) → Savant reads the whole text → code checks the answer.
 // It reads today's text (or, for the US, the text as of a date), not a history of dated versions: the UI says so.
 
-import { chat, MODEL } from "../asof/savant";
+import { chat, MODEL, type Route } from "../asof/savant";
 import { discover, runTool, type ToolCall } from "./monid";
 
 export type StepKind = "discover" | "find" | "fetch" | "read" | "check";
@@ -24,12 +24,12 @@ export type LiveResult = {
   asWritten: string | null;
   tools: ToolCall[];
   costUsd: number;
-  savant: { promptTokens: number; seconds: number; model?: string };
+  savant: { promptTokens: number; seconds: number; model?: string; cachedTokens?: number; completionTokens?: number; costUsd?: number };
   /** Served from the route's cache: no tool was called again. */
   cached?: boolean;
 };
 
-export type LiveEvent = { type: "step"; step: Step } | { type: "result"; result: LiveResult } | { type: "error"; message: string };
+export type LiveEvent = { type: "step"; step: Step } | { type: "result"; result: LiveResult } | { type: "error"; message: string; detail?: string };
 
 // Government and official legal databases: a source on one of these counts as official.
 // Official: a government suffix (legislation.gov.uk, e-gov.go.jp, planalto.gov.br, fedlex.admin.ch, a US .gov) or a
@@ -48,7 +48,8 @@ export const isOfficial = (url: string) => {
 
 // Compared without whitespace or Markdown marks: line breaks and spacing differ between a page and a quote of it
 // (Japanese and Chinese text has no spaces at all), while every other character must match.
-const norm = (s: string) => s.normalize("NFKC").replace(/[*_`#>|\\]/g, "").replace(/[‘’“”«»"']/g, "").replace(/\s+/g, "").toLowerCase();
+/** Text as the quote check compares it: no markup, quotes or spaces, lower case. */
+export const norm = (s: string) => s.normalize("NFKC").replace(/[*_`#>|\\]/g, "").replace(/[‘’“”«»"']/g, "").replace(/\s+/g, "").toLowerCase();
 
 // Kanji numerals in rates ("百分の七・八" = 7.8%), so the figure check can read Japanese and Chinese law.
 const KANJI: Record<string, number> = { 〇: 0, 零: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
@@ -65,7 +66,7 @@ function kanjiNumber(k: string): string {
 const arabic = (s: string) => s.replace(/(?:百分の|百分之)([〇零一二三四五六七八九十・]+)/g, (_, k: string) => `${kanjiNumber(k)}%`);
 
 /** Figures as digit strings: "$2,200" and "2 200 €" both give "2200". */
-const figures = (s: string) => (arabic(s).match(/\d[\d\s.,  ]*\d|\d/g) ?? []).map((n) => n.replace(/[\s.,  ]/g, "")).filter((n) => n.length >= 2 && !/^(19|20)\d\d$/.test(n));
+export const figures = (s: string) => (arabic(s).match(/\d[\d\s.,  ]*\d|\d/g) ?? []).map((n) => n.replace(/[\s.,  ]/g, "")).filter((n) => n.length >= 2 && !/^(19|20)\d\d$/.test(n));
 
 const STOP = new Set("what is the was are of in on a an to for how much many does do did it its this that per as at by from with and or today now current currently which who when law laws rule".split(" "));
 const keywords = (q: string) => q.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((w) => w && !STOP.has(w)).slice(0, 6).join(" ");
@@ -95,6 +96,9 @@ export async function* liveAnswer(input: {
   prefetched?: Fetched;
   /** Called with the text once it is fetched. */
   onFetched?: (f: Fetched) => void;
+  /** Where the read goes (a benchmark sends each model through its own route), and its temperature (null: none). */
+  route?: Route;
+  temperature?: number | null;
 }): AsyncGenerator<LiveEvent> {
   const { country, question, deadline } = input;
   const us = country === "United States of America";
@@ -185,12 +189,12 @@ export async function* liveAnswer(input: {
     "AS WRITTEN: <the figure exactly as the quote writes it, in digits or words, e.g. 20 per cent, quinze por cento, 百分の七・八>",
     "If the document does not answer the question, reply exactly: ANSWER: NOT_FOUND",
   ].join("\n");
-  const r = await chat(system, `DOCUMENT (${title}):\n${text}\n\nQUESTION: ${question}`, { maxTokens: 16000, retries: 1, cacheKey: `live:${url}`, deadline, model: input.model });
+  const r = await chat(system, `DOCUMENT (${title}):\n${text}\n\nQUESTION: ${question}`, { maxTokens: 16000, retries: 1, cacheKey: `live:${url}`, deadline, model: input.model, route: input.route, temperature: input.temperature });
   const answer = r.text.match(/ANSWER:\s*([\s\S]*?)(?:\n\s*QUOTE:|$)/)?.[1]?.trim() ?? "";
   const quote = (r.text.match(/QUOTE:\s*([\s\S]*?)(?:\n\s*AS WRITTEN:|$)/)?.[1] ?? "").trim().replace(/^["“«]\s*|\s*["”»]$/g, "");
   const asWritten = (r.text.match(/AS WRITTEN:\s*(.+)/)?.[1] ?? "").trim().replace(/^["“«]\s*|\s*["”»]$/g, "");
   yield step({ kind: "read", state: r.error ? "failed" : "done", text: r.error ? "Savant could not read it in time" : `Read in ${Math.round(r.seconds)} s`, ms: Math.round(r.seconds * 1000) });
-  if (r.error || !answer) { yield { type: "error", message: "Savant could not answer in time. Try again in a minute." }; return; }
+  if (r.error || !answer) { yield { type: "error", message: "Savant could not answer in time. Try again in a minute.", detail: r.error || "empty answer" }; return; }
 
   // 5. Checks in code, no model: the quote is in the fetched text, the answer's figure is in the quote, the source is official.
   yield step({ kind: "check", state: "running", text: "Checking the answer against the fetched text" });
@@ -211,7 +215,8 @@ export async function* liveAnswer(input: {
       country, question, asOf: statutes ? input.asOf ?? null : null, inForceSince, status, answer: notFound ? "" : answer, quote,
       source: { url, title, domain: domainOf(url), official: officialSource, fetchedAt: new Date().toISOString(), chars: text.length },
       checks: { quoteInText, numberInQuote, officialSource }, asWritten: inWords ? asWritten : null, tools, costUsd: costUsd(),
-      savant: { promptTokens: r.usage.prompt_tokens ?? 0, seconds: r.seconds, model: input.model ?? MODEL },
+      savant: { promptTokens: r.usage.prompt_tokens ?? 0, seconds: r.seconds, model: input.model ?? MODEL,
+        cachedTokens: r.usage.prompt_tokens_details?.cached_tokens ?? 0, completionTokens: r.usage.completion_tokens ?? 0, costUsd: r.usage.cost },
     },
   };
 }

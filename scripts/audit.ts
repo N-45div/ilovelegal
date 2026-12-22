@@ -2,9 +2,10 @@
 //   npx tsx scripts/audit.ts            (needs SUBQ_API_KEY; one ~2.76M-token Savant read)
 //   npx tsx scripts/audit.ts --check    (re-run only the checks on the saved answer, no model call)
 //   SAVANT_MODEL=subq-savant-1.5 npx tsx scripts/audit.ts   (another model: saved to data/release/, not to the site's file)
+//   SAVANT_ROUTE=openrouter (or gateway) sends the read there instead of SubQ.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { loadCorpus } from "../src/lib/asof/corpus";
-import { MODEL } from "../src/lib/asof/savant";
+import { MODEL, defaultRoute } from "../src/lib/asof/savant";
 import { auditSunsets, checkAudit, parseAudit, textSearch, type AuditResult } from "../src/lib/asof/audit";
 
 const file = MODEL === "subq-savant-1.4" ? "data/demo/audit-us.json" : `data/release/audit-us.${MODEL}.json`;
@@ -22,5 +23,5 @@ console.log(JSON.stringify({ error: r.error, seconds: r.seconds, usage: r.usage,
 for (const f of r.findings) console.log(`${f.status === "verified" ? "✓" : "✗"} § ${f.section} ${f.label} [${f.editions}] ${JSON.stringify(f.checks)} | ${f.applies} | ${f.effect.slice(0, 120)}`);
 if (r.error || !v.length) { console.log("not saved"); process.exit(2); }
 mkdirSync(file.slice(0, file.lastIndexOf("/")), { recursive: true });
-writeFileSync(file, JSON.stringify({ model: MODEL, ...r }, null, 1) + "\n");
+writeFileSync(file, JSON.stringify({ model: MODEL, route: defaultRoute(), ...r }, null, 1) + "\n");
 console.log(`saved to ${file}`);

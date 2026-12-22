@@ -7,7 +7,7 @@
 //   versionOfSection that version belongs to the section named
 //   periodInQuote    every year in the stated period is in the quote itself
 // and works out, from the text alone, every version (so every edition) that prints the quote.
-import { MODEL, type ChatResult } from "./savant";
+import { endpointFor, type ChatResult } from "./savant";
 import { corpus, showEnd, type Iso } from "./corpus";
 import { cacheKey, historyPrefix, SYSTEM_EN } from "./pipeline";
 import { flat } from "./changes";
@@ -131,17 +131,19 @@ export function textSearch(iso: Iso = "us") {
 }
 
 /** One long read, streamed so the connection never sits silent (a silent request was cut at 37 s and at 300 s). */
-async function longChat(system: string, user: string, key: string, cache: string, timeoutMs = 30 * 60_000): Promise<ChatResult> {
+async function longChat(system: string, user: string, ep: ReturnType<typeof endpointFor>, cache: string, timeoutMs = 30 * 60_000): Promise<ChatResult> {
   const https = await import("node:https");
   const body = JSON.stringify({
-    model: MODEL, max_tokens: 100000, prompt_cache_key: cache, stream: true, stream_options: { include_usage: true },
+    model: ep.model, max_tokens: 100000, stream: true, stream_options: { include_usage: true },
+    ...(ep.route === "subq" ? { prompt_cache_key: cache } : {}),
+    ...(ep.route === "openrouter" ? { usage: { include: true } } : {}),
     messages: [{ role: "system", content: system }, { role: "user", content: user }],
   });
   const t = Date.now();
   return new Promise((resolve) => {
-    const req = https.request("https://api.subq.ai/v1/chat/completions", {
+    const req = https.request(ep.url, {
       method: "POST", timeout: timeoutMs,
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body), "x-session-id": cache },
+      headers: { Authorization: `Bearer ${ep.key}`, "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body), "x-session-id": cache },
     }, (res) => {
       let buf = "", text = "", raw = "";
       let usage: ChatResult["usage"] = {};
@@ -179,14 +181,15 @@ async function longChat(system: string, user: string, key: string, cache: string
 export async function auditSunsets(): Promise<AuditResult> {
   const iso: Iso = "us";
   const c = corpus(iso);
-  const key = process.env.SUBQ_API_KEY;
-  if (!key) throw new Error("Set SUBQ_API_KEY");
-  let r = await longChat(SYSTEM_EN, historyPrefix(iso) + AUDIT_TASK, key, cacheKey(iso));
+  // SubQ by default; SAVANT_ROUTE=openrouter (or gateway) sends the read there instead.
+  const ep = endpointFor();
+  if (!ep.key) throw new Error(`Set the key for the ${ep.route} route (SUBQ_API_KEY for SubQ)`);
+  let r = await longChat(SYSTEM_EN, historyPrefix(iso) + AUDIT_TASK, ep, cacheKey(iso));
   // Rate limits (5.5M tokens a minute, 5M in flight) and dropped connections: wait and try again, up to ~16 minutes.
   for (let i = 0; i < 15 && r.error && /HTTP 429|ECONNRESET|socket hang up/.test(r.error); i++) {
     console.warn(`[audit] ${r.error.slice(0, 120)}; trying again in 65 s`);
     await new Promise((ok) => setTimeout(ok, 65_000));
-    r = await longChat(SYSTEM_EN, historyPrefix(iso) + AUDIT_TASK, key, cacheKey(iso));
+    r = await longChat(SYSTEM_EN, historyPrefix(iso) + AUDIT_TASK, ep, cacheKey(iso));
   }
   return {
     country: iso,

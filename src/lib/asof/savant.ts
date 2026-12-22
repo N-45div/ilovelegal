@@ -1,16 +1,31 @@
-// SubQ Savant, called directly on SubQ's OpenAI-compatible API (https://api.subq.ai/v1). The site runs 1.4;
+// SubQ Savant over an OpenAI-compatible API. The site runs 1.4 on SubQ directly (https://api.subq.ai/v1);
 // SAVANT_MODEL names another checkpoint for a whole process (subq-savant-1.5), and one call can pass its own.
-// Auth: SUBQ_API_KEY from console.subq.ai. AI_GATEWAY_API_KEY (Vercel AI Gateway) still works as a fallback.
+// Routes: SubQ (SUBQ_API_KEY from console.subq.ai), OpenRouter (OPENROUTER_API_KEY) or the Vercel AI Gateway
+// (AI_GATEWAY_API_KEY). The default is SubQ when its key is set, else the gateway; SAVANT_ROUTE or a call picks another.
 
 export const MODEL = process.env.SAVANT_MODEL || "subq-savant-1.4";
-const SUBQ = { endpoint: "https://api.subq.ai/v1/chat/completions", model: MODEL };
-const GATEWAY = { endpoint: "https://ai-gateway.vercel.sh/v1/chat/completions", model: `subquadratic/${MODEL}` };
+
+export type Route = "subq" | "openrouter" | "gateway";
+const ROUTES: Record<Route, { endpoint: string; key: () => string | undefined; model: (m: string) => string }> = {
+  subq: { endpoint: "https://api.subq.ai/v1/chat/completions", key: () => process.env.SUBQ_API_KEY, model: (m) => m },
+  openrouter: { endpoint: "https://openrouter.ai/api/v1/chat/completions", key: () => process.env.OPENROUTER_API_KEY, model: (m) => `subquadratic/${m}` },
+  gateway: { endpoint: "https://ai-gateway.vercel.sh/v1/chat/completions", key: () => process.env.AI_GATEWAY_API_KEY ?? process.env.VERCEL_OIDC_TOKEN, model: (m) => `subquadratic/${m}` },
+};
+export const defaultRoute = (): Route => (process.env.SAVANT_ROUTE as Route | undefined) || (process.env.SUBQ_API_KEY ? "subq" : "gateway");
+/** Where a call goes: the endpoint, its key and the model id as that route names it. */
+export function endpointFor(route: Route = defaultRoute(), model: string = MODEL) {
+  const r = ROUTES[route];
+  return { route, url: r.endpoint, key: r.key(), model: r.model(model) };
+}
+const SUBQ = { endpoint: ROUTES.subq.endpoint, model: MODEL };
+const GATEWAY = { endpoint: ROUTES.gateway.endpoint, model: ROUTES.gateway.model(MODEL) };
 
 export const savantKey = () => process.env.SUBQ_API_KEY ?? process.env.AI_GATEWAY_API_KEY ?? process.env.VERCEL_OIDC_TOKEN;
 
 export type ChatResult = {
   text: string;
-  usage: { prompt_tokens?: number; completion_tokens?: number; prompt_tokens_details?: { cached_tokens?: number } };
+  /** cost: what the route says it charged (OpenRouter reports it). */
+  usage: { prompt_tokens?: number; completion_tokens?: number; prompt_tokens_details?: { cached_tokens?: number }; cost?: number };
   seconds: number;
   error?: string;
 };
@@ -24,19 +39,26 @@ export type ChatOpts = {
   deadline?: number;
   /** A SubQ model id for this call only (subq-savant-1.5); otherwise MODEL. */
   model?: string;
+  /** Where this call goes; otherwise defaultRoute(). */
+  route?: Route;
+  /** A temperature to send, or null to send none. Unset: the gateway gets 0 (the measured French runs), SubQ none
+   *  (it accepts only 1), OpenRouter none (it lists no temperature for Savant). */
+  temperature?: number | null;
 };
 
 export async function chat(system: string, user: string, opts: ChatOpts = {}): Promise<ChatResult> {
-  const direct = !!process.env.SUBQ_API_KEY;
-  const key = savantKey();
-  if (!key) throw new Error("Set SUBQ_API_KEY (console.subq.ai)");
-  const api = direct ? SUBQ : GATEWAY;
+  const ep = endpointFor(opts.route, opts.model ?? MODEL);
+  const direct = ep.route === "subq";
+  const key = ep.key;
+  if (!key) throw new Error(ep.route === "subq" ? "Set SUBQ_API_KEY (console.subq.ai)" : `Set the key for the ${ep.route} route`);
+  const api = { endpoint: ep.url };
+  const temperature = opts.temperature === undefined ? (ep.route === "gateway" ? 0 : null) : opts.temperature;
   const body = JSON.stringify({
-    model: opts.model ? (direct ? opts.model : `subquadratic/${opts.model}`) : api.model,
-    // SubQ accepts only temperature 1 and rejects anything else; the gateway took 0 (the measured French runs).
-    ...(direct ? {} : { temperature: 0 }),
+    model: ep.model,
+    ...(temperature === null ? {} : { temperature }),
     max_tokens: opts.maxTokens ?? 32000, // Savant reasons before answering: a 4k cap returned empty answers
     ...(direct && opts.cacheKey ? { prompt_cache_key: opts.cacheKey } : {}),
+    ...(ep.route === "openrouter" ? { usage: { include: true } } : {}),
     messages: [
       { role: "system", content: system },
       { role: "user", content: user },

@@ -40,7 +40,12 @@ export async function POST(req: Request) {
       }
       const events: LiveEvent[] = [];
       try {
-        for await (const e of liveAnswer({ country, question, asOf, deadline })) { events.push(e); send(e); }
+        for await (const e of liveAnswer({ country, question, asOf, deadline })) {
+          events.push(e);
+          // The provider's own error text goes to the log, not to the visitor.
+          if (e.type === "error" && e.detail) console.error("[live]", e.detail.slice(0, 200));
+          send(e.type === "error" ? { type: "error", message: e.message } : e);
+        }
         if (events.some((e) => e.type === "result")) cache.set(key, { at: Date.now(), events });
       } catch (e) {
         send({ type: "error", message: "The live agent failed. Try again in a minute." });
