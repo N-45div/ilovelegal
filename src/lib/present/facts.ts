@@ -10,6 +10,12 @@ export type Facts = {
   date: string;
   status: "verified" | "flagged";
   stale: boolean;
+  /**
+   * Not verified: no edition confirms the date, but the editions of the year before (`before`) and of that year
+   * (`after`) state the same amounts and rates. The figure and quote are shown, marked as not confirmed for the date.
+   * Absent on facts built before it existed.
+   */
+  bracket?: { before: number; after: number } | null;
   section: { num: string; code: string; cid: string } | null;
   value: number | null;
   /** "5 196 €", "$2,000"; null when no checked value */
@@ -67,7 +73,10 @@ export function quoteOf(text: string, value: number, lang: Lang, rate = false): 
   return { pre: sentence, hit: "", post: "" };
 }
 
-export type CatalogArticle = { cid: string; num: string; code: string; versions: { label: string; from: string; to: string }[] };
+export type CatalogArticle = {
+  cid: string; num: string; code: string;
+  versions: { label: string; from: string; to: string; editions?: string; url?: string }[];
+};
 
 export function buildFacts(
   r: AsOfResult,
@@ -77,12 +86,15 @@ export function buildFacts(
   bodies: (label: string) => string | undefined,
 ): Facts {
   const lang: Lang = r.country === "fr" ? "fr" : "en";
-  const checked = r.status === "verified" ? (r.answeredBy === "read" ? r.read.value : r.locate.value) : null;
-  const chosenText = r.answeredBy === "locate" ? r.locate.text.replace(/^\s*(?:QUOTE|VERSION)\s*:.*$/gim, "").trim() : r.read.text.trim();
+  // A bracketed answer (flagged only for its date) shows the reading that passed the other checks.
+  const bracket = r.status === "flagged" && r.bracket ? r.bracket : null;
+  const by = r.status === "verified" ? r.answeredBy : bracket?.by ?? null;
+  const checked = r.status === "verified" || bracket ? (by === "read" ? r.read.value : r.locate.value) : null;
+  const chosenText = by === "locate" ? r.locate.text.replace(/^\s*(?:QUOTE|VERSION)\s*:.*$/gim, "").trim() : r.read.text.trim();
   // "Several amounts": four or more distinct sums of money (a headline amount with a comparison or two still
   // gets its figure). Years, article numbers and voltages are not money.
   const money = [...normalize(chosenText.replace(/\*\*/g, ""), lang).matchAll(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:€|euros?\b|francs?\b|f\b)/g)].map((m) => m[1] ?? m[2]);
-  const several = r.status === "verified" && new Set(money).size >= 4;
+  const several = checked != null && new Set(money).size >= 4;
   const value = several ? null : checked;
   const v = r.version;
   const rate = value != null && isRate(chosenText, value, lang);
@@ -94,6 +106,7 @@ export function buildFacts(
     date,
     status: r.status,
     stale: r.checks.stale,
+    bracket: bracket && { before: bracket.before, after: bracket.after },
     section: v && article ? { num: article.num, code: article.code, cid: article.cid } : null,
     value,
     figure: value != null ? formatFigure(value, r.country, date, rate) : null,
@@ -101,8 +114,8 @@ export function buildFacts(
     quote: value != null && v ? quoteOf(v.text, value, lang, rate) : null,
     checks: [
       { key: "inForce", ok: r.checks.versionInForce },
-      { key: "sameSection", ok: r.checks.sameArticle || r.answeredBy === "locate" },
-      { key: "valueInText", ok: r.answeredBy === "read" ? r.checks.valueInVersion.read : r.checks.valueInVersion.locate },
+      { key: "sameSection", ok: r.checks.sameArticle || by === "locate" },
+      { key: "valueInText", ok: by === "read" ? r.checks.valueInVersion.read : r.checks.valueInVersion.locate },
     ],
     timeline: (article?.versions ?? []).map((x) => ({ ...x, states: states(x.label), current: x.label === v?.label })),
     readings: r.status === "flagged" ? { read: r.read.text, locate: r.locate.text } : null,
@@ -120,6 +133,7 @@ export function allowedNumbers(f: Facts, kind: "statement" | "followup" = "state
   const s = new Set<number>();
   const add = (t?: string | null) => t && parseNumbers(normalize(t.replace(/-/g, " "), f.lang)).forEach((n) => s.add(n));
   if (f.value != null) s.add(f.value);
+  if (f.bracket) [f.bracket.before, f.bracket.after].forEach((y) => s.add(y));
   add(f.question);
   add(f.date);
   add(f.section?.num);
@@ -134,6 +148,11 @@ export function allowedNumbers(f: Facts, kind: "statement" | "followup" = "state
   }
   return s;
 }
+
+/** A generated line that calls an answer the checks did not verify "verified" or "confirmed" (with no negation). */
+export const overclaims = (text: string, f: Facts): boolean =>
+  f.status !== "verified" && /\b(?:verified|confirmed|checked|vérifiée?s?|confirmée?s?)\b/i.test(text) &&
+  !/\b(?:not|no|cannot|unconfirmed|only|neither|nor|pas|non|ni)\b|n['’]/i.test(text);
 
 export function numbersOk(text: string, f: Facts, kind: "statement" | "followup" = "statement"): boolean {
   const allowed = allowedNumbers(f, kind);

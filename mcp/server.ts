@@ -54,7 +54,7 @@ server.registerTool(
   "ask_law_as_of",
   {
     title: "Ask tax law as it stood on a date",
-    description: "France (CGI, 1,051 versions) or US (26 U.S.C., editions 1994–2024). Savant reads every version of every article, then code checks that the version it names was in force on the date and that the answer's value is in that version's text. 'verified' means those checks passed, not that the answer is legal advice; 'flagged' answers show both readings for a human. Up to a few minutes when not cached.",
+    description: "France (CGI, 1,051 versions) or US (26 U.S.C., editions 1994–2024). Savant reads every version of every article, then code checks that the version it names was in force on the date and that the answer's value is in that version's text. 'verified' means those checks passed, not that the answer is legal advice; 'flagged' answers show both readings for a human. A 'flagged' answer with 'bracket' set ({ before, after }) passed every check but the date: the US editions of the years before and after state the same amounts, but nothing confirms the exact date, so it is not verified; its answer says so first. Up to a few minutes when not cached.",
     inputSchema: {
       country: z.enum(["fr", "us"]),
       date,
@@ -68,6 +68,7 @@ server.registerTool(
     const v = r.version;
     return reply({
       status: r.status, answer: r.answer, checks: r.checks,
+      bracket: r.bracket && { before: r.bracket.before, after: r.bracket.after, afterLabel: r.bracket.afterLabel },
       version: v && { label: v.label, section: v.article, code: v.code, from: v.from, to: v.to, editions: v.editions, url: v.url, excerpt: excerpt(v.text) },
       fullText: v && `${BASE}/api/version?country=${country}&label=${v.label}`,
       source: json.source === "recorded" ? `saved answer (recorded for ${json.recordedFor})` : "live",

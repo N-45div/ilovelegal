@@ -3,7 +3,7 @@
 //   fr  33 Code général des impôts articles, 1,051 versions (~2.05M tokens), Légifrance via FiscalQA Pro
 //   us  29 Internal Revenue Code sections, 444 yearly snapshots from GovInfo's annual U.S. Code editions
 // Load once per process with loadCorpus(iso); after that every helper here is synchronous.
-import { amountsIn, normalize, type Lang } from "./numbers";
+import { amountsIn, normalize, ratesIn, type Lang } from "./numbers";
 
 export type Iso = "fr" | "us";
 export const COUNTRIES: Iso[] = ["fr", "us"];
@@ -112,6 +112,36 @@ export function staleOn(label: string, date: string, iso: Iso = "fr"): { stale: 
   const y = Number(date.slice(0, 4));
   const needed = date.slice(5) === "01-01" ? y - 1 : y;
   return { stale: needed > lastEdition, lastEdition, needed };
+}
+
+/** Is this version printed by that edition? The edition must exist: a range "2003–2005" does not print 2004. */
+function printedBy(v: Version | undefined, edition: number, editions: number[]): boolean {
+  const ys = v?.editions?.match(/\d{4}/g)?.map(Number);
+  return !!ys?.length && editions.includes(edition) && ys[0] <= edition && edition <= ys[ys.length - 1];
+}
+
+/**
+ * A stale date in year Y (see staleOn) can still be bracketed: the version in force on it is printed by edition
+ * Y-1, the section's version standing on 1 January Y+1 is printed by edition Y, and the two texts state exactly the
+ * same money amounts and the same rates. The figures held before and after the date; the date itself stays
+ * unconfirmed, since the text did change during the year. Never across a missing edition (there is no 2004)
+ * nor past the last one (2024). Exact-date corpora (France) are never stale, so never bracketed.
+ */
+export function bracketOn(label: string, date: string, iso: Iso = "fr"): { before: number; after: number; afterLabel: string } | null {
+  const c = corpus(iso);
+  const v = c.versions[label];
+  const eds = c.editions ?? [];
+  if (!v || !eds.length || !inForceOn(label, date, iso) || !staleOn(label, date, iso).stale) return null;
+  const y = Number(date.slice(0, 4));
+  const afterLabel = inForceVersionOf(v.cid, `${y + 1}-01-01`, iso);
+  if (!afterLabel || !printedBy(v, y - 1, eds) || !printedBy(c.versions[afterLabel], y, eds)) return null;
+  // Also every figure as written with a comma, a decimal or in cents ("1.5 cents" in § 45), which amountsIn skips.
+  const asWritten = (text: string) => text.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d+(?=\s+cents?\b)/g) ?? [];
+  const same = <T,>(of: (text: string, lang: Lang) => T[]) => {
+    const a = new Set(of(c.bodies[label] ?? "", c.language)), b = new Set(of(c.bodies[afterLabel] ?? "", c.language));
+    return a.size === b.size && [...a].every((n) => b.has(n));
+  };
+  return same<number>(amountsIn) && same<number>(ratesIn) && same<string>(asWritten) ? { before: y - 1, after: y, afterLabel } : null;
 }
 
 /** Version of the same article in force on `date`. Same-day amendments: the later version wins. */

@@ -10,15 +10,16 @@ export function Lead({ text }: LeadProps) {
 }
 
 export function AmountPanel({
-  country, lang, label, figure, date, versionLabel, minDate, maxDate, onDate, onPrev, onNext,
+  country, lang, label, figure, date, versionLabel, minDate, maxDate, onDate, onPrev, onNext, caveat,
 }: AmountPanelProps) {
   const fr = lang === "fr";
   return (
-    <div className="ticket reveal">
+    <div className="ticket reveal" data-bracket={!!caveat}>
       <div className="amount">
         <div className="amountText">
           <div className="eyebrow">{label}</div>
           <strong className="num">{figure}</strong>
+          {caveat && <div className="caveat">≈ {caveat}</div>}
         </div>
         <Scene country={country} />
       </div>
@@ -143,8 +144,8 @@ export function GuardNote({ lang, hidden }: GuardNoteProps) {
   return (
     <p className="guard reveal">
       {lang === "fr"
-        ? `Lignes masquées en raison de nombres non confirmés (${hidden}).`
-        : `Generated lines hidden because they contained unconfirmed numbers (${hidden}).`}
+        ? `Lignes masquées en raison de nombres ou d’affirmations non confirmés (${hidden}).`
+        : `Generated lines hidden because they contained unconfirmed numbers or claims (${hidden}).`}
     </p>
   );
 }

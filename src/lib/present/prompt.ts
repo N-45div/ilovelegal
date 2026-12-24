@@ -20,6 +20,9 @@ export const PRESENT_SYSTEM = library.prompt({
 /** What Savant sees: the question and the checked facts (long texts trimmed). */
 export function presentUser(f: Facts): string {
   const slim = {
+    state: f.status === "verified" ? "verified"
+      : f.bracket ? `not verified: same figures in the ${f.bracket.before} and ${f.bracket.after} editions, date not confirmed`
+      : "not verified",
     ...f,
     timeline: `${f.timeline.length} versions; ${f.timeline.filter((t) => t.states).length} state the same amount`,
     readings: f.readings && { read: f.readings.read.slice(0, 1500), locate: f.readings.locate.slice(0, 1500) },

@@ -18,6 +18,8 @@ export type AmountPanelProps = {
   onDate: (date: string) => void;
   onPrev?: () => void; // undefined = disabled
   onNext?: () => void;
+  /** Set when the date itself is not confirmed (same figures in the editions around it), shown on the figure. */
+  caveat?: string;
 };
 
 export type ProofProps = {

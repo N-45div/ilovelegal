@@ -9,10 +9,12 @@
 // Then deterministic checks decide what the user sees:
 //   verified  the answer's value is in the version LOCATE named, that version was in force on the date (and,
 //             for yearly snapshots, an edition confirms it for that date), and it is the article the answer cites
-//   flagged   anything else; both readings are shown for a human to check
+//   flagged   anything else; both readings are shown for a human to check. When the only failed check is the
+//             date (no edition confirms it) and the editions on both sides state the same figures, `bracket`
+//             says so; the answer stays flagged.
 // Measured on FiscalQA Pro's dated questions and our held-out sets (France): see eval/README.md.
 import { chat, type ChatResult } from "./savant";
-import { corpus, header, citesArticle, inForceOn, inForceVersionOf, numbersIn, showEnd, staleOn, type Iso } from "./corpus";
+import { bracketOn, corpus, header, citesArticle, inForceOn, inForceVersionOf, numbersIn, showEnd, staleOn, type Iso } from "./corpus";
 import { asksRate, normalize, parseNumbers, ratesIn, type Lang } from "./numbers";
 
 // FiscalQA Pro's system prompt, verbatim, plus one format line used in every measured run.
@@ -58,6 +60,8 @@ export const TEXT = {
     source: (num: string, code: string, debut: string, fin: string, label: string, _editions?: string) =>
       `Source : article ${num} ${code}, version en vigueur du ${debut} au ${showEnd(fin)} [${label}].`,
     stale: (_needed: number, _last: number) => "",
+    bracket: (before: number, after: number) =>
+      `Mêmes montants dans les éditions ${before} et ${after} : la date exacte n'est pas confirmée, vérifiez la source officielle.`,
   },
   en: {
     system: SYSTEM_EN,
@@ -86,6 +90,9 @@ export const TEXT = {
       `Not checked: the yearly U.S. Code editions confirm this text only up to the ${last} edition (the law on ` +
       `1 January ${last + 1}). Nothing confirms it on this date, so the law may have changed in between. ` +
       `Check the official source before relying on it.`,
+    bracket: (before: number, after: number) =>
+      `Same figures in the ${before} and ${after} editions: the yearly U.S. Code editions on both sides of this date ` +
+      `state the same amounts, but the exact date is not confirmed, so check the official source.`,
   },
 } satisfies Record<Lang, unknown>;
 
@@ -112,6 +119,7 @@ export type AsOfInput = {
 };
 
 export type Reading = { text: string; value: number | null; seconds: number; error?: string };
+export type Bracket = { before: number; after: number; afterLabel: string; by: "read" | "locate" };
 export type AsOfResult = {
   country: Iso;
   status: "verified" | "flagged";
@@ -126,6 +134,12 @@ export type AsOfResult = {
     /** yearly snapshots: no edition confirms the text for this date */
     stale: boolean;
   };
+  /**
+   * Set only on a flagged answer whose sole failed check is the date (stale): the editions `before` and `after` the
+   * date state the same amounts and rates (see bracketOn), and `by` is the reading that passed the other checks.
+   * Absent from answers saved before it existed.
+   */
+  bracket?: Bracket;
   read: Reading;
   locate: Reading & { picked: string | null; reasked: boolean };
   usage: { promptTokens: number; cachedTokens: number; completionTokens: number };
@@ -218,9 +232,14 @@ export function decide(readText: string, locateText: string, picked: string | nu
   let answeredBy: AsOfResult["answeredBy"] = null;
   if (versionInForce && sameArticle && readOk) [status, answeredBy] = ["verified", "read"];
   else if (versionInForce && locateOk) [status, answeredBy] = ["verified", "locate"];
+  // Flagged only because no edition confirms the date (every other check passed): the editions on both sides
+  // may still state the same figures. The status stays "flagged".
+  const by = stale ? (sameArticle && readOk ? "read" : locateOk ? "locate" : null) : null;
+  const b = by && picked ? bracketOn(picked, date, iso) : null;
+  const bracket: Bracket | undefined = status === "flagged" && b && by ? { ...b, by } : undefined;
   return {
     status, answeredBy, versionInForce, sameArticle, readOk, locateOk, readValue, locateValue,
-    stale, neededEdition: st.needed, lastEdition: st.lastEdition,
+    stale, neededEdition: st.needed, lastEdition: st.lastEdition, bracket,
   };
 }
 
@@ -229,6 +248,11 @@ export function composeAnswer(d: ReturnType<typeof decide>, readText: string, lo
   const c = corpus(iso);
   const T = TEXT[c.language];
   const v = picked ? c.versions[picked] : undefined;
+  if (d.status !== "verified" && d.bracket && v && picked) {
+    // Same figures before and after: the reading that passed the other checks, its source, and the caveat first.
+    const source = T.source(v.num, v.code, v.debut, v.fin, picked, v.editions);
+    return `${T.bracket(d.bracket.before, d.bracket.after)}\n\n${(d.bracket.by === "read" ? readText : locateText).trim()}\n\n${source}`;
+  }
   if (d.status !== "verified") {
     const lead = d.stale && d.neededEdition && d.lastEdition ? T.stale(d.neededEdition, d.lastEdition) : T.unchecked;
     return `${lead}\n\n${T.reading(1)}${readText.trim()}\n\n${T.reading(2)}${locateText.trim()}`;
@@ -285,6 +309,7 @@ export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
       versionInForce: d.versionInForce, sameArticle: d.sameArticle,
       valueInVersion: { read: d.readOk, locate: d.locateOk }, stale: d.stale,
     },
+    ...(d.bracket ? { bracket: d.bracket } : {}),
     read: { text: r.text, value: d.readValue, seconds: r.seconds, error: r.error },
     locate: { text: l.text, value: d.locateValue, seconds: l0.seconds + (reasked ? l.seconds : 0), error: l.error ?? l0.error, picked, reasked },
     usage: {

@@ -14,7 +14,8 @@ export const SPECS = {
     props: z.object({ text: z.string() }),
   },
   Figure: {
-    description: "The checked amount, big, on the illustrated panel, with the date picker and version arrows. Only shows when the answer is verified.",
+    description:
+      "The checked amount, big, on the illustrated panel, with the date picker and version arrows. Shows when the answer is verified, or when FACTS.bracket is set: then the panel itself marks the date as not confirmed.",
     props: z.object({ label: z.string().describe("What the amount is, e.g. 'Annual tax per pylon over 350 kV'. No numbers.") }),
   },
   Proof: {
@@ -50,7 +51,8 @@ export const RULES = [
   "Write one statement per line; the first line is root = Answer([...]).",
   "Verified answer: Lead, then Figure, then Proof, then optionally Timeline, then FollowUps.",
   "FACTS.multi set (several amounts): Lead (no figures), AnswerText, Proof, Timeline, FollowUps. Never Figure.",
-  "Answer not verified: Lead (saying it could not be confirmed, no figure), Caution, Readings, Proof, FollowUps.",
+  "FACTS.bracket set (status flagged: the editions of FACTS.bracket.before and FACTS.bracket.after state the same amounts, but no edition confirms the date itself): Lead (the amount is the same in both editions; the exact date is not confirmed), Figure, Caution (check the official source), Proof, FollowUps. Never call it verified or confirmed.",
+  "Answer not verified (no FACTS.bracket): Lead (saying it could not be confirmed, no figure), Caution, Readings, Proof, FollowUps.",
   "Write Lead, Caution and FollowUps in the language of the question (French for France, English for the US).",
   "Never write a figure, date or section number that is not in the FACTS; the screen fills in checked figures itself.",
   "Output only OpenUI Lang. No prose, no code fences.",
@@ -68,4 +70,10 @@ warn = Caution("The yearly editions do not confirm the text on this date, so the
 both = Readings()
 proof = Proof()
 more = FollowUps(["What was the credit on 1 January of that year?"])`,
+  `root = Answer([lead, fig, warn, proof, more])
+lead = Lead("The 2010 and 2011 editions both state a credit of $1,000 per child; the exact date is not confirmed.")
+fig = Figure("Child tax credit per child")
+warn = Caution("The text changed during this year, so check the official source for this exact date.")
+proof = Proof()
+more = FollowUps(["What was the credit on 1 January 2011?"])`,
 ];

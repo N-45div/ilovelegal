@@ -6,7 +6,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { Renderer, createLibrary, defineComponent } from "@openuidev/react-lang";
 import { createParser } from "@openuidev/lang-core";
 import { SPECS, type ComponentName } from "@/lib/present/spec";
-import { numbersOk, type Facts } from "@/lib/present/facts";
+import { numbersOk, overclaims, type Facts } from "@/lib/present/facts";
 import { AmountPanel, Caution, FollowUps, GuardNote, Lead, Proof, Readings, Timeline } from "./answer-parts";
 
 type Ctx = { facts: Facts; onAsk: (q: string) => void; onDate: (d: string) => void; hide: (key: string) => void };
@@ -24,19 +24,30 @@ export const fmtDate = (d: string, lang: "fr" | "en") => {
 };
 
 const CHECK_LABELS = {
-  fr: { inForce: "En vigueur à la date indiquée", sameSection: "Même article cité", valueInText: "Montant présent dans le texte", stale: "Édition annuelle confirmant la date" },
-  en: { inForce: "In force on that date", sameSection: "Same section cited", valueInText: "Amount in the text", stale: "An edition confirms the date" },
+  fr: { inForce: "En vigueur à la date indiquée", sameSection: "Même article cité", valueInText: "Montant présent dans le texte", stale: "Aucune édition annuelle ne confirme la date" },
+  en: { inForce: "In force on that date", sameSection: "Same section cited", valueInText: "Amount in the text", stale: "No edition confirms the date" },
 };
 
-/** A generated line is shown only if its numbers pass; otherwise it is hidden and counted. */
+/**
+ * A generated line is shown only if its numbers pass and it does not call an unverified answer verified;
+ * otherwise it is hidden and counted.
+ */
 function Guarded({ id, text, kind, children }: { id: string; text: string; kind: "statement" | "followup"; children: ReactNode }) {
   const { facts, hide } = useAnswer();
-  const ok = numbersOk(text, facts, kind);
+  const ok = numbersOk(text, facts, kind) && !overclaims(text, facts);
   useEffect(() => {
     if (!ok) hide(id);
   }, [ok, id, hide]);
   return ok ? <>{children}</> : null;
 }
+
+/** The middle verdict: neither verified nor plain "needs review". */
+export const bracketVerdict = (b: { before: number; after: number }, lang: "fr" | "en") =>
+  lang === "fr" ? `Mêmes montants dans les éditions ${b.before} et ${b.after}` : `Same figures in the ${b.before} and ${b.after} editions`;
+export const bracketSentence = (lang: "fr" | "en") =>
+  lang === "fr"
+    ? "Les éditions annuelles de part et d’autre de cette date indiquent les mêmes montants, mais la date exacte n’est pas confirmée : vérifiez la source officielle."
+    : "The yearly editions on both sides of this date state the same amounts, but the exact date is not confirmed, so check the official source.";
 
 const versionStep = (f: Facts, dir: -1 | 1) => {
   const i = f.timeline.findIndex((t) => t.current);
@@ -46,7 +57,8 @@ const versionStep = (f: Facts, dir: -1 | 1) => {
 
 function FigureView({ label }: { label: string }) {
   const { facts: f, onDate } = useAnswer();
-  if (!f.figure || !f.version) return null;
+  // Only a verified answer, or one with the same figures in the editions around its date (marked as such), has a figure.
+  if (!f.figure || !f.version || (f.status !== "verified" && !f.bracket)) return null;
   const prev = versionStep(f, -1);
   const next = versionStep(f, 1);
   const first = f.timeline[0]?.from ?? "1950-01-01";
@@ -65,6 +77,7 @@ function FigureView({ label }: { label: string }) {
         onDate={onDate}
         onPrev={prev ? () => onDate(prev) : undefined}
         onNext={next ? () => onDate(next) : undefined}
+        caveat={f.status !== "verified" && f.bracket ? bracketVerdict(f.bracket, f.lang) + (f.lang === "fr" ? " · date non confirmée" : " · date not confirmed") : undefined}
       />
     </Guarded>
   );
@@ -197,7 +210,8 @@ void _names;
 export function fallbackLayout(f: Facts): string {
   const q = (s: string) => JSON.stringify(s);
   if (f.multi) return ["root = Answer([text, proof])", "text = AnswerText()", "proof = Proof()"].join("\n");
-  if (f.status === "verified")
+  // A bracketed answer gets the same figure panel; FigureView marks the date as not confirmed on it.
+  if (f.status === "verified" || f.bracket)
     return [
       "root = Answer([fig, proof])",
       `fig = Figure(${q(f.lang === "fr" ? "Montant" : "Amount")})`,
