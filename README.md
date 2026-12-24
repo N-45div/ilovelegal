@@ -22,8 +22,9 @@ either **verifies** the answer against the exact version in force on that date o
 The same works for the **United States**: 29 sections of 26 U.S.C. as printed in every annual U.S. Code edition
 from 1994 to 2024 (GovInfo has no 2004 edition; 444 versions, about **2.8M tokens** per request).
 
-The site opens on a globe: drag it, click a country, and a plane flies there. France and the United States are
-live; India's corpus is in review. Each country page (`/#fr`, `/#us`, `/#in`) is where you ask.
+The site opens on a globe: drag it, click a country, and a plane flies there. France, the United States,
+the Netherlands, Switzerland and Australia are live; India's corpus is in review. Each country page (`/#fr`, `/#us`,
+`/#nl`, `/#ch`, `/#au`, `/#in`) is where you ask.
 
 ## Updates after the contest entry (from 24 December 2026)
 
@@ -158,9 +159,31 @@ edition: a 2025 law (P.L. 119-21) changed several of these rules afterwards. Re-
 `ask_law_as_of`, `what_changed`, `audit_sunsets` and `ask_live_country`, for Claude Code, Grok Build (formerly Cursor)
 or any MCP client (`claude mcp add ilovelegal -- npx tsx /path/to/mcp/server.ts`).
 
+## The Netherlands, Switzerland and Australia
+
+Three smaller collections, built from the official open sources by [`scripts/build_law.py`](scripts/build_law.py) and
+shipped in `data/law/`. Unlike the yearly US editions, every version has the exact days it was in force.
+
+| Country | What it holds | From | Source and licence |
+| --- | --- | --- | --- |
+| Netherlands | 15 articles, 273 versions: income tax (Wet IB 2001), corporate tax rates, VAT rates | April 2002 | [Basiswettenbestand](https://wetten.overheid.nl/), CC0 1.0 |
+| Switzerland | 14 articles, 41 versions: federal income tax (LIFD) and VAT (LTVA), in French | 2021 | [Fedlex](https://www.fedlex.admin.ch/), free reuse |
+| Australia | 9 provisions, 27 versions: income tax rates, Medicare levy rate, super guarantee | July 2018 | [Federal Register of Legislation](https://www.legislation.gov.au/), CC BY 4.0 |
+
+- **One version, several income years (Australia).** A figure counts as stated only if it is in the table for the income
+  year asked about ([`forIncomeYear`](src/lib/asof/years.ts)).
+- **Left out on purpose.** Medicare levy thresholds (raised after the fact), Australian text before July 2018 (tables
+  that do not name their year, rates printed before they applied) and Swiss text before 2021 (footnote numbers run into
+  the figures). Super guarantee text is missing from July 2018 to October 2019.
+- **Dates outside a collection are refused** before any model call. The Dutch and Australian ones stop on 31 December
+  2026: rebuild each January.
+- **Checks.** `npx tsx scripts/check-law.ts` (free: overlaps, 20 known figures, the wrong-year guard) and
+  `npx tsx scripts/eval-law.ts` (paid, about 25 cents: 20 questions with answers read by hand; 20 of 20 on 24 December
+  2026). Twenty questions we wrote ourselves show it works, not how often it fails.
+
 ## Every other country: a live agent with Monid tools
 
-France and the US have dated corpora. Every other country on the globe gets **Ask live**: an agent that reaches
+France, the US, the Netherlands, Switzerland and Australia have dated corpora. Every other country on the globe gets **Ask live**: an agent that reaches
 the official text through [Monid](https://monid.ai), one API for many paid data tools, and has Savant read all of it.
 Code: [`src/lib/live/agent.ts`](src/lib/live/agent.ts), streamed step by step by [`/api/live`](src/app/api/live/route.ts).
 
@@ -245,11 +268,14 @@ npm run eval -- fresh        # or paper_r3 / heldout
   with the attribution above; `npm run data:build` rebuilds it locally for `POST /import/fr`.
 - **United States:** 26 U.S.C. from GovInfo's annual U.S. Code editions (public domain, 17 U.S.C. § 105), fetched
   and versioned by the agent.
+- **Netherlands:** Basiswettenbestand (wetten.overheid.nl), CC0 1.0. **Switzerland:** Fedlex, Federal Chancellery.
+  **Australia:** based on content from the Federal Register of Legislation at 24 December 2026, CC BY 4.0, extracted and
+  merged by section. For the latest versions see <https://www.legislation.gov.au>.
 - **Globe outlines:** [Natural Earth](https://www.naturalearthdata.com/) 1:110m country boundaries (public domain)
   via [world-atlas](https://github.com/topojson/world-atlas) (ISC); see `public/world/NOTICE.md`.
 - Code: MIT. `scripts/fiscal_numbers.py` and `src/lib/asof/numbers.ts` port FiscalQA Pro's MIT-licensed
   number normalization.
 
 **Not legal or tax advice.** Answers are AI-generated (SubQ Savant) and checked by code against the source
-text; the app says so on every answer. Coverage is limited to the 33 French articles and 29 US sections in the
-corpora.
+text; the app says so on every answer. Coverage is limited to the provisions in the corpora: 33
+French, 29 US, 15 Dutch, 14 Swiss and 9 Australian.
