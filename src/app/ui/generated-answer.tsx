@@ -2,6 +2,7 @@
 // The generated answer: Savant writes the layout in OpenUI Lang (streamed from /api/present), OpenUI renders it
 // with our components, and every figure, date and quote comes from the checked facts. Any line Savant writes
 // that holds a number the checks did not confirm is hidden. If the layout fails, a fixed layout is shown instead.
+import { ABOUT, placeOf } from "@/lib/countries";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Renderer, createLibrary, defineComponent } from "@openuidev/react-lang";
 import { createParser } from "@openuidev/lang-core";
@@ -87,7 +88,7 @@ export function ProofView() {
   const { facts: f } = useAnswer();
   const L = CHECK_LABELS[f.lang];
   const checks = f.checks.map((c) => ({ ok: c.ok, label: c.key === "inForce" && f.stale ? L.stale : L[c.key] }));
-  const where = f.section ? (f.country === "fr" ? `Article ${f.section.num} du ${f.section.code}` : `${f.section.code} § ${f.section.num}`) : "";
+  const where = f.section ? placeOf(f.country, f.section.num, f.section.code) : "";
   const span = f.version ? `${f.version.label} · ${fmtDate(f.version.from, f.lang)} – ${fmtDate(f.version.to, f.lang)}` : "";
   return (
     <Proof
@@ -96,7 +97,7 @@ export function ProofView() {
       quote={f.quote}
       caption={[where, span, f.version?.editions && (f.lang === "fr" ? `éditions ${f.version.editions}` : `${f.version.editions} editions`)].filter(Boolean).join(" · ")}
       url={f.version?.url}
-      linkText={f.country === "fr" ? "Légifrance" : "GovInfo"}
+      linkText={ABOUT[f.country].source}
     />
   );
 }

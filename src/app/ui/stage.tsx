@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { ABOUT, langOf, placeOf } from "@/lib/countries";
 import type { Country } from "./answer-parts.types";
 import type { Catalog } from "./asof-app";
 import { CityTour } from "./cities";
@@ -9,8 +10,9 @@ import { undated } from "@/lib/asof/undated";
 import { LiveAsk } from "./live";
 
 type State = { phase: "idle" } | { phase: "reading"; ask?: { question: string; date: string } } | Answer | Comparison | { phase: "error"; message: string };
-type Request = { question: string; date: string } |
-{ question: string; from: string; to: string; num: string };
+type Dated = { question: string; date: string };
+type Compared = { question: string; from: string; to: string; num: string };
+type Request = Dated | Compared;
 
 const positions = { value: "left", trend: "top", diff: "right" } as const;
 const topics: Topic[] = ["value", "trend", "diff"];
@@ -21,35 +23,47 @@ function today() {
   return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
-const questions = {
+/** Each country's welcome line and three ready questions (recorded, so they open at once). No date on the second: today's. */
+const STARTERS: Record<Country, { welcome: string; value: Dated; trend: { question: string; date?: string }; diff: Compared }> = {
   fr: {
-    value: "Quelle était la taxe par pylône de plus de 350 kV le 12 juin 2021 ?",
-    trend: "Quel est aujourd'hui le montant de la taxe par pylône de plus de 350 kV, et depuis quand ?",
-    diff: "Qu'est-ce qui a changé entre la version du 25 juillet 2020 et celle du 12 juin 2021 ?",
+    welcome: "Que voulez-vous savoir sur la taxe sur les pylônes ?",
+    value: { question: "Quelle était la taxe par pylône de plus de 350 kV le 12 juin 2021 ?", date: "2021-06-12" },
+    trend: { question: "Quel est aujourd'hui le montant de la taxe par pylône de plus de 350 kV, et depuis quand ?" },
+    diff: { question: "Qu'est-ce qui a changé entre la version du 25 juillet 2020 et celle du 12 juin 2021 ?", num: "1519 A", from: "2020-07-25", to: "2021-06-12" },
   },
   us: {
-    value: "How much was the child tax credit per child on 1 January 2019?",
-    trend: "How much was the child tax credit per child on 1 January 2025, and which provision of the law sets that amount?",
-    diff: "What changed in the child tax credit between 1 January 2003 and 1 January 2004?",
+    welcome: "What would you like to know about the child tax credit?",
+    value: { question: "How much was the child tax credit per child on 1 January 2019?", date: "2019-01-01" },
+    trend: { question: "How much was the child tax credit per child on 1 January 2025, and which provision of the law sets that amount?", date: usDate },
+    diff: { question: "What changed in the child tax credit between 1 January 2003 and 1 January 2004?", num: "24", from: "2003-01-01", to: "2004-01-01" },
+  },
+  nl: {
+    welcome: "What would you like to know about Dutch income tax, corporate tax or VAT?",
+    value: { question: "How much was the self-employed deduction (zelfstandigenaftrek) on 1 February 2024?", date: "2024-02-01" },
+    trend: { question: "What is the reduced VAT rate today, and since when?" },
+    diff: { question: "What changed in the corporate tax rates between 1 June 2022 and 1 June 2023?", num: "22", from: "2022-06-01", to: "2023-06-01" },
+  },
+  ch: {
+    welcome: "Que voulez-vous savoir sur l’impôt fédéral direct ou la TVA ?",
+    value: { question: "Quel était le taux normal de la TVA le 31 décembre 2023 ?", date: "2023-12-31" },
+    trend: { question: "Quel est aujourd'hui le montant de la déduction pour enfant, et depuis quand ?" },
+    diff: { question: "Qu'est-ce qui a changé dans les taux de TVA entre le 1er juin 2023 et le 1er juin 2024 ?", num: "25", from: "2023-06-01", to: "2024-06-01" },
+  },
+  au: {
+    welcome: "What would you like to know about Australian income tax rates or super?",
+    value: { question: "What was the tax rate for a company that is a base rate entity on 1 August 2020?", date: "2020-08-01" },
+    trend: { question: "What is the superannuation guarantee charge percentage today, and which section sets it?" },
+    diff: { question: "What changed in the company tax rates between 1 June 2020 and 1 August 2021?", num: "23", from: "2020-06-01", to: "2021-08-01" },
   },
 };
 
-function suggestion(country: Country, topic: Topic): Request {
-  const fr = country === "fr";
-  const question = questions[country][topic];
-  switch (topic) {
-    case "value":
-      return fr
-        ? { question, date: "2021-06-12" }
-        : { question, date: "2019-01-01" };
-    case "trend":
-      return { question, date: fr ? today() : usDate };
-    case "diff":
-      return fr
-        ? { question, num: "1519 A", from: "2020-07-25", to: "2021-06-12" }
-        : { question, num: "24", from: "2003-01-01", to: "2004-01-01" };
-  }
-}
+const lastDayOf = (until: string) => new Date(Date.parse(until) - 86400000).toISOString().slice(0, 10);
+/** Today, or the last day the country's collection covers. */
+const lastDay = (country: Country, until?: string) => {
+  if (country === "us") return usDate;
+  const end = until ? lastDayOf(until) : "9999";
+  return today() > end ? end : today();
+};
 
 async function run(catalog: Catalog, request: Request, signal: AbortSignal): Promise<Answer | Comparison> {
   const { country } = catalog;
@@ -78,7 +92,7 @@ type SourceText = {
  * (back within the flight) never flashes it; unmounting (answer, cancel) aborts it. Failures show nothing.
  */
 function SourceWhileReading({ country, question, date }: { country: Country; question: string; date: string }) {
-  const fr = country === "fr";
+  const fr = langOf(country) === "fr";
   const [t, setT] = useState<SourceText | null>(null);
   useEffect(() => {
     const ctl = new AbortController();
@@ -91,7 +105,7 @@ function SourceWhileReading({ country, question, date }: { country: Country; que
     return () => { clearTimeout(timer); ctl.abort(); };
   }, [country, question, date]);
   if (!t) return null;
-  const where = fr ? `article ${t.section} du ${t.code}` : `§ ${t.section}`;
+  const where = country === "us" ? `§ ${t.section}` : placeOf(country, t.section, t.code).replace(/^Article/, "article");
   const end = /^\d{4}-/.test(t.to) ? fmtDate(t.to, fr ? "fr" : "en") : t.to; // "à ce jour" / "today"
   const printed = fr ? `version en vigueur du ${fmtDate(t.from, "fr")} au ${end}`
     : t.editions ? `as printed in the ${t.editions} edition${t.editions.includes("–") ? "s" : ""}` : `as it stood on ${fmtDate(t.from, "en")}`;
@@ -107,14 +121,14 @@ function SourceWhileReading({ country, question, date }: { country: Country; que
       <p className="whileNote">
         {t.cut && (fr ? `Début du texte (${t.text.length.toLocaleString("fr-FR")} caractères sur ${t.length.toLocaleString("fr-FR")}). `
           : `The first ${t.text.length.toLocaleString("en-US")} of ${t.length.toLocaleString("en-US")} characters. `)}
-        {t.url && <a href={t.url} target="_blank" rel="noopener noreferrer">{fr ? "Légifrance" : "Official text on GovInfo"} ↗</a>}
+        {t.url && <a href={t.url} target="_blank" rel="noopener noreferrer">{fr ? ABOUT[country].source : `Official text on ${ABOUT[country].source}`} ↗</a>}
       </p>
     </section>
   );
 }
 
 function Reading({ country, catalog, cancel, ask }: { country: Country; catalog?: Catalog; cancel: () => void; ask?: { question: string; date: string } }) {
-  const fr = country === "fr";
+  const fr = langOf(country) === "fr";
   const [elapsed, setElapsed] = useState(0);
   const [city, setCity] = useState(0);
 
@@ -135,10 +149,11 @@ function Reading({ country, catalog, cancel, ask }: { country: Country; catalog?
       <CityTour country={country} index={city} />
       <div role="status">{!catalog ? (fr ? "Ouverture du corpus…" : "Opening the corpus…") : fr
         ? `Savant lit ${catalog.versions.toLocaleString("fr-FR")} versions de ${catalog.articles.length} articles…`
-        : `Savant reads ${catalog.versions.toLocaleString("en-US")} versions of ${catalog.articles.length} sections…`}</div>
+        : `Savant reads ${catalog.versions.toLocaleString("en-US")} versions of ${catalog.articles.length} ${country === "us" ? "sections" : "provisions"}…`}</div>
       <div className="elapsed">
         <span role="timer" className="num">{pad(Math.floor(elapsed / 60))}:{pad(elapsed % 60)}</span>
-        {fr ? "Une lecture en direct prend généralement 1 à 3 minutes." : "Live readings usually take 3 to 6 minutes."}
+        {ABOUT[country].local ? (fr ? "Une lecture en direct prend généralement moins d'une minute." : "Live readings usually take under a minute.")
+          : fr ? "Une lecture en direct prend généralement 1 à 3 minutes." : "Live readings usually take 3 to 6 minutes."}
       </div>
       <button className="cancel" onClick={cancel}>{fr ? "Annuler" : "Cancel"}</button>
       {ask && <SourceWhileReading country={country} question={ask.question} date={ask.date} />}
@@ -166,13 +181,13 @@ export function Stage({ country, catalog, getCatalog, link, fillRef }: {
   /** Set to a function that fills the form (and scrolls to it) without asking. */
   fillRef?: RefObject<Fill | null>;
 }) {
-  const fr = country === "fr";
+  const fr = langOf(country) === "fr";
   const [state, setState] = useState<State>({ phase: "idle" });
   const [text, setText] = useState("");
-  const [date, setDate] = useState(fr ? "" : usDate);
+  const [date, setDate] = useState(country === "us" ? usDate : "");
   const initDate = useCallback((input: HTMLInputElement | null) => {
-    if (input && fr && !input.value) setDate(today());
-  }, [fr]);
+    if (input && country !== "us" && !input.value) setDate(lastDay(country, catalog?.until));
+  }, [country, catalog?.until]);
   const [hover, setHover] = useState<Gaze>();
   const [focus, setFocus] = useState<Gaze>();
   const [flight, setFlight] = useState("");
@@ -285,8 +300,7 @@ export function Stage({ country, catalog, getCatalog, link, fillRef }: {
         <>
           <div className="welcome">
             <h2>{fr ? "Bonjour, je suis Savant !" : "Hi, I’m Savant!"}</h2>
-            <div>{fr ? "Que voulez-vous savoir sur la taxe sur les pylônes ?" :
-              "What would you like to know about the child tax credit?"}</div>
+            <div>{STARTERS[country].welcome}</div>
           </div>
           {topics.map(topic => {
             const direction = positions[topic];
@@ -294,9 +308,12 @@ export function Stage({ country, catalog, getCatalog, link, fillRef }: {
               <button type="button" className={`suggest ${topic} ${direction}`} key={topic}
                 onMouseEnter={() => setHover(direction)} onMouseLeave={() => setHover(undefined)}
                 onFocus={() => { setFocus(direction); setHover(undefined); }} onBlur={() => setFocus(undefined)}
-                onClick={() => ask(suggestion(country, topic))}>
+                onClick={() => {
+                  const s = STARTERS[country][topic];
+                  ask("from" in s ? s : { question: s.question, date: s.date ?? lastDay(country, catalog?.until) });
+                }}>
                 <QuestionIcon topic={topic} />
-                <span>{questions[country][topic]}</span>
+                <span>{STARTERS[country][topic].question}</span>
               </button>
             );
           })}
@@ -308,6 +325,7 @@ export function Stage({ country, catalog, getCatalog, link, fillRef }: {
             <input type="text" ref={field} aria-label={placeholder} placeholder={placeholder} required
               value={text} onChange={e => setText(e.target.value)} />
             <input type="date" required ref={initDate} aria-label={fr ? "Date de la question" : "As of"}
+              min={catalog?.from} max={catalog?.until && lastDayOf(catalog.until)}
               value={date} onChange={e => setDate(e.target.value)} />
             <button className="submit" type="submit">{fr ? "Demander" : "Ask"} <Send /></button>
           </form>

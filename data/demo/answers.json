@@ -188,5 +188,287 @@
     "completionTokens": 860
    }
   }
+ },
+ {
+  "country": "nl",
+  "date": "2024-02-01",
+  "question": "How much was the self-employed deduction (zelfstandigenaftrek) on 1 February 2024?",
+  "savedAt": "2026-12-24T13:57:21.886Z",
+  "result": {
+   "country": "nl",
+   "status": "verified",
+   "answer": "€3,750 (Article 3.76 Wet IB 2001).\n\nSource: Article 3.76 Wet IB 2001, in force from 2024-01-01 until 2025-01-01 [V0057].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0057",
+    "article": "3.76",
+    "code": "Wet IB 2001",
+    "from": "2024-01-01",
+    "to": "2025-01-01",
+    "text": "",
+    "url": "https://wetten.overheid.nl/BWBR0011353/2024-01-01#Artikel3.76"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "€3,750 (Article 3.76 Wet IB 2001).",
+    "value": 3750,
+    "seconds": 5.341
+   },
+   "locate": {
+    "text": "QUOTE: 2 Indien de ondernemer bij het begin van het kalenderjaar de pensioengerechtigde leeftijd, bedoeld in artikel 7a, eerste lid, van de Algemene Ouderdomswet, nog niet heeft bereikt, bedraagt de zelfstandigenaftrek € 3.750.\n\nArticle 3.76 Wet IB 2001 set the self-employed deduction for 2024 at €3,750 (50% of that amount for an entrepreneur who had already reached pensionable age at the start of the year).\n\nVERSION: V0057",
+    "value": 3750,
+    "seconds": 7.9,
+    "picked": "V0057",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 224910,
+    "cachedTokens": 40960,
+    "completionTokens": 883
+   }
+  }
+ },
+ {
+  "country": "nl",
+  "date": "2026-12-24",
+  "question": "What is the reduced VAT rate today, and since when?",
+  "savedAt": "2026-12-24T13:57:31.469Z",
+  "result": {
+   "country": "nl",
+   "status": "verified",
+   "answer": "The reduced VAT rate is **9%**, and it has applied since **1 January 2019**.\n\nThis follows from Article 9 Wet OB 1968 (Wet op de omzetbelasting 1968), second paragraph, part a: in the version in force from 2019-01-01 to date, the rate for goods and services listed in Table I is 9 percent (the general rate in the first paragraph being 21 percent).\n\nSource: Article 9 Wet OB 1968, in force from 2019-01-01 until today [V0273].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0273",
+    "article": "9",
+    "code": "Wet OB 1968",
+    "from": "2019-01-01",
+    "to": "today",
+    "text": "",
+    "url": "https://wetten.overheid.nl/BWBR0002629/2019-01-01#Artikel9"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "The reduced VAT rate is **9%**, and it has applied since **1 January 2019**.\n\nThis follows from Article 9 Wet OB 1968 (Wet op de omzetbelasting 1968), second paragraph, part a: in the version in force from 2019-01-01 to date, the rate for goods and services listed in Table I is 9 percent (the general rate in the first paragraph being 21 percent).",
+    "value": 9,
+    "seconds": 2.433
+   },
+   "locate": {
+    "text": "QUOTE: a. 9 percent voor leveringen van goederen en diensten, genoemd in de bij deze wet behorende tabel I;\n\nThe reduced VAT rate is 9%, in force since 1 January 2019, under Article 9 Wet OB 1968.\n\nVERSION: V0273",
+    "value": 9,
+    "seconds": 2.634,
+    "picked": "V0273",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 224890,
+    "cachedTokens": 224640,
+    "completionTokens": 572
+   }
+  }
+ },
+ {
+  "country": "ch",
+  "date": "2023-12-31",
+  "question": "Quel était le taux normal de la TVA le 31 décembre 2023 ?",
+  "savedAt": "2026-12-24T13:57:39.990Z",
+  "result": {
+   "country": "ch",
+   "status": "verified",
+   "answer": "Le taux normal de la TVA au 31 décembre 2023 était de **7,7 %** (article 25 LTVA).\n\nSource : article 25 LTVA, version en vigueur du 2020-01-01 au 2024-01-01 [V0037].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0037",
+    "article": "25",
+    "code": "LTVA",
+    "from": "2020-01-01",
+    "to": "2024-01-01",
+    "text": "",
+    "url": "https://www.fedlex.admin.ch/eli/cc/2009/615/20200101/fr#art_25"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "Le taux normal de la TVA au 31 décembre 2023 était de **7,7 %** (article 25 LTVA).",
+    "value": 7.7,
+    "seconds": 1.36
+   },
+   "locate": {
+    "text": "Le 31 décembre 2023, le taux normal de la TVA était de **7,7 %**.\n\nExtrait applicable de l’article 25 LTVA (version en vigueur du 2020-01-01 au 2024-01-01) :  \n« Le taux de l’impôt est de 7,7 % (taux normal); les al. 2 et 3 sont réservés. »\n\nVERSION: V0037",
+    "value": 7.7,
+    "seconds": 1.582,
+    "picked": "V0037",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 62925,
+    "cachedTokens": 62592,
+    "completionTokens": 426
+   }
+  }
+ },
+ {
+  "country": "ch",
+  "date": "2026-12-24",
+  "question": "Quel est aujourd'hui le montant de la déduction pour enfant, et depuis quand ?",
+  "savedAt": "2026-12-24T13:57:49.716Z",
+  "result": {
+   "country": "ch",
+   "status": "verified",
+   "answer": "Au 24 décembre 2026, la déduction pour enfant est de **6800 francs** par enfant (article 35, al. 1, let. a, LIFD). Elle est en vigueur depuis le **1er janvier 2025**.\n\nSource : article 35 LIFD, version en vigueur du 2025-01-01 au à ce jour [V0022].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0022",
+    "article": "35",
+    "code": "LIFD",
+    "from": "2025-01-01",
+    "to": "à ce jour",
+    "text": "",
+    "url": "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/20250101/fr#art_35"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "Au 24 décembre 2026, la déduction pour enfant est de **6800 francs** par enfant (article 35, al. 1, let. a, LIFD). Elle est en vigueur depuis le **1er janvier 2025**.",
+    "value": 6800,
+    "seconds": 2.333
+   },
+   "locate": {
+    "text": "Le montant de la déduction pour enfant est de **6800 francs** (article 35 LIFD), et ce montant s’applique **depuis le 1er janvier 2025**.\n\nTexte en vigueur au 24 décembre 2026 : « 6800 francs pour chaque enfant mineur ou faisant un apprentissage ou des études, dont le contribuable assure l’entretien; lorsque les parents sont imposés séparément, cette déduction est répartie par moitié s’ils exercent l’autorité parentale en commun et ne demandent pas la déduction d’une contribution d’entretien pour l’enfant selon l’art. 33, al. 1, let. c; »\n\nVERSION: V0022",
+    "value": 6800,
+    "seconds": 2.725,
+    "picked": "V0022",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 62927,
+    "cachedTokens": 62720,
+    "completionTokens": 870
+   }
+  }
+ },
+ {
+  "country": "au",
+  "date": "2020-08-01",
+  "question": "What was the tax rate for a company that is a base rate entity on 1 August 2020?",
+  "savedAt": "2026-12-24T13:57:59.676Z",
+  "result": {
+   "country": "au",
+   "status": "verified",
+   "answer": "For the **2020–21 year of income**, the tax rate for a company that was a base rate entity was **26%** under **section 23 of the Income Tax Rates Act 1986** (s 23(2)(a)).\n\nSource: Income Tax Rates Act 1986 s 23, in force from 2020-07-01 until 2021-07-01 [V0009].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0009",
+    "article": "23",
+    "code": "Income Tax Rates Act 1986",
+    "from": "2020-07-01",
+    "to": "2021-07-01",
+    "text": "",
+    "url": "https://www.legislation.gov.au/C2004A03348/2020-07-01/2020-07-01/text"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "For the **2020–21 year of income**, the tax rate for a company that was a base rate entity was **26%** under **section 23 of the Income Tax Rates Act 1986** (s 23(2)(a)).",
+    "value": 26,
+    "seconds": 2.685
+   },
+   "locate": {
+    "text": "QUOTE: (a) if the company is a base rate entity for a year of income—26%; or\n\nThe rate was **26%** for a base rate entity company for the **2020–21 year of income**, under **section 23 of the Income Tax Rates Act 1986**.\n\nVERSION: V0009",
+    "value": 26,
+    "seconds": 3.011,
+    "picked": "V0009",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 82948,
+    "cachedTokens": 82560,
+    "completionTokens": 631
+   }
+  }
+ },
+ {
+  "country": "au",
+  "date": "2026-12-24",
+  "question": "What is the superannuation guarantee charge percentage today, and which section sets it?",
+  "savedAt": "2026-12-24T13:58:17.034Z",
+  "result": {
+   "country": "au",
+   "status": "verified",
+   "answer": "**12%**. It is set by **section 17A of the Superannuation Guarantee (Administration) Act 1992** (subsection 17A(2): “charge percentage means 12”), applying for the **2026–27 year** (and from the year starting 1 July 2025 onward).\n\nSource: Superannuation Guarantee (Administration) Act 1992 s 17A, in force from 2026-07-01 until today [V0027].",
+   "answeredBy": "read",
+   "version": {
+    "label": "V0027",
+    "article": "17A",
+    "code": "Superannuation Guarantee (Administration) Act 1992",
+    "from": "2026-07-01",
+    "to": "today",
+    "text": "",
+    "url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text"
+   },
+   "checks": {
+    "versionInForce": true,
+    "sameArticle": true,
+    "valueInVersion": {
+     "read": true,
+     "locate": true
+    },
+    "stale": false
+   },
+   "read": {
+    "text": "**12%**. It is set by **section 17A of the Superannuation Guarantee (Administration) Act 1992** (subsection 17A(2): “charge percentage means 12”), applying for the **2026–27 year** (and from the year starting 1 July 2025 onward).",
+    "value": 12,
+    "seconds": 6.416
+   },
+   "locate": {
+    "text": "QUOTE: charge percentage means 12.\n\nThe superannuation guarantee charge percentage is **12%**, set by **section 17A of the Superannuation Guarantee (Administration) Act 1992** for the **2026-27 year of income** (quarters in the year starting 1 July 2026).\n\nVERSION: V0027",
+    "value": 12,
+    "seconds": 10.369,
+    "picked": "V0027",
+    "reasked": false
+   },
+   "usage": {
+    "promptTokens": 82938,
+    "cachedTokens": 82688,
+    "completionTokens": 2910
+   }
+  }
  }
 ]

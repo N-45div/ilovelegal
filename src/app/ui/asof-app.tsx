@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { CatalogArticle } from "@/lib/present/facts";
+import { COUNTRIES, langOf } from "@/lib/countries";
 import type { Country } from "./answer-parts.types";
 import { Logo, Sky, Skyline, THEMES, type Tab } from "./cities";
 import { Stage, type Fill } from "./stage";
@@ -20,15 +21,21 @@ export type Catalog = {
   versions: number;
   /** US: the annual editions held (no 2004) */
   editions?: number[];
+  /** Netherlands, Switzerland, Australia: the first day held, and the day from which nothing is claimed. */
+  from?: string;
+  until?: string;
 };
+
+const TABS: Tab[] = [...COUNTRIES, "in"];
 
 function IndiaReview() {
   return (
     <section className="review arrive" aria-label="Corpus in review">
       <div>
         <h2>Not ready to answer yet</h2>
-        <p>To verify an answer, Savant needs the text in force on the date you ask about.
-          The India collection still needs dated past versions.</p>
+        <p>To check an answer for a past date, we need the law’s text as it stood that day.
+          India Code publishes the current text only, so there is nothing yet to check a past date against.
+          Today’s text you can ask about now, just below.</p>
         <ul>
           <li><b>✓</b><span><strong>Official source found.</strong> India Code publishes the Income-tax Act.</span></li>
           <li><b>✗</b><span><strong>Past versions with dates.</strong> The changes in each year’s Finance Act need to be traced section by section.</span></li>
@@ -57,6 +64,7 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const india = tab === "in";
+  const french = tab !== "in" && langOf(tab) === "fr";
 
   useEffect(() => {
     if (tab === "in") return;
@@ -89,10 +97,10 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
               <Logo /><span>ilovelegal<span>.dev</span></span>
             </a>
             <nav id="countries" aria-label="Countries">
-              {(["fr", "us", "in"] as const).map(key => (
+              {TABS.map(key => (
                 <button key={key} type="button" aria-pressed={tab === key}
                   onClick={() => select(key)}>
-                  {THEMES[key].countryName}<span> · {key === "us" ? "Washington" : THEMES[key].city}</span>
+                  {THEMES[key].countryName}
                 </button>
               ))}
               <Proof />
@@ -113,7 +121,7 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
             <div className="corpus" role="status">
               {india ? "India Code · Dated past versions still to be rebuilt" :
                 catalog ? <>
-                  <strong>{catalog.articles.length} {tab === "fr" ? "articles" : "sections"} · {catalog.versions.toLocaleString("en-US")} dated versions</strong>
+                  <strong>{catalog.articles.length} {tab === "us" ? "sections" : tab === "au" ? "provisions" : "articles"} · {catalog.versions.toLocaleString("en-US")} dated versions{catalog.from && ` since ${catalog.from.slice(0, 4)}`}</strong>
                   <br /><a href={catalog.source.url} target="_blank" rel="noopener noreferrer">{catalog.source.publisher} ↗</a>
                   <details><summary>Licence</summary>{catalog.source.licence}</details>
                 </> : failed ? "The catalog could not be loaded." : "Loading the catalog…"}
@@ -145,7 +153,7 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
           </section>}
         <footer>
           <span>{india ? "India · In review" : catalog?.law}</span>
-          <span className="aiFoot" lang={tab === "fr" ? "fr" : "en"}>{tab === "fr"
+          <span className="aiFoot" lang={french ? "fr" : "en"}>{french
             ? "Réponses générées par IA (SubQ Savant), contrôlées sur le texte source. Pas un conseil juridique ou fiscal."
             : "AI-generated answers (SubQ Savant), checked against the source text. Not legal or tax advice."}</span>
           <a href="#">All countries ↑</a>
@@ -155,9 +163,9 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
   );
 }
 
-// The page follows the URL hash: none is the globe, #fr / #us / #in a country (links can point straight at one),
+// The page follows the URL hash: none is the globe, #fr, #us, #nl… a country (links can point straight at one),
 // #us/audit the US page at its audit, #us?q=…&d=… (or #fr?…) a question link.
-const HASH = /^#(fr|us|in)(\/audit|\?.*)?$/;
+const HASH = /^#(fr|us|nl|ch|au|in)(\/audit|\?.*)?$/;
 const subscribe = (onChange: () => void) => {
   window.addEventListener("hashchange", onChange);
   return () => window.removeEventListener("hashchange", onChange);

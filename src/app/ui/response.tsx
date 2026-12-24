@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Facts } from "@/lib/present/facts";
 import type { ChangesResult } from "@/lib/asof/changes";
+import { langOf, placeOf } from "@/lib/countries";
 import type { Country } from "./answer-parts.types";
 import { GeneratedAnswer, bracketSentence, bracketVerdict, fmtDate } from "./generated-answer";
 import { Caution } from "./answer-parts";
@@ -67,7 +68,7 @@ function Feedback({ country, article, version }: { country: Country; article?: s
 
 /** A link that opens this question again: straight to the answer if it is recorded, else to a filled form. */
 function CopyLink({ country, question, date }: { country: Country; question: string; date: string }) {
-  const fr = country === "fr";
+  const fr = langOf(country) === "fr";
   const [copied, setCopied] = useState<"yes" | "no">();
   const url = `${location.origin}${location.pathname}#${country}?${new URLSearchParams({ q: question, d: date })}`;
   return (
@@ -97,7 +98,7 @@ export function ResponseCard({ state, country, onAsk, onDate, back }: {
   onDate: (date: string) => void;
   back: () => void;
 }) {
-  const fr = country === "fr";
+  const fr = langOf(country) === "fr";
   const button = <button className="back" lang="en" onClick={back}>← Ask another question</button>;
   if (state.phase === "error") {
     return <div className="answer arrive"><Caution text={state.message} />{button}</div>;
@@ -112,7 +113,7 @@ export function ResponseCard({ state, country, onAsk, onDate, back }: {
     <div className="answer arrive">
       <div className="headrow">
         <span className="topic">
-          {section && (fr ? `Article ${section.num} du ${section.code}` : `${section.code} § ${section.num}`)}
+          {section && placeOf(country, section.num, section.code)}
         </span>
         {state.source === "recorded" && <span className="recorded">
           {fr ? "Lecture enregistrée" : "Recorded reading"}

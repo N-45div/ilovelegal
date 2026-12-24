@@ -1,7 +1,7 @@
 "use client";
 
 // Home page: a full-page globe. Drag to spin it, click a country to fly there along the great circle; on
-// landing, its capital's skyline rises with a way into that country's law (France and the US are live).
+// landing, its capital's skyline rises with a way into that country's law.
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent } from "react";
 import { CAPITALS, citySkyline, type Shape } from "./globe-sky";
@@ -19,9 +19,12 @@ const NAVY = "#12304A", GOLD = "#FFB020";
 const COUNTRIES: Record<string, { tab: Tab; status: "live" | "review"; short: string; corpus: string }> = {
   France: { tab: "fr", status: "live", short: "French", corpus: "Tax code (CGI) · 33 articles, 1,051 dated versions since 1950" },
   "United States of America": { tab: "us", status: "live", short: "US", corpus: "Internal Revenue Code · 29 sections, annual editions 1994–2024" },
+  Netherlands: { tab: "nl", status: "live", short: "Dutch", corpus: "Income, corporate and VAT law · 15 articles, 273 dated versions since 2002" },
+  Switzerland: { tab: "ch", status: "live", short: "Swiss", corpus: "Federal income tax and VAT acts (in French) · 14 articles, dated versions since 2021" },
+  Australia: { tab: "au", status: "live", short: "Australian", corpus: "Income tax rates, Medicare levy rate and super · dated versions since July 2018" },
   India: { tab: "in", status: "review", short: "Indian", corpus: "Income-tax Act · contributed corpus in review" },
 };
-const QUICK: [string, string][] = [["France", "France"], ["United States of America", "United States"], ["India", "India"]];
+const QUICK: [string, string][] = [["France", "France"], ["United States of America", "United States"], ["Netherlands", "Netherlands"], ["Switzerland", "Switzerland"], ["Australia", "Australia"], ["India", "India"]];
 
 const rad = Math.PI / 180;
 const vec = (lon: number, lat: number): Vec => [Math.cos(lat * rad) * Math.cos(lon * rad), Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad)];

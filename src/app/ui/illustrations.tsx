@@ -150,6 +150,26 @@ export function Scene({ country }: { country: Country }) {
           <path d="M12 78Q49 119 80 91Q174 156 260 79M42 60Q65 87 91 70Q174 117 260 54M154 70Q210 96 260 48" strokeWidth="2" />
         </g>
       </>}
+      {country === "nl" && <g stroke="#12304A" strokeWidth="3">
+        <path d="M106 180L118 96H156L168 180Z" fill="#FFF9E8" />
+        <path d="M116 96Q137 66 158 96Z" fill="#FF977E" />
+        <path d="M128 180V152H146V180ZM129 116H145V132H129Z" fill="#729BDB" />
+        <g strokeWidth="4" stroke="var(--deep)"><path d="M137 88L78 34M137 88L196 34M137 88L82 146M137 88L192 146" /></g>
+        <path d="M78 34L90 26L134 74L126 80ZM196 34L204 46L156 90L148 82ZM192 146L180 154L142 104L150 98ZM82 146L74 134L118 88L126 96Z" fill="#FFCF65" strokeWidth="2.5" />
+      </g>}
+      {country === "ch" && <g stroke="#12304A" strokeWidth="3">
+        <path d="M22 178L104 58L136 104L170 40L246 178Z" fill="#8FA9C8" />
+        <path d="M104 58L82 90L98 86L108 98L122 84ZM170 40L142 93L160 86L176 100L190 77Z" fill="white" />
+        <path d="M92 180V146L126 122L160 146V180Z" fill="#C98B5B" />
+        <path d="M82 152L126 118L170 152" fill="none" stroke="var(--deep)" strokeWidth="6" />
+        <path d="M118 180V158H134V180Z" fill="#FFCF65" />
+      </g>}
+      {country === "au" && <g stroke="#12304A" strokeWidth="3">
+        <path d="M62 174Q64 112 118 92Q110 140 122 174Z" fill="#FFF9E8" />
+        <path d="M104 174Q108 92 172 66Q158 130 174 174Z" fill="#FFF9E8" />
+        <path d="M158 174Q164 118 220 104Q206 142 214 174Z" fill="#FFF9E8" />
+        <path d="M46 172H232V188H46Z" fill="#FA886D" />
+      </g>}
       {country === "us" && <>
         <g stroke="#12304A" strokeWidth="3">
           <path d="M75 178V115L143 70L206 115V178Z" fill="#FFF9E8" />

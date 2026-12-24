@@ -88,5 +88,321 @@
    }
   ],
   "uncovered": []
+ },
+ {
+  "country": "nl",
+  "article": {
+   "cid": "nl-BWBR0002672-22",
+   "num": "22",
+   "code": "Wet Vpb 1969"
+  },
+  "start": {
+   "label": "V0269",
+   "date": "2022-06-01"
+  },
+  "end": {
+   "label": "V0270",
+   "date": "2023-06-01"
+  },
+  "versionsInRange": [
+   "V0269",
+   "V0270"
+  ],
+  "raw": "CHANGE\nFROM: V0269\nTO: V0270\nBEFORE: \"– | € 395 000 | – | 15%\"\nAFTER: \"– | € 200.000 | – | 19%\"\nSUMMARY: The first bracket's upper threshold was lowered from €395,000 to €200,000 and its rate was raised from 15% to 19%.\n\nCHANGE\nFROM: V0269\nTO: V0270\nBEFORE: \"€ 395 000 | – | € 59 250 | 25,8%\"\nAFTER: \"€ 200.000 | – | € 38.000 | 25,8%\"\nSUMMARY: The second bracket now starts at €200,000 and its fixed amount was reduced from €59,250 to €38,000, while the top rate remained 25.8%.",
+  "seconds": 13.702,
+  "usage": {
+   "promptTokens": 112556,
+   "cachedTokens": 49024,
+   "completionTokens": 2108
+  },
+  "changes": [
+   {
+    "from": "V0269",
+    "to": "V0270",
+    "before": "– | € 395 000 | – | 15%",
+    "after": "– | € 200.000 | – | 19%",
+    "summary": "The first bracket's upper threshold was lowered from €395,000 to €200,000 and its rate was raised from 15% to 19%.",
+    "effective": "2023-01-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0269",
+    "to": "V0270",
+    "before": "€ 395 000 | – | € 59 250 | 25,8%",
+    "after": "€ 200.000 | – | € 38.000 | 25,8%",
+    "summary": "The second bracket now starts at €200,000 and its fixed amount was reduced from €59,250 to €38,000, while the top rate remained 25.8%.",
+    "effective": "2023-01-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   }
+  ],
+  "uncovered": []
+ },
+ {
+  "country": "ch",
+  "article": {
+   "cid": "ch-2009_615-25",
+   "num": "25",
+   "code": "LTVA"
+  },
+  "start": {
+   "label": "V0037",
+   "date": "2023-06-01"
+  },
+  "end": {
+   "label": "V0038",
+   "date": "2024-06-01"
+  },
+  "versionsInRange": [
+   "V0037",
+   "V0038"
+  ],
+  "raw": "CHANGEMENT\nDE: V0037\nÀ: V0038\nAVANT: «Le taux de l’impôt est de 7,7 % (taux normal); les al. 2 et 3 sont réservés.»\nAPRÈS: «Le taux de l’impôt est de 8,1 % (taux normal); les al. 2 et 3 sont réservés.»\nRÉSUMÉ: Le taux normal de la TVA passe de 7,7 % à 8,1 %.\n\nCHANGEMENT\nDE: V0037\nÀ: V0038\nAVANT: «Le taux réduit de 2,5 % est appliqué:»\nAPRÈS: «Le taux réduit de 2,6 % est appliqué:»\nRÉSUMÉ: Le taux réduit de la TVA passe de 2,5 % à 2,6 %.\n\nCHANGEMENT\nDE: V0037\nÀ: V0038\nAVANT: «Le taux de l’impôt grevant les prestations du secteur de l’hébergement (taux spécial) est fixé à 3,7 %.»\nAPRÈS: «Le taux de l’impôt grevant les prestations du secteur de l’hébergement (taux spécial) est fixé à 3,8 %.»\nRÉSUMÉ: Le taux spécial de l’hébergement passe de 3,7 % à 3,8 %.",
+  "seconds": 5.017,
+  "usage": {
+   "promptTokens": 31649,
+   "cachedTokens": 0,
+   "completionTokens": 1161
+  },
+  "changes": [
+   {
+    "from": "V0037",
+    "to": "V0038",
+    "before": "Le taux de l’impôt est de 7,7 % (taux normal); les al. 2 et 3 sont réservés.",
+    "after": "Le taux de l’impôt est de 8,1 % (taux normal); les al. 2 et 3 sont réservés.",
+    "summary": "Le taux normal de la TVA passe de 7,7 % à 8,1 %.",
+    "effective": "2024-01-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0037",
+    "to": "V0038",
+    "before": "Le taux réduit de 2,5 % est appliqué:",
+    "after": "Le taux réduit de 2,6 % est appliqué:",
+    "summary": "Le taux réduit de la TVA passe de 2,5 % à 2,6 %.",
+    "effective": "2024-01-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0037",
+    "to": "V0038",
+    "before": "Le taux de l’impôt grevant les prestations du secteur de l’hébergement (taux spécial) est fixé à 3,7 %.",
+    "after": "Le taux de l’impôt grevant les prestations du secteur de l’hébergement (taux spécial) est fixé à 3,8 %.",
+    "summary": "Le taux spécial de l’hébergement passe de 3,7 % à 3,8 %.",
+    "effective": "2024-01-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   }
+  ],
+  "uncovered": []
+ },
+ {
+  "country": "au",
+  "article": {
+   "cid": "au-C2004A03348-23",
+   "num": "23",
+   "code": "Income Tax Rates Act 1986"
+  },
+  "start": {
+   "label": "V0008",
+   "date": "2020-06-01"
+  },
+  "end": {
+   "label": "V0010",
+   "date": "2021-08-01"
+  },
+  "versionsInRange": [
+   "V0008",
+   "V0009",
+   "V0010"
+  ],
+  "raw": "CHANGE\nFROM: V0008\nTO: V0009\nBEFORE: \"The rate of tax in respect of the taxable income of a company is: (a) if the company is a base rate entity for a year of income—27.5%; or (b) otherwise—30%; if subsections (3) to (5) and section 23A do not apply to the company.\"\nAFTER: \"The rate of tax in respect of the taxable income of a company is: (a) if the company is a base rate entity for a year of income—26%; or (b) otherwise—30%; if subsections (3) to (5) and section 23A do not apply to the company.\"\nSUMMARY: The base rate entity company tax rate was reduced from 27.5% to 26%.\nCHANGE\nFROM: V0008\nTO: V0009\nBEFORE: \"The rates of tax in respect of the taxable income of a company (other than a life insurance company) that is an RSA provider are: (a) in respect of the RSA component—15%; and (b) in respect of the standard component: (i) if the company is a base rate entity for a year of income—27.5%; or (ii) otherwise—30%.\"\nAFTER: \"The rates of tax in respect of the taxable income of a company (other than a life insurance company) that is an RSA provider are: (a) in respect of the RSA component—15%; and (b) in respect of the standard component: (i) if the company is a base rate entity for a year of income—26%; or (ii) otherwise—30%.\"\nSUMMARY: The base rate entity rate for an RSA provider’s standard component was reduced from 27.5% to 26%.\nCHANGE\nFROM: V0008\nTO: V0009\nBEFORE: \"The rates of tax in respect of the taxable income of a company that becomes a PDF during a year of income and is still a PDF at the end of the year of income are: (a) in respect of the SME income component—15%; and (b) in respect of the unregulated investment component—25%; and (c) in respect of so much of the taxable income as exceeds the PDF component: (i) if the company is a base rate entity for a year of income—27.5%; or (ii) otherwise—30%.\"\nAFTER: \"The rates of tax in respect of the taxable income of a company that becomes a PDF during a year of income and is still a PDF at the end of the year of income are: (a) in respect of the SME income component—15%; and (b) in respect of the unregulated investment component—25%; and (c) in respect of so much of the taxable income as exceeds the PDF component: (i) if the company is a base rate entity for a year of income—26%; or (ii) otherwise—30%.\"\nSUMMARY: The base rate entity rate on the PDF excess component was reduced from 27.5% to 26%.\nCHANGE\nFROM: V0008\nTO: V0009\nBEFORE: \"The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than 55% of the amount (if any) by which the taxable income of the company exceeds $416, if: (a) the company is a non-profit company; and (b) the taxable income is not greater than: (i) if the company is a base rate entity for a year of income—$832; or (ii) otherwise—$915.\"\nAFTER: \"The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than 55% of the amount (if any) by which the taxable income of the company exceeds $416, if: (a) the company is a non-profit company; and (b) the taxable income is not greater than: (i) if the company is a base rate entity for a year of income—$788; or (ii) otherwise—$915.\"\nSUMMARY: The taxable income threshold for the non-profit company tax cap for a base rate entity was reduced from $832 to $788.\nCHANGE\nFROM: V0008\nTO: V0009\nBEFORE: \"The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than: (a) if the company is a base rate entity for a year of income—41.25%; or (b) otherwise—45%; of the amount by which the taxable income of the company exceeds $49,999, if the company is a recognised medium credit union in relation to the year of income.\"\nAFTER: \"The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than: (a) if the company is a base rate entity for a year of income—39%; or (b) otherwise—45%; of the amount by which the taxable income of the company exceeds $49,999, if the company is a recognised medium credit union in relation to the year of income.\"\nSUMMARY: The cap rate for a recognised medium credit union that is a base rate entity was reduced from 41.25% to 39%.\nCHANGE\nFROM: V0009\nTO: V0010\nBEFORE: \"The rate of tax in respect of the taxable income of a company is: (a) if the company is a base rate entity for a year of income—26%; or (b) otherwise—30%; if subsections (3) to (5) and section 23A do not apply to the company.\"\nAFTER: \"The rate of tax in respect of the taxable income of a company is: (a) if the company is a base rate entity for a year of income—25%; or (b) otherwise—30%; if subsections (3) to (5) and section 23A do not apply to the company.\"\nSUMMARY: The base rate entity company tax rate was reduced from 26% to 25%.\nCHANGE\nFROM: V0009\nTO: V0010\nBEFORE: \"The rates of tax in respect of the taxable income of a company (other than a life insurance company) that is an RSA provider are: (a) in respect of the RSA component—15%; and (b) in respect of the standard component: (i) if the company is a base rate entity for a year of income—26%; or (ii) otherwise—30%.\"\nAFTER: \"The rates of tax in respect of the taxable income of a company (other than a life insurance company) that is an RSA provider are: (a) in respect of the RSA component—15%; and (b) in respect of the standard component: (i) if the company is a base rate entity for a year of income—25%; or (ii) otherwise—30%.\"\nSUMMARY: The base rate entity rate for an RSA provider’s standard component was reduced from 26% to 25%.\nCHANGE\nFROM: V0009\nTO: V0010\nBEFORE: \"The rates of tax in respect of the taxable income of a company that becomes a PDF during a year of income and is still a PDF at the end of the year of income are: (a) in respect of the SME income component—15%; and (b) in respect of the unregulated investment component—25%; and (c) in respect of so much of the taxable income as exceeds the PDF component: (i) if the company is a base rate entity for a year of income—26%; or (ii) otherwise—30%.\"\nAFTER: \"The rates of tax in respect of the taxable income of a company that becomes a PDF during a year of income and is still a PDF at the end of the year of income are: (a) in respect of the SME income component—15%; and (b) in respect of the unregulated investment component—25%; and (c) in respect of so much of the taxable income as exceeds the PDF component: (i) if the company is a base rate entity for a year of income—25%; or (ii) otherwise—30%.\"\nSUMMARY: The base rate entity rate on the PDF excess component was reduced from 26% to 25%.\nCHANGE\nFROM: V0009\nTO: V0010\nBEFORE: \"The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than 55% of the amount (if any) by which the taxable income of the company exceeds $416, if: (a) the company is a non-profit company; and (b) the taxable income is not greater than: (i) if the company is a base rate entity for a year of income—$788; or (ii) otherwise—$915.\"\nAFTER: \"The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than 55% of the amount (if any) by which the taxable income of the company exceeds $416, if: (a) the company is a non-profit company; and (b) the taxable income is not greater than: (i) if the company is a base rate entity for a year of income—$762; or (ii) otherwise—$915.\"\nSUMMARY: The taxable income threshold for the non-profit company tax cap for a base rate entity was reduced from $788 to $762.\nCHANGE\nFROM: V0009\nTO: V0010\nBEFORE: \"The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than: (a) if the company is a base rate entity for a year of income—39%; or (b) otherwise—45%; of the amount by which the taxable income of the company exceeds $49,999, if the company is a recognised medium credit union in relation to the year of income.\"\nAFTER: \"The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than: (a) if the company is a base rate entity for a year of income—37.5%; or (b) otherwise—45%; of the amount by which the taxable income of the company exceeds $49,999, if the company is a recognised medium credit union in relation to the year of income.\"\nSUMMARY: The cap rate for a recognised medium credit union that is a base rate entity was reduced from 39% to 37.5%.",
+  "seconds": 31.99,
+  "usage": {
+   "promptTokens": 41577,
+   "cachedTokens": 0,
+   "completionTokens": 7789
+  },
+  "changes": [
+   {
+    "from": "V0008",
+    "to": "V0009",
+    "before": "The rate of tax in respect of the taxable income of a company is: (a) if the company is a base rate entity for a year of income—27.5%; or (b) otherwise—30%; if subsections (3) to (5) and section 23A do not apply to the company.",
+    "after": "The rate of tax in respect of the taxable income of a company is: (a) if the company is a base rate entity for a year of income—26%; or (b) otherwise—30%; if subsections (3) to (5) and section 23A do not apply to the company.",
+    "summary": "The base rate entity company tax rate was reduced from 27.5% to 26%.",
+    "effective": "2020-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0008",
+    "to": "V0009",
+    "before": "The rates of tax in respect of the taxable income of a company (other than a life insurance company) that is an RSA provider are: (a) in respect of the RSA component—15%; and (b) in respect of the standard component: (i) if the company is a base rate entity for a year of income—27.5%; or (ii) otherwise—30%.",
+    "after": "The rates of tax in respect of the taxable income of a company (other than a life insurance company) that is an RSA provider are: (a) in respect of the RSA component—15%; and (b) in respect of the standard component: (i) if the company is a base rate entity for a year of income—26%; or (ii) otherwise—30%.",
+    "summary": "The base rate entity rate for an RSA provider’s standard component was reduced from 27.5% to 26%.",
+    "effective": "2020-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0008",
+    "to": "V0009",
+    "before": "The rates of tax in respect of the taxable income of a company that becomes a PDF during a year of income and is still a PDF at the end of the year of income are: (a) in respect of the SME income component—15%; and (b) in respect of the unregulated investment component—25%; and (c) in respect of so much of the taxable income as exceeds the PDF component: (i) if the company is a base rate entity for a year of income—27.5%; or (ii) otherwise—30%.",
+    "after": "The rates of tax in respect of the taxable income of a company that becomes a PDF during a year of income and is still a PDF at the end of the year of income are: (a) in respect of the SME income component—15%; and (b) in respect of the unregulated investment component—25%; and (c) in respect of so much of the taxable income as exceeds the PDF component: (i) if the company is a base rate entity for a year of income—26%; or (ii) otherwise—30%.",
+    "summary": "The base rate entity rate on the PDF excess component was reduced from 27.5% to 26%.",
+    "effective": "2020-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0008",
+    "to": "V0009",
+    "before": "The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than 55% of the amount (if any) by which the taxable income of the company exceeds $416, if: (a) the company is a non-profit company; and (b) the taxable income is not greater than: (i) if the company is a base rate entity for a year of income—$832; or (ii) otherwise—$915.",
+    "after": "The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than 55% of the amount (if any) by which the taxable income of the company exceeds $416, if: (a) the company is a non-profit company; and (b) the taxable income is not greater than: (i) if the company is a base rate entity for a year of income—$788; or (ii) otherwise—$915.",
+    "summary": "The taxable income threshold for the non-profit company tax cap for a base rate entity was reduced from $832 to $788.",
+    "effective": "2020-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0008",
+    "to": "V0009",
+    "before": "The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than: (a) if the company is a base rate entity for a year of income—41.25%; or (b) otherwise—45%; of the amount by which the taxable income of the company exceeds $49,999, if the company is a recognised medium credit union in relation to the year of income.",
+    "after": "The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than: (a) if the company is a base rate entity for a year of income—39%; or (b) otherwise—45%; of the amount by which the taxable income of the company exceeds $49,999, if the company is a recognised medium credit union in relation to the year of income.",
+    "summary": "The cap rate for a recognised medium credit union that is a base rate entity was reduced from 41.25% to 39%.",
+    "effective": "2020-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0009",
+    "to": "V0010",
+    "before": "The rate of tax in respect of the taxable income of a company is: (a) if the company is a base rate entity for a year of income—26%; or (b) otherwise—30%; if subsections (3) to (5) and section 23A do not apply to the company.",
+    "after": "The rate of tax in respect of the taxable income of a company is: (a) if the company is a base rate entity for a year of income—25%; or (b) otherwise—30%; if subsections (3) to (5) and section 23A do not apply to the company.",
+    "summary": "The base rate entity company tax rate was reduced from 26% to 25%.",
+    "effective": "2021-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0009",
+    "to": "V0010",
+    "before": "The rates of tax in respect of the taxable income of a company (other than a life insurance company) that is an RSA provider are: (a) in respect of the RSA component—15%; and (b) in respect of the standard component: (i) if the company is a base rate entity for a year of income—26%; or (ii) otherwise—30%.",
+    "after": "The rates of tax in respect of the taxable income of a company (other than a life insurance company) that is an RSA provider are: (a) in respect of the RSA component—15%; and (b) in respect of the standard component: (i) if the company is a base rate entity for a year of income—25%; or (ii) otherwise—30%.",
+    "summary": "The base rate entity rate for an RSA provider’s standard component was reduced from 26% to 25%.",
+    "effective": "2021-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0009",
+    "to": "V0010",
+    "before": "The rates of tax in respect of the taxable income of a company that becomes a PDF during a year of income and is still a PDF at the end of the year of income are: (a) in respect of the SME income component—15%; and (b) in respect of the unregulated investment component—25%; and (c) in respect of so much of the taxable income as exceeds the PDF component: (i) if the company is a base rate entity for a year of income—26%; or (ii) otherwise—30%.",
+    "after": "The rates of tax in respect of the taxable income of a company that becomes a PDF during a year of income and is still a PDF at the end of the year of income are: (a) in respect of the SME income component—15%; and (b) in respect of the unregulated investment component—25%; and (c) in respect of so much of the taxable income as exceeds the PDF component: (i) if the company is a base rate entity for a year of income—25%; or (ii) otherwise—30%.",
+    "summary": "The base rate entity rate on the PDF excess component was reduced from 26% to 25%.",
+    "effective": "2021-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0009",
+    "to": "V0010",
+    "before": "The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than 55% of the amount (if any) by which the taxable income of the company exceeds $416, if: (a) the company is a non-profit company; and (b) the taxable income is not greater than: (i) if the company is a base rate entity for a year of income—$788; or (ii) otherwise—$915.",
+    "after": "The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than 55% of the amount (if any) by which the taxable income of the company exceeds $416, if: (a) the company is a non-profit company; and (b) the taxable income is not greater than: (i) if the company is a base rate entity for a year of income—$762; or (ii) otherwise—$915.",
+    "summary": "The taxable income threshold for the non-profit company tax cap for a base rate entity was reduced from $788 to $762.",
+    "effective": "2021-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   },
+   {
+    "from": "V0009",
+    "to": "V0010",
+    "before": "The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than: (a) if the company is a base rate entity for a year of income—39%; or (b) otherwise—45%; of the amount by which the taxable income of the company exceeds $49,999, if the company is a recognised medium credit union in relation to the year of income.",
+    "after": "The amount of tax payable by a company (before applying any rebate, credit or other tax offset (within the meaning of the Income Tax Assessment Act 1997)) must not be greater than: (a) if the company is a base rate entity for a year of income—37.5%; or (b) otherwise—45%; of the amount by which the taxable income of the company exceeds $49,999, if the company is a recognised medium credit union in relation to the year of income.",
+    "summary": "The cap rate for a recognised medium credit union that is a base rate entity was reduced from 39% to 37.5%.",
+    "effective": "2021-07-01",
+    "checks": {
+     "labelsInRange": true,
+     "beforeQuoted": true,
+     "afterQuoted": true,
+     "textChanged": true
+    },
+    "confirmed": true
+   }
+  ],
+  "uncovered": []
  }
 ]

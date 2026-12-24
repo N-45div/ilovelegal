@@ -16,6 +16,21 @@ export const THEMES = {
     sky: ['#A6D2F6', '#D9EDFC', '#F5FAFE'], accent: '#1D3A6B', bands: ['#1D3A6B', '#FFFFFF', '#C8102E'], foot: '#1D3A6B',
     back: '#C4DAEE', blds: ['#2A4A7F', '#1D3A6B', '#3B5B91', '#7A8FAF'], roof: '#1D3A6B', win: '#FFE08A', ground: '#8CC47A', lm: 'capitol'
   },
+  nl: {
+    city: 'Amsterdam', countryName: 'Netherlands', badge: 'Official source', badgeBg: '#E4F0E8', badgeFg: '#176344',
+    sky: ['#BFE0F2', '#E4F2FA', '#FFF6EA'], accent: '#1E4785', bands: ['#AE1C28', '#FFFFFF', '#21468B'], foot: '#17375F',
+    back: '#CFE2EE', blds: ['#8C4A3A', '#A65E46', '#5B4038', '#C08457'], roof: '#4B332D', win: '#FFE9A8', ground: '#8CC47A', lm: 'canal'
+  },
+  ch: {
+    city: 'Bern', countryName: 'Switzerland', badge: 'Official source', badgeBg: '#E4F0E8', badgeFg: '#176344',
+    sky: ['#A9D4F2', '#DDEFFB', '#FDF3F0'], accent: '#A3262A', bands: ['#D52B1E', '#FFFFFF', '#D52B1E'], foot: '#6E1B1F',
+    back: '#CBD9E6', blds: ['#8F9A8B', '#A9A58F', '#7C8579', '#BBAF94'], roof: '#A3503A', win: '#FFE9A8', ground: '#86BF76', lm: 'alps'
+  },
+  au: {
+    city: 'Canberra', countryName: 'Australia', badge: 'Official source', badgeBg: '#E4F0E8', badgeFg: '#176344',
+    sky: ['#9FD3F0', '#DDF0F7', '#FFF1DC'], accent: '#0B5D4B', bands: ['#012169', '#FFFFFF', '#E4002B'], foot: '#0A463A',
+    back: '#CFE0D8', blds: ['#5C7F78', '#7A9A8C', '#4A6B66', '#B7A27C'], roof: '#3D5B56', win: '#FFE9A8', ground: '#B9C46A', lm: 'parliament'
+  },
   in: {
     city: 'New Delhi', countryName: 'India', badge: 'In review', badgeBg: '#EDE6FF', badgeFg: '#3B2A7A',
     sky: ['#FFD2A1', '#FFE7CC', '#FFF7EC'], accent: '#C25A00', bands: ['#FF9933', '#FFFFFF', '#138808'], foot: '#7A3A00',
@@ -35,6 +50,25 @@ const LANDMARKS = {
     out.push(S(w, t.accent), S('M878 250L882 74L888 62L894 74L898 250Z', IVORY, t.accent, 2));
     return [[590, 910], out];
   },
+  canal: (): Landmark => {
+    const out = [], fills = ['#8C4A3A', '#D8B48A', '#4F6B7A', '#A65E46', '#5B4038'];
+    let win = '';
+    fills.forEach((f, i) => {
+      const x = 610 + i * 44, top = 112 + (i % 2) * 16;
+      out.push(S(`M${x} 250V${top}H${x + 6}V${top - 14}H${x + 13}V${top - 28}H${x + 29}V${top - 14}H${x + 36}V${top}H${x + 42}V250Z`, f, '#FFF7E8', 2));
+      for (let y = top + 12; y < 226; y += 26) win += rp(x + 8, y, 9, 15) + rp(x + 25, y, 9, 15);
+    });
+    out.push(S(win, '#FFF1C4'));
+    return [[600, 840], out];
+  },
+  alps: (): Landmark => [[560, 880], [
+    S('M540 250L650 92L700 158L748 48L900 250Z', '#8FA9C8', '#5F7D9E', 2),
+    S('M650 92L622 132L642 126L655 142L672 122ZM748 48L716 119L738 108L754 128L779 92Z', '#FFFFFF'),
+    S('M690 250V150H730V250Z', '#C9BFA5', '#6E1B1F', 2), S('M684 150L710 92L736 150Z', '#A3503A', '#6E1B1F', 2), S('M700 176a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z', '#FFE08A', '#6E1B1F', 2)]],
+  parliament: (): Landmark => [[560, 880], [
+    S('M556 250Q720 150 884 250Z', '#9DB860'), S(rp(612, 206, 216, 44), IVORY, '#0A463A', 2),
+    S([624, 648, 672, 696, 734, 758, 782, 806].map(x => rp(x, 216, 10, 34)).join(''), '#7FA79B'),
+    S('M668 206L714 84H726L772 206H762L723 98H717L678 206Z', '#B9C4C8', '#5D6B70', 1.5), S(rp(718.5, 30, 3, 56), '#5D6B70'), S(rp(721, 32, 40, 22), '#012169')]],
   gate: (): Landmark => [[660, 780], [
     S('M682 250L682 124L758 124L758 250L738 250L738 180A18 18 0 0 0 702 180L702 250Z', '#D29A66', '#7A3A00', 2),
     S(rp(676, 110, 88, 14), '#D29A66', '#7A3A00', 2), S(rp(698, 96, 44, 14), '#D29A66', '#7A3A00', 2), S('M704 96A16 10 0 0 1 736 96Z', '#D29A66', '#7A3A00', 2)]],
@@ -129,6 +163,30 @@ const tours = {
     ['San Antonio', 'M16 66V43H31Q32 31 48 31Q64 31 65 43H75V66ZM86 66V27L76 24V15H87V4H91V15H102V24L92 27V66Z'],
     ['San Diego', 'M8 66V55H19V39H25V53H46V12H49V53H82L94 43L104 45L89 66ZM41 46H19L41 18ZM54 44V13L78 44Z'],
     ['Dallas', 'M15 66V38H38V66ZM44 66V13H61V66ZM82 66V36A13 13 0 1 1 88 36V66Z']
+  ],
+  nl: [
+    ['Amsterdam', 'M12 66V32H17V24H22V16H32V24H37V32H42V66ZM45 66V26L57 12L69 26V66ZM72 66V34H77V26H82V18H92V26H97V34H102V66Z'],
+    ['Rotterdam', 'M6 66V58H44L78 8H84L74 58H110V66ZM50 58H68L77 18Z'],
+    ['Utrecht', 'M42 66V36H46V20H50V10L58 2L66 10V20H70V36H74V66Z'],
+    ['The Hague', 'M14 66V38H34V24L40 12L46 24V38H70V24L76 12L82 24V38H102V66Z'],
+    ['Kinderdijk', 'M46 66L51 32H65L70 66ZM50 30Q58 16 66 30ZM57 30L30 6L34 3L59 27L84 3L88 6L61 31L86 56L82 59L58 34L34 59L30 56Z'],
+    ['Groningen', 'M46 66V30H50V18H53V10L58 2L63 10V18H66V30H70V66ZM8 66V48H40V66ZM76 66V44H108V66Z']
+  ],
+  ch: [
+    ['Berne', 'M10 66V44H40V26L46 14V4H50V14L56 26V44H106V66Z'],
+    ['Zurich', 'M18 66V44H34V22Q41 8 48 22V44H62V22Q69 8 76 22V44H98V66Z'],
+    ['Genève', 'M8 66V54H40V66ZM52 66Q50 24 58 4Q74 12 76 34Q64 20 60 66ZM78 66V48H108V66Z'],
+    ['Lausanne', 'M14 66V44H28V26L36 10L44 26V38H70V30L77 16L84 30V44H102V66Z'],
+    ['Lucerne', 'M6 66V50L26 40H50V24L61 10L72 24V40H92L110 50V66H98V58H88V66H40V58H28V66Z'],
+    ['Zermatt', 'M4 66L34 44L62 4L70 22L82 40L112 66Z']
+  ],
+  au: [
+    ['Canberra', 'M10 66Q58 34 106 66ZM36 50L55 18H57V4H59V18H61L80 50H76L59 22H57L40 50Z'],
+    ['Sydney', 'M10 66V58H20Q22 36 42 28Q40 46 44 58H46Q48 26 72 14Q68 40 74 58H76Q78 42 94 36Q90 48 94 58H106V66Z'],
+    ['Melbourne', 'M12 66V36H28V66ZM34 66V12H50V66ZM56 66V26L64 14L72 26V66ZM78 66V40H102V66Z'],
+    ['Brisbane', 'M6 66V56L30 28L54 56L62 56L86 28L110 56V66ZM28 56V34L12 56ZM34 56V36L48 56ZM84 56V36L68 56ZM90 56V34L104 56Z'],
+    ['Perth', 'M14 66V34H30V66ZM36 66V8H52V66ZM58 66V20H72V66ZM78 66V38L98 28V66Z'],
+    ['Hobart', 'M4 66Q30 26 58 24Q90 26 112 66Z']
   ]
 };
 function stopAt(tab: Country, i: number) {

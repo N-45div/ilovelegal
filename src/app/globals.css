@@ -111,7 +111,6 @@ footer a { color: white; }
 .review ol { margin-top: 12px; padding-left: 18px; }
 .loading { text-align: center; }
 @media (max-width:1040px) {
-  nav button span { display: none; }
   .heroText { padding-top: 10px; }
   .heroText>div:first-child { flex: 1 1 360px; }
   .corpus { flex: 1 1 275px; max-width: 400px; }
@@ -761,6 +760,15 @@ button, select, input, textarea { font: inherit; }
 .globeLegend span { display: inline-flex; align-items: center; gap: 6px; }
 .globeLegend i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #12304A; }
 .globeLegend .hint { color: #5B7A92; }
+/* Six countries: below this the buttons take their own row under the logo, one line that scrolls sideways. */
+@media (max-width: 1200px) {
+  .globePage .globeHead { flex-wrap: wrap; }
+  .globePage .globeHead nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .globePage .globeHead nav button { flex: none; }
+  .globeIntro { top: 156px; }
+  .globeLegend { top: 26px; }
+  .globeLegend .hint { display: none; }
+}
 .flying { position: absolute; left: 50%; top: 104px; transform: translateX(-50%); background: #12304A; color: #FFFFFF; border-radius: 999px; padding: 10px 20px; font: 600 18px var(--font-display), system-ui, sans-serif; display: flex; align-items: center; gap: 12px; z-index: 2; white-space: nowrap; }
 .flying > span { width: 120px; height: 8px; border-radius: 4px; background: #FFFFFF40; overflow: hidden; }
 .flying > span > span { display: block; height: 100%; background: #FFB020; }

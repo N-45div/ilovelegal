@@ -2,7 +2,8 @@
 // generated-answer.tsx places them where Savant's OpenUI Lang layout says, with props filled from checked facts.
 import type { Facts } from "@/lib/present/facts";
 
-export type Country = "fr" | "us";
+export type { Iso as Country } from "@/lib/countries";
+import type { Iso as Country } from "@/lib/countries";
 
 export type LeadProps = { text: string };
 
