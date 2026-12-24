@@ -14,8 +14,9 @@
 //             says so; the answer stays flagged.
 // Measured on FiscalQA Pro's dated questions and our held-out sets (France): see eval/README.md.
 import { chat, type ChatResult } from "./savant";
-import { bracketOn, corpus, header, citesArticle, inForceOn, inForceVersionOf, numbersIn, showEnd, staleOn, type Iso } from "./corpus";
-import { asksRate, normalize, parseNumbers, ratesIn, type Lang } from "./numbers";
+import { ABOUT, placeOf } from "../countries";
+import { textNumbers, bracketOn, corpus, header, checkText, citesArticle, inForceOn, inForceVersionOf, numbersIn, showEnd, staleOn, type Iso } from "./corpus";
+import { amountsIn, asksRate, normalize, parseNumbers, ratesIn, type Lang } from "./numbers";
 
 // FiscalQA Pro's system prompt, verbatim, plus one format line used in every measured run.
 export const SYSTEM =
@@ -96,11 +97,47 @@ export const TEXT = {
   },
 } satisfies Record<Lang, unknown>;
 
+const versions = (law: string, note = "") => (history: string) =>
+  `Here is every version we hold of the provisions below of ${law}, each with the period it was in force.${note}\n"""\n${history}\n"""\n\n`;
+const sourceLine = (iso: Iso) => (num: string, code: string, debut: string, fin: string, label: string) =>
+  `Source: ${placeOf(iso, num, code)}, in force from ${debut} until ${showEnd(fin, "en")} [${label}].`;
+
+/** What a country words differently from its language's default (France and the US keep the measured prompts as they are). */
+const OWN: Partial<Record<Iso, Partial<Record<keyof (typeof TEXT)["en"], unknown>>>> = {
+  nl: {
+    system: SYSTEM_EN + " The statutory text is in Dutch; answer in English.",
+    format:
+      "\n\nAnswer format: write numbers in digits, English style (€38,441; 9.28%; the Dutch text writes 38.441 and 9,28%), " +
+      "and cite the provision as “Article 2.10 Wet IB 2001”.",
+    prefix: versions("Dutch tax law (Wet inkomstenbelasting 2001, Wet op de vennootschapsbelasting 1969, Wet op de omzetbelasting 1968), in the official Dutch text"),
+    source: sourceLine("nl"),
+  },
+  ch: {
+    format: "\n\nForme de la réponse : écris les nombres en chiffres, les montants en francs, et cite l'article sous la forme « article 36 LIFD ».",
+    prefix: (history: string) =>
+      "Voici toutes les versions que nous avons des articles concernés de la loi fédérale suisse sur l'impôt fédéral direct (LIFD) et de la loi " +
+      'suisse sur la TVA (LTVA), chacune avec sa période de vigueur :\n"""\n' + history + '\n"""\n\n',
+  },
+  au: {
+    format:
+      "\n\nAnswer format: write numbers in digits and cite the provision as “section 23 of the Income Tax Rates Act 1986” or “Schedule 7 to the " +
+      "Income Tax Rates Act 1986”. Name the year of income the figure applies to.",
+    prefix: versions(
+      "Australian tax law (Income Tax Rates Act 1986, Medicare Levy Act 1986, Superannuation Guarantee (Administration) Act 1992)",
+      " One version can hold tables for several years of income: the Australian year of income runs from 1 July to 30 June, so unless the question " +
+        "names a year of income, use the one that contains its date.",
+    ),
+    source: sourceLine("au"),
+  },
+};
+/** Prompts and wording for a country: its language's, with its own where it has any. */
+export const textFor = (iso: Iso) => ({ ...TEXT[corpus(iso).language], ...OWN[iso] }) as (typeof TEXT)["en"];
+
 const prefixes = new Map<Iso, string>();
 export function historyPrefix(iso: Iso = "fr") {
   if (!prefixes.has(iso)) {
     const c = corpus(iso);
-    prefixes.set(iso, TEXT[c.language].prefix(c.history));
+    prefixes.set(iso, textFor(iso).prefix(c.history));
   }
   return prefixes.get(iso)!;
 }
@@ -153,15 +190,15 @@ const ARTICLE_REFS = new RegExp(String.raw`\b(?:[Aa]rticles?|[Aa]rt\.)\s+` + REF
 // "26 U.S.C. § 24(h)(2)", "sections 25A and 25D", "Pub. L. 115–97", "title 26": references in English.
 const REF_EN = String.raw`\d+[A-Z]{0,2}(?:\([a-zA-Z0-9]+\))*`;
 const SECTION_REFS = new RegExp(
-  String.raw`(?:§§?|\b[Ss]ections?|\b[Ss]ec\.|\b[Ss]ubsections?|\b[Pp]aragraphs?)\s*` + REF_EN +
+  String.raw`(?:§§?|\b[Ss]ections?|\b[Ss]ec\.|\b[Ss]ubsections?|\b[Pp]aragraphs?|\b[Aa]rticles?|\b[Ss]chedules?|\b[Cc]lauses?)\s*` + REF_EN +
     String.raw`(?:\s*(?:,|and|or|through|to)\s*(?:§\s*)?` + REF_EN + ")*" +
     String.raw`|\b\d+\s*U\.?\s?S\.?\s?C\.?|\b[Tt]itle\s+\d+|\bPub(?:lic)?\.?\s*L(?:aw|\.)?\s*(?:No\.?\s*)?\d+[-–]\d+|\b[Ss]tat\.\s*\d+|\b\d+\s+Stat\.`,
   "g",
 );
 
 // An amount with its currency ("6 140 €", "200.000 F", "$2,000") is the answer; "350 kilovolts" is context.
-const WITH_UNIT = /(\d+(?:\.\d+)?)\s*(?:€|euros?\b|eur\b|f\b|francs?\b)/g;
-const WITH_UNIT_EN = /\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*dollars?\b/g;
+const WITH_UNIT = /(\d+(?:\.\d+)?)\s*(?:€|euros?\b|eur\b|chf\b|f\b|francs?\b)|\bchf\s*(\d+(?:\.\d+)?)/g;
+const WITH_UNIT_EN = /[$€]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:dollars?|euros?)\b/g;
 // With no amount, a rate ("37 percent", "6,2 %") is the answer: rates are under 100, so they need their own rule.
 // When the question asks for a rate (`rateOnly`), only a rate counts: in "37% on income over $500,000" the answer is 37.
 export function firstValue(text: string, articleNum?: string, lang: Lang = "fr", rateOnly = false): number | null {
@@ -171,7 +208,7 @@ export function firstValue(text: string, articleNum?: string, lang: Lang = "fr",
   const ok = (n: number) => n >= 100 && notYear(n) && !skip.has(n);
   if (lang === "fr") {
     const t = normalize(text.replace(ARTICLE_REFS, " "));
-    const unit = [...t.matchAll(WITH_UNIT)].map((m) => Number(m[1])).filter(ok);
+    const unit = [...t.matchAll(WITH_UNIT)].map((m) => Number(m[1] ?? m[2])).filter(ok);
     if (unit.length) return unit[0];
     const rate = ratesIn(t, lang);
     if (rate.length) return rate[0];
@@ -214,10 +251,11 @@ function locateValueOf(locateText: string, num: string | undefined, lang: Lang, 
 export function decide(readText: string, locateText: string, picked: string | null, date: string, iso: Iso = "fr", question = "") {
   const c = corpus(iso);
   const v = picked ? c.versions[picked] : undefined;
-  const nums = picked ? numbersIn(picked, iso) : new Set<number>();
+  const body = picked ? checkText(picked, iso, date, question) : "";
+  const nums = !picked ? new Set<number>() : ABOUT[iso].byYear ? new Set(amountsIn(body, textNumbers(iso))) : numbersIn(picked, iso);
   const rateOnly = asksRate(question);
   // A rate must be stated as a rate in the version: a bare "20" somewhere in the text does not confirm "20%".
-  const rates = new Set(picked ? ratesIn(c.bodies[picked] ?? "", c.language) : []);
+  const rates = new Set(ratesIn(body, textNumbers(iso)));
   const stated = (n: number | null) => n !== null && (rateOnly || n < 100 ? rates.has(n) : nums.has(n));
   const readValue = firstValue(readText, v?.num, c.language, rateOnly);
   const locateValue = locateValueOf(locateText, v?.num, c.language, rateOnly);
@@ -246,7 +284,7 @@ export function decide(readText: string, locateText: string, picked: string | nu
 /** What the user sees: the verified reading with its source line, or both readings marked for checking. */
 export function composeAnswer(d: ReturnType<typeof decide>, readText: string, locateText: string, picked: string | null, iso: Iso = "fr") {
   const c = corpus(iso);
-  const T = TEXT[c.language];
+  const T = textFor(iso);
   const v = picked ? c.versions[picked] : undefined;
   if (d.status !== "verified" && d.bracket && v && picked) {
     // Same figures before and after: the reading that passed the other checks, its source, and the caveat first.
@@ -264,7 +302,7 @@ export function composeAnswer(d: ReturnType<typeof decide>, readText: string, lo
 export async function askAsOf(input: AsOfInput): Promise<AsOfResult> {
   const iso = input.country ?? "fr";
   const c = corpus(iso);
-  const T = TEXT[c.language];
+  const T = textFor(iso);
   const { versions, bodies } = c;
   const q = (input.questionHasDate ? input.question : T.asOf(input.date) + input.question) + T.format;
   const user = historyPrefix(iso) + T.question + q;

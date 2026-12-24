@@ -1,5 +1,5 @@
 import { whatChanged } from "@/lib/asof/changes";
-import { isIso, loadCorpus } from "@/lib/asof/corpus";
+import { isIso, loadCorpus, outside } from "@/lib/asof/corpus";
 import { recordedChanges } from "@/lib/asof/recorded";
 import { allowLive, hasSavantKey, liveDeadline, visitorOf } from "@/lib/asof/limit";
 import { MSG } from "@/lib/asof/messages";
@@ -16,6 +16,9 @@ export async function POST(req: Request) {
   const M = MSG[c.language];
   if (!b.cid || !Object.values(c.versions).some((v) => v.cid === b.cid)) return Response.json({ error: M.article }, { status: 400 });
   if (!isDate(b.from) || !isDate(b.to) || b.from >= b.to) return Response.json({ error: M.dates }, { status: 400 });
+
+  const out = outside(b.from, iso) ?? outside(b.to, iso);
+  if (out) return Response.json({ error: "from" in out ? M.before(out.from) : M.beyond(out.until) }, { status: 422 });
 
   if (!b.live) {
     const rec = recordedChanges(b.cid, b.from, b.to, iso);

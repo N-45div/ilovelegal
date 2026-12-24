@@ -9,6 +9,7 @@ import { z } from "zod";
 
 const BASE = (process.env.ILOVELEGAL_URL || "https://ilovelegal.dev").replace(/\/$/, "");
 const NOTICE = "AI-generated (SubQ Savant), checked in code against the official text. Not legal or tax advice.";
+const countryCode = z.enum(["fr", "us", "nl", "ch", "au"]).describe("fr France, us United States, nl Netherlands, ch Switzerland, au Australia");
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe("YYYY-MM-DD");
 
 type Content = { content: { type: "text"; text: string }[]; isError?: boolean };
@@ -33,8 +34,8 @@ server.registerTool(
   "list_articles",
   {
     title: "List the articles with a dated history",
-    description: "Articles (France: Code général des impôts) or sections (US: 26 U.S.C.) in the corpus, with how many versions each has and the dates they span. Use the cid with what_changed.",
-    inputSchema: { country: z.enum(["fr", "us"]) },
+    description: "Articles (France: Code général des impôts) or sections (US: 26 U.S.C.; also the Netherlands, Switzerland and Australia) in the corpus, with how many versions each has and the dates they span. Use the cid with what_changed.",
+    inputSchema: { country: countryCode },
   },
   async ({ country }) => {
     const res = await fetch(`${BASE}/api/catalog?country=${country}`, { signal: AbortSignal.timeout(60_000) });
@@ -54,11 +55,11 @@ server.registerTool(
   "ask_law_as_of",
   {
     title: "Ask tax law as it stood on a date",
-    description: "France (CGI, 1,051 versions) or US (26 U.S.C., editions 1994–2024). Savant reads every version of every article, then code checks that the version it names was in force on the date and that the answer's value is in that version's text. 'verified' means those checks passed, not that the answer is legal advice; 'flagged' answers show both readings for a human. A 'flagged' answer with 'bracket' set ({ before, after }) passed every check but the date: the US editions of the years before and after state the same amounts, but nothing confirms the exact date, so it is not verified; its answer says so first. Up to a few minutes when not cached.",
+    description: "France (CGI, since 1950), US (26 U.S.C., editions 1994–2024), Netherlands (since 2002), Switzerland (since 2021) or Australia (since 2005). Savant reads every version of every article, then code checks that the version it names was in force on the date and that the answer's value is in that version's text. 'verified' means those checks passed, not that the answer is legal advice; 'flagged' answers show both readings for a human. A 'flagged' answer with 'bracket' set ({ before, after }) passed every check but the date: the US editions of the years before and after state the same amounts, but nothing confirms the exact date, so it is not verified; its answer says so first. Up to a few minutes when not cached.",
     inputSchema: {
-      country: z.enum(["fr", "us"]),
+      country: countryCode,
       date,
-      question: z.string().min(8).max(1000).describe("Ask in French for France, English for the US"),
+      question: z.string().min(8).max(1000).describe("Ask in French for France and Switzerland, in English for the others"),
     },
   },
   async ({ country, date, question }) => {
@@ -82,7 +83,7 @@ server.registerTool(
   {
     title: "What changed in an article between two dates",
     description: "A checked comparison of one article between two dates: the changes Savant finds, each with quotes that code checks are copied from the versions named ('confirmed'). It may miss a change; 'uncovered' lists version steps no change accounts for. Get cid from list_articles.",
-    inputSchema: { country: z.enum(["fr", "us"]), cid: z.string().min(1), from: date, to: date },
+    inputSchema: { country: countryCode, cid: z.string().min(1), from: date, to: date },
   },
   async ({ country, cid, from, to }) => {
     if (from >= to) return fail("from must be before to");

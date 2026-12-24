@@ -1,7 +1,7 @@
 import { askAsOf, type AsOfResult } from "@/lib/asof/pipeline";
 import { scopeOf, articles } from "@/lib/asof/scope";
 import { allowLive, hasSavantKey, liveDeadline, visitorOf } from "@/lib/asof/limit";
-import { isIso, loadCorpus } from "@/lib/asof/corpus";
+import { isIso, loadCorpus, outside } from "@/lib/asof/corpus";
 import { MSG } from "@/lib/asof/messages";
 import { buildFacts } from "@/lib/present/facts";
 import { savedAnswer } from "@/lib/asof/saved";
@@ -18,6 +18,9 @@ export async function POST(req: Request) {
   const M = MSG[c.language];
   if (!isDate(body.date)) return Response.json({ error: M.date }, { status: 400 });
   const date = body.date;
+
+  const out = outside(date, iso);
+  if (out) return Response.json({ error: "from" in out ? M.before(out.from) : M.beyond(out.until) }, { status: 422 });
 
   function factsFor(result: AsOfResult, question: string, date: string) {
     const cid = result.version ? c.versions[result.version.label]?.cid : undefined;

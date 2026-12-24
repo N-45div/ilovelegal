@@ -1,5 +1,5 @@
 // Record one live "what changed" run, served instantly afterwards for the same start and end versions.
-//   npx tsx scripts/record_changes.ts <fr|us> <section number> <from YYYY-MM-DD> <to YYYY-MM-DD>   (needs SUBQ_API_KEY)
+//   npx tsx scripts/record_changes.ts <fr|us|nl|ch|au> <section number> <from YYYY-MM-DD> <to YYYY-MM-DD>   (needs SUBQ_API_KEY)
 // Only a run with no error, every change confirmed and nothing left uncovered is kept, in data/demo/changes.json.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { corpus, isIso, loadCorpus } from "../src/lib/asof/corpus";
@@ -8,7 +8,7 @@ import { whatChanged, type ChangesResult } from "../src/lib/asof/changes";
 const [country, num, from, to] = process.argv.slice(2);
 const isDate = (d?: string) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? "");
 if (!isIso(country) || !num || !isDate(from) || !isDate(to) || from >= to) {
-  console.error("usage: npx tsx scripts/record_changes.ts <fr|us> <num> <from> <to>");
+  console.error("usage: npx tsx scripts/record_changes.ts <fr|us|nl|ch|au> <num> <from> <to>");
   process.exit(1);
 }
 await loadCorpus(country);

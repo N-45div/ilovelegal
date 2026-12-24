@@ -1,5 +1,5 @@
 // Ask one question live from the command line, through the same pipeline as the site.
-//   npx tsx scripts/ask.ts <fr|us> <YYYY-MM-DD> "question" [--save]     (needs SUBQ_API_KEY)
+//   npx tsx scripts/ask.ts <fr|us|nl|ch|au> <YYYY-MM-DD> "question" [--save]     (needs SUBQ_API_KEY)
 // --save keeps an error-free run in data/demo/answers.json, served instantly for the same question and date.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { loadCorpus, isIso } from "../src/lib/asof/corpus";
@@ -9,7 +9,7 @@ import { keyOf, toSaved, type Saved } from "../src/lib/asof/saved";
 const save = process.argv.includes("--save");
 const [country, date, ...words] = process.argv.slice(2).filter((a) => a !== "--save");
 if (!isIso(country) || !/^\d{4}-\d{2}-\d{2}$/.test(date ?? "") || !words.length) {
-  console.error('usage: npx tsx scripts/ask.ts <fr|us> <YYYY-MM-DD> "question"');
+  console.error('usage: npx tsx scripts/ask.ts <fr|us|nl|ch|au> <YYYY-MM-DD> "question"');
   process.exit(1);
 }
 await loadCorpus(country);

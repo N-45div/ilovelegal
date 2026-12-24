@@ -1,6 +1,6 @@
 // Which of a corpus's articles (France) or sections (US) a question names, so out-of-scope questions are refused
 // up front instead of being answered from a text we do not hold.
-import { corpus, type Iso } from "./corpus";
+import { before, corpus, type Iso } from "./corpus";
 import { normalize } from "./numbers";
 
 export type Article = { cid: string; num: string; code: string; versions: string[] };
@@ -20,7 +20,7 @@ export function articles(iso: Iso = "fr"): Article[] {
 }
 
 const esc = (num: string) => num.trim().split(/\s+/).map((p) => p.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&")).join("[\\s-]*");
-const NAMES = { fr: String.raw`\b(?:articles?|art\.)\s+`, en: String.raw`(?:§+|\bsections?|\bsec\.)\s*` };
+const FR = String.raw`\b(?:articles?|art\.)\s+`;
 
 /**
  * { article } when the question names one of ours (longest match wins: "1414 A" over "73", "25A" over "25"),
@@ -29,16 +29,22 @@ const NAMES = { fr: String.raw`\b(?:articles?|art\.)\s+`, en: String.raw`(?:§+|
 export function scopeOf(question: string, iso: Iso = "fr"): { article?: Article; outOfScope?: boolean } {
   const lang = corpus(iso).language;
   const q = normalize(question, lang);
-  const named = lang === "fr" ? /\b(?:articles?|art\.)\s+[lrd]?\.?\s*\d/.test(q) : new RegExp(NAMES.en + String.raw`\d`).test(q);
-  const hits = articles(iso).filter((a) => new RegExp(`${NAMES[lang]}${esc(a.num)}(?![\\w-])`, "i").test(q));
-  if (hits.length) return { article: hits.sort((a, b) => b.num.length - a.num.length)[0] };
+  const named = lang === "fr" ? /\b(?:articles?|art\.)\s+[lrd]?\.?\s*\d/.test(q) : new RegExp(`${before(iso, "")}\\d` + (iso === "au" ? "|\\bschedule\\s*\\d" : "")).test(q);
+  const hits = articles(iso).filter((a) => new RegExp(`${lang === "fr" ? FR : before(iso, a.num)}${esc(a.num)}(?![\\w-])`, "i").test(q));
+  if (hits.length) {
+    hits.sort((a, b) => b.num.length - a.num.length);
+    // Several laws with the same number (Australia's "section 3"): only the one whose law the question also names.
+    const same = hits.filter((a) => a.num === hits[0].num);
+    const named = iso === "au" && same.length > 1 ? same.filter((a) => q.includes(normalize(a.code, lang))) : hits;
+    return named.length ? { article: named[0] } : {};
+  }
   return named ? { outOfScope: true } : {};
 }
 
-/** A US version's own heading, from the first line of its text ("§24. Child tax credit"); null if it has none. */
+/** A version's own heading, from the first line of its text ("§24. Child tax credit", "23 Rates of tax payable by companies"); null if it has none. */
 export function headingOf(label: string, iso: Iso = "fr"): string | null {
   const first = (corpus(iso).bodies[label] ?? "").split("\n", 1)[0];
-  return first.match(/^§\s*[\dA-Z]+\.\s*(.+?)\.?$/)?.[1].trim() ?? null;
+  return first.match(/^(?:§\s*)?\d+[A-Z]*\.?\s*(.+?)\.?$/)?.[1].trim() ?? null;
 }
 
 const STOP = new Set(["and", "for", "the", "with", "from", "other", "certain", "under", "into", "incl", "etc"]);
@@ -49,10 +55,10 @@ const wordsOf = (s: string) => normalize(s, "en").split(/[^a-z]+/).filter((w) =>
 /**
  * The section whose own heading the question spells out, every word of it ("child tax credit" -> § 24), when it
  * names no section. Conservative: headings of two words or more, not all generic, and one section clearly ahead (the most heading
- * words matched); a tie or no match gives null. US only: French articles carry no heading line.
+ * words matched); a tie or no match gives null. US and Australia only: French articles carry no heading line, Dutch ones are in Dutch.
  */
 export function matchHeading(question: string, iso: Iso = "fr"): { article: Article; heading: string } | null {
-  if (corpus(iso).language !== "en") return null;
+  if (iso !== "us" && iso !== "au") return null;
   const q = new Set(wordsOf(question).map((w) => w.replace(/s$/, "")));
   const hits = articles(iso).flatMap((a) => {
     const best = [...new Set(a.versions.map((l) => headingOf(l, iso)).filter((h): h is string => !!h))]

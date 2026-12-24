@@ -13,6 +13,7 @@ export const MSG = {
     busy: "Trop de questions en direct : réessayez dans quelques minutes.",
     down: "Savant n'a pas pu répondre à temps (lecture trop longue ou capacité). Réessayez dans quelques minutes, ou choisissez une question suggérée ; aucune réponse n'est inventée.",
     beyond: (until: string) => `Le corpus couvre jusqu'au ${until} : nous ne répondons pas pour une date plus récente.`,
+    before: (from: string) => `Le corpus commence le ${from} : nous ne répondons pas pour une date plus ancienne.`,
   },
   en: {
     date: "Pick a date between 1950 and 2030.",
@@ -25,5 +26,6 @@ export const MSG = {
     busy: "Too many live questions: try again in a few minutes.",
     down: "Savant could not answer in time (a long read or capacity). Try again in a few minutes, or pick a suggested question; no answer is made up.",
     beyond: (until: string) => `The corpus runs until ${until}, so we do not answer for a later date.`,
+    before: (from: string) => `The corpus starts on ${from}, so we do not answer for an earlier date.`,
   },
 } satisfies Record<Lang, unknown>;

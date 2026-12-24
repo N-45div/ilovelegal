@@ -1,4 +1,4 @@
-// Recorded Savant change histories (France and the US, scripts/record_changes.ts), served instantly for the same
+// Recorded Savant change histories (scripts/record_changes.ts), served instantly for the same
 // pair of versions; the UI says it is a recorded reading. Recorded answers live in saved.ts.
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -12,7 +12,7 @@ const load = <T,>(f: string, empty: T): T =>
 let changes: ChangesResult[] | null = null;
 export const allChanges = () => (changes ??= load<ChangesResult[]>("changes.json", []));
 
-/** A recorded change history over exactly the same versions (same start and end version), France or the US. */
+/** A recorded change history over exactly the same versions (same start and end version). */
 export function recordedChanges(cid: string, from: string, to: string, iso: Iso = "fr"): ChangesResult | null {
   const a = inForceVersionOf(cid, from, iso);
   const b = inForceVersionOf(cid, to, iso);

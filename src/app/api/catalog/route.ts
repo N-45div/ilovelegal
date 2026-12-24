@@ -9,6 +9,7 @@ export async function GET(req: Request) {
   return Response.json({
     country: iso, name: c.name, law: c.law, language: c.language, currency: c.currency,
     source: c.source, snapshot: c.snapshot, editions: c.editions,
+    from: c.coverage_from, until: c.coverage_until,
     articles: articles(iso).map((a) => ({
       cid: a.cid, num: a.num, code: a.code,
       versions: a.versions.map((l) => ({ label: l, from: c.versions[l].debut, to: c.versions[l].fin, editions: c.versions[l].editions, url: c.versions[l].url })),

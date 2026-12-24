@@ -10,8 +10,9 @@
 // Every consecutive pair of versions whose text differs and that no confirmed change covers is listed as
 // "non résumée", so a silent omission is visible.
 import { chat } from "./savant";
-import { corpus, inForceVersionOf, showEnd, type Iso } from "./corpus";
-import { TEXT, cacheKey, historyPrefix } from "./pipeline";
+import { corpus, textNumbers, inForceVersionOf, showEnd, type Iso } from "./corpus";
+import { placeOf } from "../countries";
+import { textFor, cacheKey, historyPrefix } from "./pipeline";
 import { normalize, parseNumbers } from "./numbers";
 
 export type ChangeInput = { cid: string; from: string; to: string; focus?: string; country?: Iso; deadline?: number };
@@ -100,7 +101,7 @@ export function checkChanges(cid: string, range: string[], parsed: ReturnType<ty
     // The one-line summary is Savant's own words: shown only if every number in it is in the quoted excerpts
     // or the two versions' dates (small counts aside).
     const lang = corpus(iso).language;
-    const known = new Set(parseNumbers(normalize([p.before, p.after, versions[p.from]?.debut, versions[p.to]?.debut, versions[p.from]?.num].join(" ").replace(/-/g, " "), lang)));
+    const known = new Set(parseNumbers(normalize([p.before, p.after, versions[p.from]?.debut, versions[p.to]?.debut, versions[p.from]?.num].join(" ").replace(/-/g, " "), textNumbers(iso))));
     const summaryOk = parseNumbers(normalize(p.summary, lang)).every((n) => known.has(n) || (Number.isInteger(n) && n <= 12));
     return {
       ...p,
@@ -151,7 +152,8 @@ export async function whatChanged(input: ChangeInput): Promise<ChangesResult> {
 
   const v0 = versions[range[0]];
   const v1 = versions[range[range.length - 1]];
-  const dt = TEXT[c.language].date;
+  const T = textFor(iso);
+  const dt = T.date;
   const frTask =
     `Tâche : retrace l'évolution de l'article ${article.num} ${article.code} entre le ${dt(input.from)} et le ${dt(input.to)}. ` +
     `La version en vigueur au ${dt(input.from)} est [${range[0]}] (du ${v0.debut} au ${showEnd(v0.fin)}) ; ` +
@@ -168,7 +170,7 @@ export async function whatChanged(input: ChangeInput): Promise<ChangesResult> {
   const task =
     c.language === "fr"
       ? frTask
-      : `Task: trace how ${article.code} § ${article.num} changed between ${dt(input.from)} and ${dt(input.to)}. ` +
+      : `Task: trace how ${placeOf(iso, article.num, article.code)} changed between ${dt(input.from)} and ${dt(input.to)}. ` +
         `The version that stood on ${dt(input.from)} is [${range[0]}] (from ${v0.debut} until ${showEnd(v0.fin, "en")}); ` +
         `the one that stood on ${dt(input.to)} is [${range[range.length - 1]}] (from ${v1.debut} until ${showEnd(v1.fin, "en")}). ` +
         `Read every version in between (${range.length} versions in all).` +
@@ -180,7 +182,7 @@ export async function whatChanged(input: ChangeInput): Promise<ChangesResult> {
         `Prefer consecutive versions. Copy only text that is there word for word; you may cut a long sentence with "…". ` +
         `Ignore purely editorial changes. Write nothing but the blocks.`;
 
-  const r = await chat(TEXT[c.language].system, historyPrefix(iso) + task, {
+  const r = await chat(T.system, historyPrefix(iso) + task, {
     retries: Number(process.env.SAVANT_LIVE_RETRIES ?? 1),
     cacheKey: cacheKey(iso),
     deadline: input.deadline,

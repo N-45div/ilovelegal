@@ -7,6 +7,7 @@ import fr from "../../kb/countries/fr.json";
 type Country = typeof us;
 const BUILT: Record<string, Country> = { us };                       // countries the agent fetches itself
 const KB: Record<string, { name: string; tier: string; notes: string[]; [k: string]: unknown }> = { us, fr }; // every country it serves
+const SITE_LAW = new Set(["nl", "ch", "au"]); // shipped with the site (data/law): only reader feedback comes here
 
 export interface Env {
   DB: D1Database;
@@ -284,7 +285,7 @@ export default {
     if (req.method === "POST" && a === "feedback") {
       const body = (await req.json().catch(() => null)) as any;
       const kinds = ["wrong", "confirmed", "source"];
-      if (!body || !KB[body.iso] || !kinds.includes(body.kind)) return json({ error: "iso and kind (wrong|confirmed|source) required" }, 400);
+      if (!body || !(KB[body.iso] || SITE_LAW.has(body.iso)) || !kinds.includes(body.kind)) return json({ error: "iso and kind (wrong|confirmed|source) required" }, 400);
       const msg = typeof body.message === "string" ? body.message.slice(0, 2000) : null;
       await env.DB.prepare("INSERT INTO feedback (iso, article, version_from, kind, message, created_at) VALUES (?, ?, ?, ?, ?, ?)")
         .bind(body.iso, body.article ?? null, body.version_from ?? null, body.kind, msg, now())

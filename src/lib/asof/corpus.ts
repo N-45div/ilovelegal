@@ -2,12 +2,16 @@
 // whole, plus the version metadata the checks use. Built and served by the agent (agent/, Cloudflare D1):
 //   fr  33 Code général des impôts articles, 1,051 versions (~2.05M tokens), Légifrance via FiscalQA Pro
 //   us  29 Internal Revenue Code sections, 444 yearly snapshots from GovInfo's annual U.S. Code editions
+// Shipped with the site, exact dates, built from the official sources by scripts/build_law.py (data/law/):
+//   nl  15 Dutch articles   ch  14 Swiss articles, in French   au  14 Australian sections and schedules
 // Load once per process with loadCorpus(iso); after that every helper here is synchronous.
-import { amountsIn, normalize, ratesIn, type Lang } from "./numbers";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { ABOUT, COUNTRIES, isIso, placeOf, type Iso } from "../countries";
+import { amountsIn, normalize, ratesIn, type Lang, type NumLang } from "./numbers";
+import { forIncomeYear, incomeYear } from "./years";
 
-export type Iso = "fr" | "us";
-export const COUNTRIES: Iso[] = ["fr", "us"];
-export const isIso = (x: unknown): x is Iso => typeof x === "string" && (COUNTRIES as string[]).includes(x);
+export { COUNTRIES, isIso, type Iso };
 
 export type Version = {
   cid: string; id: string; num: string; code: string; debut: string; fin: string;
@@ -21,6 +25,9 @@ export type Corpus = {
   source: { publisher: string; url: string; licence: string };
   snapshot?: string;
   editions?: number[];
+  /** Site-shipped corpora: the first day held, and the day from which nothing is claimed. */
+  coverage_from?: string;
+  coverage_until?: string;
   history: string;
   versions: Record<string, Version>;
   bodies: Record<string, string>;
@@ -35,7 +42,7 @@ export function loadCorpus(iso: Iso): Promise<Corpus> {
   const have = loaded.get(iso);
   if (have) return Promise.resolve(have);
   if (!loading.has(iso)) {
-    const p = (async () => {
+    const p = ABOUT[iso].local ? loadLocal(iso) : (async () => {
       // Paged: one request for the whole corpus exceeds the Worker's CPU limit on the free plan.
       const get = async (p: string) => {
         for (let attempt = 0; ; attempt++) {
@@ -76,6 +83,19 @@ export function loadCorpus(iso: Iso): Promise<Corpus> {
   return loading.get(iso)!;
 }
 
+/** A corpus shipped with the site, in the same shape as the agent's. */
+async function loadLocal(iso: Iso): Promise<Corpus> {
+  const file = path.join(process.cwd(), "data", "law", `${iso}.json`);
+  const { texts, ...meta } = JSON.parse(await readFile(file, "utf8")) as Omit<Corpus, "iso" | "history" | "bodies"> & { texts: Record<string, string> };
+  const history = Object.entries(meta.versions).map(([label, v]) => `=== ${headerOf(iso, label, v)} ===\n${texts[label]}\n`).join("\n").trimEnd();
+  const c: Corpus = { ...meta, iso, history, bodies: texts };
+  loaded.set(iso, c);
+  return c;
+}
+
+/** The number format of a corpus's own text. */
+export const textNumbers = (iso: Iso): NumLang => ABOUT[iso].numbers;
+
 export function corpus(iso: Iso = "fr"): Corpus {
   const c = loaded.get(iso);
   if (!c) throw new Error(`corpus ${iso} not loaded: await loadCorpus("${iso}") first`);
@@ -85,16 +105,16 @@ export function corpus(iso: Iso = "fr"): Corpus {
 /** "à ce jour" / "today" for versions still in force (stored with an end date in year 2999). */
 export const showEnd = (fin: string, lang: Lang = "fr") => (fin >= "2999" ? (lang === "fr" ? "à ce jour" : "today") : fin);
 
-export function header(label: string, iso: Iso = "fr"): string {
-  const c = corpus(iso);
-  const v = c.versions[label];
-  if (c.language === "fr") return `[${label}] Article ${v.num} (${v.code}) — version en vigueur du ${v.debut} au ${showEnd(v.fin)}`;
+export const header = (label: string, iso: Iso = "fr"): string => headerOf(iso, label, corpus(iso).versions[label]);
+function headerOf(iso: Iso, label: string, v: Version): string {
+  if (iso === "nl" || iso === "au") return `[${label}] ${placeOf(iso, v.num, v.code)} — in force from ${v.debut} until ${showEnd(v.fin, "en")}`;
+  if (ABOUT[iso].lang === "fr") return `[${label}] Article ${v.num} (${v.code}) — version en vigueur du ${v.debut} au ${showEnd(v.fin)}`;
   return `[${label}] ${v.code} § ${v.num} — as it stood on ${v.debut}${v.editions ? ` (editions ${v.editions})` : ""}, until ${showEnd(v.fin, "en")}`;
 }
 
 export const inForceOn = (label: string, date: string, iso: Iso = "fr") => {
   const v = corpus(iso).versions[label];
-  return !!v && v.debut <= date && date < v.fin;
+  return !!v && v.debut <= date && date < v.fin && !outside(date, iso);
 };
 
 /**
@@ -151,19 +171,41 @@ export function inForceVersionOf(cid: string, date: string, iso: Iso = "fr"): st
   return hits.length ? hits[hits.length - 1] : null;
 }
 
+/** A version's text as the checks read it: Australia's holds several income years, and only the one asked about counts. */
+export const checkText = (label: string, iso: Iso, date: string, question = ""): string => {
+  const body = corpus(iso).bodies[label] ?? "";
+  return ABOUT[iso].byYear ? forIncomeYear(body, incomeYear(date, question)) : body;
+};
+
 export function numbersIn(label: string, iso: Iso = "fr"): Set<number> {
   const c = corpus(iso);
-  return new Set(amountsIn(c.bodies[label] ?? "", c.language));
+  return new Set(amountsIn(c.bodies[label] ?? "", textNumbers(iso)));
 }
 
 const esc = (p: string) => p.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&");
 
-/** Does `text` cite this version's article ("article 1647 D", "art. 199 decies H"; "§ 24", "section 25A")? */
+/** Why a date is outside what a site-shipped corpus holds, or null. The others keep their own rules (US: staleOn). */
+export function outside(date: string, iso: Iso): { from: string } | { until: string } | null {
+  const c = corpus(iso);
+  if (!ABOUT[iso].local || !c.coverage_from || !c.coverage_until) return null;
+  if (date < c.coverage_from) return { from: c.coverage_from };
+  const last = new Date(Date.parse(c.coverage_until) - 86_400_000).toISOString().slice(0, 10);
+  return date > last ? { until: last } : null;
+}
+
+/** What stands before a provision's number when it is cited in English: "§ ", "section ", "s ", "Article ", or nothing for "Schedule 7". */
+export function before(iso: Iso, num: string): string {
+  if (/^schedule/i.test(num)) return String.raw`\b`;
+  if (iso === "nl") return String.raw`(?:\barticles?|\bart\.?|\bartikel(?:en)?)\s*`;
+  return iso === "au" ? String.raw`(?:§+|\bsections?|\bsec\.|\bss?\.?)\s*` : String.raw`(?:§+|\bsections?|\bsec\.)\s*`;
+}
+
+/** Does `text` cite this version's article ("article 1647 D", "art. 199 decies H"; "§ 24", "section 25A"; "Schedule 7")? */
 export function citesArticle(text: string, label: string, iso: Iso = "fr"): boolean {
   const c = corpus(iso);
   const v = c.versions[label];
   if (!v) return false;
   const num = v.num.trim().split(/\s+/).map(esc).join("[\\s-]*");
   if (c.language === "fr") return new RegExp(`\\b${num}(?![\\w-])`, "i").test(normalize(text));
-  return new RegExp(`(?:§+|\\bsections?|\\bsec\\.)\\s*${num}(?![\\w-])`, "i").test(normalize(text, "en"));
+  return new RegExp(`${before(iso, v.num)}${num}(?![\\w-])`, "i").test(normalize(text, "en"));
 }

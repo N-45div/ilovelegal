@@ -1,10 +1,12 @@
 // The facts a generated answer may show, computed from the pipeline's result and the corpus, never by a model.
 // Savant composes the layout (OpenUI Lang) from these; every figure, date and quote on screen comes from here.
 import type { AsOfResult } from "../asof/pipeline";
-import { amountsIn, normalize, parseNumbers, ratesIn, type Lang } from "../asof/numbers";
+import { ABOUT, langOf, type Iso } from "../countries";
+import { forIncomeYear, incomeYear } from "../asof/years";
+import { amountsIn, normalize, parseNumbers, ratesIn, type Lang, type NumLang } from "../asof/numbers";
 
 export type Facts = {
-  country: "fr" | "us";
+  country: Iso;
   lang: Lang;
   question: string;
   date: string;
@@ -39,20 +41,21 @@ export type Facts = {
 export function isRate(text: string, value: number, lang: Lang): boolean {
   const t = normalize(text.replace(/\*\*/g, ""), lang);
   const nums = (re: RegExp) => [...t.matchAll(re)].map((m) => Number(m[1] ?? m[2]));
-  const money = nums(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:€|euros?\b|francs?\b|f\b|dollars?\b)/g);
+  const money = nums(/[$€]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:€|euros?\b|francs?\b|chf\b|f\b|dollars?\b)/g);
   return ratesIn(t, lang).includes(value) && !money.includes(value);
 }
 
 /** French amounts are in francs before 1 January 2002; a rate keeps its percent sign. */
-export const formatFigure = (n: number, country: "fr" | "us", date: string, rate = false) =>
+export const formatFigure = (n: number, country: Iso, date: string, rate = false) =>
   rate
-    ? (country === "fr" ? `${n.toLocaleString("fr-FR")} %` : `${n.toLocaleString("en-US")}%`)
+    ? (langOf(country) === "fr" ? `${n.toLocaleString("fr-FR")} %` : `${n.toLocaleString("en-US")}%`)
     : country === "fr"
     ? `${n.toLocaleString("fr-FR").replace(/ | /g, " ")} ${date < "2002-01-01" ? "F" : "€"}`
-    : `$${n.toLocaleString("en-US")}`;
+    : country === "ch" ? `${n.toLocaleString("fr-FR").replace(/\s/g, " ")} CHF`
+    : `${country === "nl" ? "€" : "$"}${n.toLocaleString("en-US")}`;
 
 /** Find the sentence (or table row) of `text` that states `value`, split around the figure. */
-export function quoteOf(text: string, value: number, lang: Lang, rate = false): Facts["quote"] {
+export function quoteOf(text: string, value: number, lang: NumLang, rate = false): Facts["quote"] {
   const parts = text.split(/(?<=[.;:])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
   const states = (s: string) => (rate ? ratesIn(s, lang) : parseNumbers(normalize(s, lang))).includes(value);
   const i = parts.findIndex(states);
@@ -85,7 +88,8 @@ export function buildFacts(
   article: CatalogArticle | undefined,
   bodies: (label: string) => string | undefined,
 ): Facts {
-  const lang: Lang = r.country === "fr" ? "fr" : "en";
+  const lang = langOf(r.country);
+  const numbers = ABOUT[r.country].numbers; // how the law's own text writes them
   // A bracketed answer (flagged only for its date) shows the reading that passed the other checks.
   const bracket = r.status === "flagged" && r.bracket ? r.bracket : null;
   const by = r.status === "verified" ? r.answeredBy : bracket?.by ?? null;
@@ -93,12 +97,14 @@ export function buildFacts(
   const chosenText = by === "locate" ? r.locate.text.replace(/^\s*(?:QUOTE|VERSION)\s*:.*$/gim, "").trim() : r.read.text.trim();
   // "Several amounts": four or more distinct sums of money (a headline amount with a comparison or two still
   // gets its figure). Years, article numbers and voltages are not money.
-  const money = [...normalize(chosenText.replace(/\*\*/g, ""), lang).matchAll(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:€|euros?\b|francs?\b|f\b)/g)].map((m) => m[1] ?? m[2]);
+  const money = [...normalize(chosenText.replace(/\*\*/g, ""), lang).matchAll(/[$€]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:€|euros?\b|francs?\b|chf\b|f\b)/g)].map((m) => m[1] ?? m[2]);
   const several = checked != null && new Set(money).size >= 4;
   const value = several ? null : checked;
   const v = r.version;
   const rate = value != null && isRate(chosenText, value, lang);
-  const states = (label: string) => value != null && (rate ? ratesIn : amountsIn)(bodies(label) ?? "", lang).includes(value);
+  // Australia: only the income year asked about, as in the checks.
+  const textOf = (body: string) => (ABOUT[r.country].byYear ? forIncomeYear(body, incomeYear(date, question)) : body);
+  const states = (label: string) => value != null && (rate ? ratesIn : amountsIn)(textOf(bodies(label) ?? ""), numbers).includes(value);
   return {
     country: r.country,
     lang,
@@ -111,7 +117,7 @@ export function buildFacts(
     value,
     figure: value != null ? formatFigure(value, r.country, date, rate) : null,
     version: v ? { label: v.label, from: v.from, to: v.to, editions: v.editions, url: v.url } : null,
-    quote: value != null && v ? quoteOf(v.text, value, lang, rate) : null,
+    quote: value != null && v ? quoteOf(textOf(v.text), value, numbers, rate) : null,
     checks: [
       { key: "inForce", ok: r.checks.versionInForce },
       { key: "sameSection", ok: r.checks.sameArticle || by === "locate" },
@@ -143,7 +149,7 @@ export function allowedNumbers(f: Facts, kind: "statement" | "followup" = "state
   add(f.version?.editions?.replace("–", " "));
   f.timeline.forEach((t) => { add(t.from); add(t.to); });
   if (kind === "followup") {
-    add(f.quote && f.quote.pre + " " + f.quote.hit + " " + f.quote.post);
+    if (f.quote) parseNumbers(normalize(`${f.quote.pre} ${f.quote.hit} ${f.quote.post}`, ABOUT[f.country]?.numbers ?? f.lang)).forEach((n) => s.add(n));
     for (let y = 1950; y <= 2030; y++) s.add(y);
   }
   return s;
