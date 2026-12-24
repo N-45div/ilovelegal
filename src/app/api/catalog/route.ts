@@ -11,7 +11,7 @@ export async function GET(req: Request) {
     source: c.source, snapshot: c.snapshot, editions: c.editions,
     articles: articles(iso).map((a) => ({
       cid: a.cid, num: a.num, code: a.code,
-      versions: a.versions.map((l) => ({ label: l, from: c.versions[l].debut, to: c.versions[l].fin, editions: c.versions[l].editions })),
+      versions: a.versions.map((l) => ({ label: l, from: c.versions[l].debut, to: c.versions[l].fin, editions: c.versions[l].editions, url: c.versions[l].url })),
     })),
   });
 }

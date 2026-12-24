@@ -1,0 +1,41 @@
+{
+ "section": "24",
+ "title": "Child tax credit per child, by tax year",
+ "about": "Each step quotes the text of § 24 that states the amount, word for word from the version named. A tax year Y is read from the edition of year Y (the law on 1 January Y+1); GovInfo has no 2004 edition, so 2004 is read from the 2003 edition's table, which names 2004. Checked by scripts/check-credit.ts.",
+ "fromYear": 1998,
+ "toYear": 2024,
+ "steps": [
+  {
+   "fromYear": 1998, "toYear": 1998, "amount": 400, "label": "V0020",
+   "quote": "There shall be allowed as a credit against the tax imposed by this chapter for the taxable year with respect to each qualifying child of the taxpayer an amount equal to $500 ($400 in the case of taxable years beginning in 1998)."
+  },
+  {
+   "fromYear": 1999, "toYear": 2000, "amount": 500, "label": "V0022",
+   "quote": "There shall be allowed as a credit against the tax imposed by this chapter for the taxable year with respect to each qualifying child of the taxpayer an amount equal to $500 ($400 in the case of taxable years beginning in 1998)."
+  },
+  {
+   "fromYear": 2001, "toYear": 2002, "amount": 600, "label": "V0024", "note": "Set by a table of years in § 24(a)(2).",
+   "quote": "In the case of any taxable year beginning in—The per child amount is— 2001, 2002, 2003, or 2004 $ 600"
+  },
+  {
+   "fromYear": 2003, "toYear": 2004, "amount": 1000, "label": "V0025", "note": "Set by the table of years. There is no 2004 edition: for 2004 this is the 2003 edition's table, which names 2004.",
+   "quote": "In the case of any taxable year beginning in—The per child amount is— 2003 or 2004 $1,000"
+  },
+  {
+   "fromYear": 2005, "toYear": 2017, "amount": 1000, "label": "V0026", "note": "A single amount in § 24(a); the table of years is gone.",
+   "quote": "an amount equal to $1,000."
+  },
+  {
+   "fromYear": 2018, "toYear": 2020, "amount": 2000, "label": "V0037", "note": "§ 24(h), written for 2018 through 2025.",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, this section shall be applied as provided in paragraphs (2) through (7). … Subsection (a) shall be applied by substituting \"$2,000\" for \"$1,000\"."
+  },
+  {
+   "fromYear": 2021, "toYear": 2021, "amount": 3000, "label": "V0038", "note": "$3,600 for a child under 6, under § 24(i), for 2021 only.",
+   "quote": "In the case of any taxable year beginning after December 31, 2020, and before January 1, 2022— … Subsection (h)(2) shall not apply and subsection (a) shall be applied by substituting \"$3,000 ($3,600 in the case of a qualifying child who has not attained age 6 as of the close of the calendar year in which the taxable year of the taxpayer begins)\" for \"$1,000\"."
+  },
+  {
+   "fromYear": 2022, "toYear": 2024, "amount": 2000, "label": "V0038", "note": "§ 24(h) again after the 2021-only rule.",
+   "quote": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, this section shall be applied as provided in paragraphs (2) through (7). … Subsection (a) shall be applied by substituting \"$2,000\" for \"$1,000\"."
+  }
+ ]
+}
