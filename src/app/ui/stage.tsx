@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import type { Country } from "./answer-parts.types";
 import type { Catalog } from "./asof-app";
 import { CityTour } from "./cities";
 import { Mascot, Pen, QuestionIcon, Send, type Expression, type Gaze, type Topic } from "./illustrations";
 import { confirmed, post, ResponseCard, type Answer, type Comparison } from "./response";
+import { fmtDate } from "./generated-answer";
 import { undated } from "@/lib/asof/undated";
 import { LiveAsk } from "./live";
 
-type State = { phase: "idle" } | { phase: "reading" } | Answer | Comparison | { phase: "error"; message: string };
+type State = { phase: "idle" } | { phase: "reading"; ask?: { question: string; date: string } } | Answer | Comparison | { phase: "error"; message: string };
 type Request = { question: string; date: string } |
 { question: string; from: string; to: string; num: string };
 
@@ -67,7 +68,52 @@ async function run(catalog: Catalog, request: Request, signal: AbortSignal): Pro
   return { phase: "answer", facts, source, recordedFor };
 }
 
-function Reading({ country, catalog, cancel }: { country: Country; catalog?: Catalog; cancel: () => void }) {
+type SourceText = {
+  section: string; code: string; heading: string | null; how: "named" | "heading"; label: string;
+  from: string; to: string; editions?: string; url?: string; text: string; cut: boolean; length: number;
+};
+
+/**
+ * The law's text while Savant reads (GET /api/text, no model). Asked after a short delay, so a recorded answer
+ * (back within the flight) never flashes it; unmounting (answer, cancel) aborts it. Failures show nothing.
+ */
+function SourceWhileReading({ country, question, date }: { country: Country; question: string; date: string }) {
+  const fr = country === "fr";
+  const [t, setT] = useState<SourceText | null>(null);
+  useEffect(() => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => {
+      fetch(`/api/text?${new URLSearchParams({ country, date, q: question })}`, { signal: ctl.signal })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d: { match?: SourceText | null } | null) => { if (!ctl.signal.aborted && d?.match?.text) setT(d.match); })
+        .catch(() => {});
+    }, 1600);
+    return () => { clearTimeout(timer); ctl.abort(); };
+  }, [country, question, date]);
+  if (!t) return null;
+  const where = fr ? `article ${t.section} du ${t.code}` : `§ ${t.section}`;
+  const end = /^\d{4}-/.test(t.to) ? fmtDate(t.to, fr ? "fr" : "en") : t.to; // "à ce jour" / "today"
+  const printed = fr ? `version en vigueur du ${fmtDate(t.from, "fr")} au ${end}`
+    : t.editions ? `as printed in the ${t.editions} edition${t.editions.includes("–") ? "s" : ""}` : `as it stood on ${fmtDate(t.from, "en")}`;
+  return (
+    <section className="whileReading arrive" aria-label={fr ? "Texte de la loi" : "The law's text"}>
+      <h3>{fr ? `Pendant que Savant lit : ${where}, ${printed}`
+        : t.how === "named" ? `While Savant reads: ${where} ${printed}`
+        : `While Savant reads: this looks like ${where}${t.heading ? ` (${t.heading})` : ""}, ${printed}`}</h3>
+      <p className="whileNote">{fr
+        ? "C’est le texte source, pas la réponse : la réponse contrôlée de Savant suit."
+        : "This is the source text, not the answer: Savant's checked answer follows."}</p>
+      <div className="whileText" tabIndex={0} aria-label={`${where} [${t.label}]`}>{t.text}</div>
+      <p className="whileNote">
+        {t.cut && (fr ? `Début du texte (${t.text.length.toLocaleString("fr-FR")} caractères sur ${t.length.toLocaleString("fr-FR")}). `
+          : `The first ${t.text.length.toLocaleString("en-US")} of ${t.length.toLocaleString("en-US")} characters. `)}
+        {t.url && <a href={t.url} target="_blank" rel="noopener noreferrer">{fr ? "Légifrance" : "Official text on GovInfo"} ↗</a>}
+      </p>
+    </section>
+  );
+}
+
+function Reading({ country, catalog, cancel, ask }: { country: Country; catalog?: Catalog; cancel: () => void; ask?: { question: string; date: string } }) {
   const fr = country === "fr";
   const [elapsed, setElapsed] = useState(0);
   const [city, setCity] = useState(0);
@@ -95,14 +141,30 @@ function Reading({ country, catalog, cancel }: { country: Country; catalog?: Cat
         {fr ? "Une lecture en direct prend généralement 1 à 3 minutes." : "Live readings usually take 3 to 6 minutes."}
       </div>
       <button className="cancel" onClick={cancel}>{fr ? "Annuler" : "Cancel"}</button>
+      {ask && <SourceWhileReading country={country} question={ask.question} date={ask.date} />}
     </div>
   );
 }
 
-export function Stage({ country, catalog, getCatalog }: {
+/** A question link's "?q=…&d=…" part, checked like the API checks it; null if invalid. */
+export function parseLink(query: string): { question: string; date: string } | null {
+  const p = new URLSearchParams(query.replace(/^\?/, ""));
+  const question = (p.get("q") ?? "").trim();
+  const date = p.get("d") ?? "";
+  const okDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= "1950-01-01" && date <= "2030-12-31" && !isNaN(Date.parse(date));
+  return question.length >= 8 && question.length <= 1000 && okDate ? { question, date } : null;
+}
+
+export type Fill = (question: string, date: string) => void;
+
+export function Stage({ country, catalog, getCatalog, link, fillRef }: {
   country: Country;
   catalog?: Catalog;
   getCatalog: () => Promise<Catalog>;
+  /** The hash's "?q=…&d=…" part: a recorded answer opens at once, any other question only fills the form. */
+  link?: string;
+  /** Set to a function that fills the form (and scrolls to it) without asking. */
+  fillRef?: RefObject<Fill | null>;
 }) {
   const fr = country === "fr";
   const [state, setState] = useState<State>({ phase: "idle" });
@@ -136,7 +198,47 @@ export function Stage({ country, catalog, getCatalog }: {
     setExcited(false);
   }
 
-  async function ask(request: Request) {
+  // Fill the form, never send it: back to the form if an answer is showing, then focus the question field.
+  const field = useRef<HTMLInputElement>(null);
+  const toField = useRef(false);
+  function fill(question: string, d: string) {
+    if (state.phase !== "idle") back();
+    setText(question);
+    setDate(d);
+    toField.current = true;
+  }
+  useEffect(() => {
+    if (!toField.current || !idle || !field.current) return;
+    toField.current = false;
+    const el = field.current;
+    el.focus({ preventScroll: true });
+    el.closest("form")?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  });
+
+  // The page fills the form through this (the credit timeline's "Ask Savant about this year").
+  useEffect(() => {
+    if (fillRef) fillRef.current = fill;
+  });
+
+  // A question link: ask the API whether it is recorded (peek: no live read, no Savant call). A recorded answer
+  // opens at once; any other question (or a failed peek) only fills the form, for the visitor to send.
+  useEffect(() => {
+    const l = link ? parseLink(link) : null;
+    if (!l) return;
+    const ctl = new AbortController();
+    post<Partial<Answer> & { recorded?: false }>("/api/ask", { country, ...l, peek: true }, ctl.signal)
+      .catch(() => null)
+      .then((data) => {
+        if (ctl.signal.aborted) return;
+        if (data?.facts && data.source === "recorded")
+          ask(l, { phase: "answer", facts: data.facts, source: "recorded", recordedFor: data.recordedFor });
+        else fill(l.question, l.date);
+      });
+    return () => ctl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per link
+  }, [link]);
+
+  async function ask(request: Request, preloaded?: Answer) {
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
@@ -148,7 +250,7 @@ export function Stage({ country, catalog, getCatalog }: {
     setHover(undefined);
     setFocus(undefined);
     setFlight(idle ? "outbound" : "again");
-    setState({ phase: "reading" });
+    setState({ phase: "reading", ask: "date" in request && !preloaded ? { question: request.question, date: request.date } : undefined });
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setExcited(!reduced);
     const glasses = setTimeout(() => { if (!signal.aborted) setExcited(false); }, 500);
@@ -158,7 +260,7 @@ export function Stage({ country, catalog, getCatalog }: {
     try {
       const ready = catalog ?? await getCatalog();
       signal.throwIfAborted();
-      next = await run(ready, request, signal);
+      next = preloaded ?? await run(ready, request, signal);
     } catch (error) {
       next = { phase: "error", message: error instanceof Error ? error.message : "Unable to read the law." };
     }
@@ -171,7 +273,8 @@ export function Stage({ country, catalog, getCatalog }: {
   const face: Expression = idle
     ? gaze === "front" ? "idle" : gaze === "field" ? "attentive" : "curious"
     : reading ? excited ? "excited" : "thinking"
-      : state.phase !== "error" && confirmed(state) ? "happy" : "concerned";
+      : state.phase !== "error" && confirmed(state) ? "happy"
+        : state.phase === "answer" && state.facts.bracket ? "idle" : "concerned";
   const placeholder = fr ? "…ou posez votre question" : "…or ask your own";
 
   return (
@@ -202,14 +305,14 @@ export function Stage({ country, catalog, getCatalog }: {
             if (text.trim() && date) ask({ question: text.trim(), date });
           }} onFocus={() => { setFocus("field"); setHover(undefined); }} onBlur={() => setFocus(undefined)}>
             <Pen />
-            <input type="text" aria-label={placeholder} placeholder={placeholder} required
+            <input type="text" ref={field} aria-label={placeholder} placeholder={placeholder} required
               value={text} onChange={e => setText(e.target.value)} />
             <input type="date" required ref={initDate} aria-label={fr ? "Date de la question" : "As of"}
               value={date} onChange={e => setDate(e.target.value)} />
             <button className="submit" type="submit">{fr ? "Demander" : "Ask"} <Send /></button>
           </form>
         </>
-      ) : reading ? <Reading country={country} catalog={catalog} cancel={back} /> : null}
+      ) : reading ? <Reading country={country} catalog={catalog} cancel={back} ask={state.ask} /> : null}
       <div className="result" aria-live="polite">
         {!idle && !reading && <ResponseCard state={state} country={country} back={back}
           onAsk={question => {

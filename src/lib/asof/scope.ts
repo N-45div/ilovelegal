@@ -34,3 +34,32 @@ export function scopeOf(question: string, iso: Iso = "fr"): { article?: Article;
   if (hits.length) return { article: hits.sort((a, b) => b.num.length - a.num.length)[0] };
   return named ? { outOfScope: true } : {};
 }
+
+/** A US version's own heading, from the first line of its text ("§24. Child tax credit"); null if it has none. */
+export function headingOf(label: string, iso: Iso = "fr"): string | null {
+  const first = (corpus(iso).bodies[label] ?? "").split("\n", 1)[0];
+  return first.match(/^§\s*[\dA-Z]+\.\s*(.+?)\.?$/)?.[1].trim() ?? null;
+}
+
+const STOP = new Set(["and", "for", "the", "with", "from", "other", "certain", "under", "into", "incl", "etc"]);
+// "Tax imposed" (§ 1), "Rate of tax" (§ 3101), "Imposition of tax" (§ 1411): headings of these words alone name no subject.
+const GENERIC = new Set(["tax", "taxes", "rate", "rates", "imposed", "imposition"]);
+const wordsOf = (s: string) => normalize(s, "en").split(/[^a-z]+/).filter((w) => w.length >= 3 && !STOP.has(w));
+
+/**
+ * The section whose own heading the question spells out, every word of it ("child tax credit" -> § 24), when it
+ * names no section. Conservative: headings of two words or more, not all generic, and one section clearly ahead (the most heading
+ * words matched); a tie or no match gives null. US only: French articles carry no heading line.
+ */
+export function matchHeading(question: string, iso: Iso = "fr"): { article: Article; heading: string } | null {
+  if (corpus(iso).language !== "en") return null;
+  const q = new Set(wordsOf(question).map((w) => w.replace(/s$/, "")));
+  const hits = articles(iso).flatMap((a) => {
+    const best = [...new Set(a.versions.map((l) => headingOf(l, iso)).filter((h): h is string => !!h))]
+      .map((heading) => ({ article: a, heading, n: wordsOf(heading).length }))
+      .filter((h) => h.n >= 2 && wordsOf(h.heading).some((w) => !GENERIC.has(w)) && wordsOf(h.heading).every((w) => q.has(w.replace(/s$/, ""))))
+      .sort((x, y) => y.n - x.n)[0];
+    return best ? [best] : [];
+  }).sort((x, y) => y.n - x.n);
+  return hits.length && (hits.length === 1 || hits[0].n > hits[1].n) ? { article: hits[0].article, heading: hits[0].heading } : null;
+}

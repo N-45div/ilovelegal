@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Facts } from "@/lib/present/facts";
 import type { ChangesResult } from "@/lib/asof/changes";
 import type { Country } from "./answer-parts.types";
-import { GeneratedAnswer, fmtDate } from "./generated-answer";
+import { GeneratedAnswer, bracketSentence, bracketVerdict, fmtDate } from "./generated-answer";
 import { Caution } from "./answer-parts";
 import { Changes } from "./changes";
 
@@ -65,6 +65,22 @@ function Feedback({ country, article, version }: { country: Country; article?: s
   );
 }
 
+/** A link that opens this question again: straight to the answer if it is recorded, else to a filled form. */
+function CopyLink({ country, question, date }: { country: Country; question: string; date: string }) {
+  const fr = country === "fr";
+  const [copied, setCopied] = useState<"yes" | "no">();
+  const url = `${location.origin}${location.pathname}#${country}?${new URLSearchParams({ q: question, d: date })}`;
+  return (
+    <span className="copyLink" lang={fr ? "fr" : "en"}>
+      <button type="button" onClick={() => Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => setCopied("yes"), () => setCopied("no"))}>
+        {fr ? "Copier le lien" : "Copy link"}
+      </button>
+      <span role="status">{copied === "yes" ? (fr ? "Lien copié" : "Link copied")
+        : copied === "no" && <input readOnly value={url} aria-label={fr ? "Lien de la question" : "Link to this question"} onFocus={(e) => e.currentTarget.select()} />}</span>
+    </span>
+  );
+}
+
 // Each new facts object gets a fresh GeneratedAnswer (its own stream and state).
 const factIds = new WeakMap<object, number>();
 let nextFactId = 0;
@@ -88,6 +104,9 @@ export function ResponseCard({ state, country, onAsk, onDate, back }: {
   }
   const section = state.phase === "answer" ? state.facts.section : state.result.article;
   const ok = confirmed(state);
+  // Flagged only for its date, with the same figures in the editions around it: a middle verdict, never "✓".
+  const bracket = !ok && state.phase === "answer" ? state.facts.bracket : null;
+  const lang = fr ? "fr" : "en";
   const recordedFor = state.phase === "answer" && state.recordedFor;
   return (
     <div className="answer arrive">
@@ -99,10 +118,12 @@ export function ResponseCard({ state, country, onAsk, onDate, back }: {
           {fr ? "Lecture enregistrée" : "Recorded reading"}
           {recordedFor && ` · ${fmtDate(recordedFor, fr ? "fr" : "en")}`}
         </span>}
-        <span className="verdict" data-ok={ok}>
-          {ok ? (fr ? "✓ Sources vérifiées" : "✓ Source checks passed") : (fr ? "! À vérifier" : "! Needs review")}
+        <span className="verdict" data-ok={bracket ? undefined : ok} data-bracket={bracket ? true : undefined}>
+          {ok ? (fr ? "✓ Sources vérifiées" : "✓ Source checks passed")
+            : bracket ? `≈ ${bracketVerdict(bracket, lang)}` : (fr ? "! À vérifier" : "! Needs review")}
         </span>
       </div>
+      {bracket && <p className="bracketNote" role="note">{bracketSentence(lang)}</p>}
       <p className="aiNotice" role="note">
         {fr
           ? "Réponse générée par une IA (SubQ Savant) à partir du texte officiel, puis contrôlée par programme. Information seulement : ce n’est pas un conseil juridique ou fiscal. Vérifiez la source officielle."
@@ -115,6 +136,7 @@ export function ResponseCard({ state, country, onAsk, onDate, back }: {
       <div className="actions" lang="en">
         <Feedback country={country} article={section?.num}
           version={state.phase === "answer" ? state.facts.version?.from : state.versionFrom} />
+        {state.phase === "answer" && <CopyLink country={country} question={state.facts.question} date={state.facts.date} />}
         {button}
       </div>
     </div>

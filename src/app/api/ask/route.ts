@@ -12,7 +12,7 @@ const isDate = (d: unknown): d is string => typeof d === "string" && /^\d{4}-\d{
 
 export async function POST(req: Request) {
   const deadline = liveDeadline();
-  const body = (await req.json().catch(() => ({}))) as { country?: string; date?: string; question?: string; live?: boolean };
+  const body = (await req.json().catch(() => ({}))) as { country?: string; date?: string; question?: string; live?: boolean; peek?: boolean };
   const iso = isIso(body.country) ? body.country : "fr";
   const c = await loadCorpus(iso);
   const M = MSG[c.language];
@@ -29,10 +29,12 @@ export async function POST(req: Request) {
   const question = (body.question ?? "").trim();
   if (question.length < 8 || question.length > 1000) return Response.json({ error: M.question }, { status: 400 });
   if (scopeOf(question, iso).outOfScope) return Response.json({ error: M.outOfScope(articles(iso).length) }, { status: 422 });
-  if (!body.live) {
+  if (!body.live || body.peek) {
     const saved = savedAnswer(iso, date, question);
     if (saved) return Response.json({ source: "recorded", recordedFor: saved.recordedFor, question, result: saved.result, facts: factsFor(saved.result, question, date) });
   }
+  // A question link asks first whether the answer is recorded: never a live read, before any limit or Savant call.
+  if (body.peek) return Response.json({ recorded: false });
   if (!hasSavantKey()) return Response.json({ error: M.noKey }, { status: 503 });
   if (!allowLive(visitorOf(req))) return Response.json({ error: M.busy }, { status: 429 });
 
