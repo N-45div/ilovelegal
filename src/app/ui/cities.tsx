@@ -1,6 +1,6 @@
 import type { Country } from "./answer-parts.types";
 
-export type Tab = Country | "in";
+export type Tab = Country;
 const IVORY = '#F7F1E3';
 const rp = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}Z`;
 const S = (d: string, f: string, s?: string, w?: number) => ({ d, f, s: s || 'none', w: w || 0 });
@@ -30,11 +30,6 @@ export const THEMES = {
     city: 'Canberra', countryName: 'Australia', badge: 'Official source', badgeBg: '#E4F0E8', badgeFg: '#176344',
     sky: ['#9FD3F0', '#DDF0F7', '#FFF1DC'], accent: '#0B5D4B', bands: ['#012169', '#FFFFFF', '#E4002B'], foot: '#0A463A',
     back: '#CFE0D8', blds: ['#5C7F78', '#7A9A8C', '#4A6B66', '#B7A27C'], roof: '#3D5B56', win: '#FFE9A8', ground: '#B9C46A', lm: 'parliament'
-  },
-  in: {
-    city: 'New Delhi', countryName: 'India', badge: 'In review', badgeBg: '#EDE6FF', badgeFg: '#3B2A7A',
-    sky: ['#FFD2A1', '#FFE7CC', '#FFF7EC'], accent: '#C25A00', bands: ['#FF9933', '#FFFFFF', '#138808'], foot: '#7A3A00',
-    back: '#F2D3B3', blds: ['#B5653A', '#C98B5B', '#9C5530', '#D29A66'], roof: '#8A4A28', win: '#FFF1B8', ground: '#8CC47A', lm: 'gate'
   },
 } as const;
 
@@ -69,9 +64,6 @@ const LANDMARKS = {
     S('M556 250Q720 150 884 250Z', '#9DB860'), S(rp(612, 206, 216, 44), IVORY, '#0A463A', 2),
     S([624, 648, 672, 696, 734, 758, 782, 806].map(x => rp(x, 216, 10, 34)).join(''), '#7FA79B'),
     S('M668 206L714 84H726L772 206H762L723 98H717L678 206Z', '#B9C4C8', '#5D6B70', 1.5), S(rp(718.5, 30, 3, 56), '#5D6B70'), S(rp(721, 32, 40, 22), '#012169')]],
-  gate: (): Landmark => [[660, 780], [
-    S('M682 250L682 124L758 124L758 250L738 250L738 180A18 18 0 0 0 702 180L702 250Z', '#D29A66', '#7A3A00', 2),
-    S(rp(676, 110, 88, 14), '#D29A66', '#7A3A00', 2), S(rp(698, 96, 44, 14), '#D29A66', '#7A3A00', 2), S('M704 96A16 10 0 0 1 736 96Z', '#D29A66', '#7A3A00', 2)]],
 };
 
 function hash(s: string) { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -105,7 +97,7 @@ export function Skyline({ tab }: { tab: Tab }) {
   );
 }
 
-export function Sky({ india }: { india: boolean }) {
+export function Sky() {
   return <>
     <svg className="drift" aria-hidden="true" viewBox="0 0 200 100" style={{ position: 'absolute', left: '6%', top: '120px', width: '260px', opacity: '0.9', animation: 'drift 36s ease-in-out infinite alternate' }}>
       <path d="M30 90C5 90 5 55 32 55C32 25 75 18 88 42C100 20 145 22 148 52C175 50 185 90 160 90Z" fill="#FFFFFF" />
@@ -113,18 +105,6 @@ export function Sky({ india }: { india: boolean }) {
     <svg className="drift" aria-hidden="true" viewBox="0 0 200 100" style={{ position: 'absolute', right: '8%', top: '70px', width: '200px', opacity: '0.8', animation: 'drift 44s ease-in-out infinite alternate-reverse' }}>
       <path d="M30 90C5 90 5 55 32 55C32 25 75 18 88 42C100 20 145 22 148 52C175 50 185 90 160 90Z" fill="#FFFFFF" />
     </svg>
-    {india && <>
-      <svg className="bob" aria-hidden="true" viewBox="0 0 60 90" style={{ position: 'absolute', right: '22%', top: '150px', width: '46px', animation: 'bob 5s ease-in-out infinite' }}>
-        <path d="M30 2L56 30L30 58L4 30Z" fill="#FF9933" stroke="#7A3A00" strokeWidth="2" />
-        <path d="M30 2V58M4 30H56" stroke="#7A3A00" strokeWidth="1.5" />
-        <path d="M30 58C26 70 36 76 30 88" fill="none" stroke="#7A3A00" strokeWidth="1.5" />
-      </svg>
-      <svg className="bob" aria-hidden="true" viewBox="0 0 60 90" style={{ position: 'absolute', right: '31%', top: '96px', width: '34px', animation: 'bob 6.5s ease-in-out infinite' }}>
-        <path d="M30 2L56 30L30 58L4 30Z" fill="#138808" stroke="#0B4A05" strokeWidth="2" />
-        <path d="M30 2V58M4 30H56" stroke="#0B4A05" strokeWidth="1.5" />
-        <path d="M30 58C26 70 36 76 30 88" fill="none" stroke="#0B4A05" strokeWidth="1.5" />
-      </svg>
-    </>}
   </>;
 }
 

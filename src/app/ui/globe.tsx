@@ -16,15 +16,14 @@ type Flight = { a: Vec; b: Vec; name: string; dur: number };
 const NAVY = "#12304A", GOLD = "#FFB020";
 
 /** Countries with a corpus: where landing leads, and what the landing card says. */
-const COUNTRIES: Record<string, { tab: Tab; status: "live" | "review"; short: string; corpus: string }> = {
-  France: { tab: "fr", status: "live", short: "French", corpus: "Tax code (CGI) · 33 articles, 1,051 dated versions since 1950" },
-  "United States of America": { tab: "us", status: "live", short: "US", corpus: "Internal Revenue Code · 29 sections, annual editions 1994–2024" },
-  Netherlands: { tab: "nl", status: "live", short: "Dutch", corpus: "Income, corporate and VAT law · 15 articles, 273 dated versions since 2002" },
-  Switzerland: { tab: "ch", status: "live", short: "Swiss", corpus: "Federal income tax and VAT acts (in French) · 14 articles, dated versions since 2021" },
-  Australia: { tab: "au", status: "live", short: "Australian", corpus: "Income tax rates, Medicare levy rate and super · dated versions since July 2018" },
-  India: { tab: "in", status: "review", short: "Indian", corpus: "Income-tax Act · contributed corpus in review" },
+const COUNTRIES: Record<string, { tab: Tab; short: string; corpus: string }> = {
+  France: { tab: "fr", short: "French", corpus: "Tax code (CGI) · 33 articles, 1,051 dated versions since 1950" },
+  "United States of America": { tab: "us", short: "US", corpus: "Internal Revenue Code · 29 sections, annual editions 1994–2024" },
+  Netherlands: { tab: "nl", short: "Dutch", corpus: "Income, corporate and VAT law · 15 articles, 273 dated versions since 2002" },
+  Switzerland: { tab: "ch", short: "Swiss", corpus: "Federal income tax and VAT acts (in French) · 14 articles, dated versions since 2021" },
+  Australia: { tab: "au", short: "Australian", corpus: "Income tax rates, Medicare levy rate and super · dated versions since July 2018" },
 };
-const QUICK: [string, string][] = [["France", "France"], ["United States of America", "United States"], ["Netherlands", "Netherlands"], ["Switzerland", "Switzerland"], ["Australia", "Australia"], ["India", "India"]];
+const QUICK: [string, string][] = [["France", "France"], ["United States of America", "United States"], ["Netherlands", "Netherlands"], ["Switzerland", "Switzerland"], ["Australia", "Australia"]];
 
 const rad = Math.PI / 180;
 const vec = (lon: number, lat: number): Vec => [Math.cos(lat * rad) * Math.cos(lon * rad), Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad)];
@@ -179,13 +178,13 @@ export function Globe({ from, finding, onEnter }: { from?: string; finding?: Fin
         <circle cx={CX} cy={CY} r={R} fill="url(#ocean)" />
         {graticule.map((d, i) => <path key={i} d={d} fill="none" stroke="#FFFFFF" strokeOpacity="0.18" strokeWidth="1" />)}
         {lands.map(({ c, d }) => {
-          const st = COUNTRIES[c.name]?.status, on = c.name === sel;
+          const st = c.name in COUNTRIES, on = c.name === sel;
           return (
             <path key={c.id + c.name} className="land" d={d} strokeLinejoin="round"
-              fill={st === "live" ? GOLD : st === "review" ? "#B8A4F5" : on ? "#C6EDB9" : "#9BD58E"}
+              fill={st ? GOLD : on ? "#C6EDB9" : "#9BD58E"}
               stroke={on ? NAVY : "#5FA35A"} strokeWidth={on ? 2.5 : 0.7}
               onClick={() => { if (!moved.current) fly(c.name); }}>
-              <title>{c.name + (st === "live" ? " · dated history" : st === "review" ? " · in review" : " · ask live")}</title>
+              <title>{c.name + (st ? " · dated history" : " · ask live")}</title>
             </path>
           );
         })}
@@ -220,9 +219,8 @@ export function Globe({ from, finding, onEnter }: { from?: string; finding?: Fin
             <div className="landTitle">Landed in {capital}{CAPITALS[city] && <span> · {city}</span>}</div>
             <div className="landLine">{here ? here.corpus : "No dated corpus yet · an agent can fetch today's official text"}</div>
           </div>
-          {here?.status === "live" && <button type="button" className="landGo" onClick={() => onEnter(here.tab)}>Ask {here.short} law →</button>}
-          {here?.status === "review" && <button type="button" className="landReview" onClick={() => onEnter(here.tab)}>See the review →</button>}
-          {here?.status !== "live" && <button type="button" className="landGo" onClick={() => { window.location.hash = `live/${encodeURIComponent(city)}`; }}>Ask live →</button>}
+          {here && <button type="button" className="landGo" onClick={() => onEnter(here.tab)}>Ask {here.short} law →</button>}
+          {!here && <button type="button" className="landGo" onClick={() => { window.location.hash = `live/${encodeURIComponent(city)}`; }}>Ask live →</button>}
         </div>
         <svg viewBox="0 0 1440 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           {sky.map((s, i) => <path key={i} d={s.d} fill={s.f} stroke={s.s} strokeWidth={s.w} strokeLinejoin="round" />)}
@@ -254,7 +252,6 @@ export function Globe({ from, finding, onEnter }: { from?: string; finding?: Fin
 
       <div className="globeLegend">
         <span><i style={{ background: GOLD }} />Dated history</span>
-        <span><i style={{ background: "#B8A4F5" }} />In review</span>
         <span><i style={{ background: "#9BD58E" }} />Ask live (today&rsquo;s text)</span>
         <span className="hint">· drag to spin, click to fly</span>
       </div>

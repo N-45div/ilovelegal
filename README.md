@@ -23,8 +23,8 @@ The same works for the **United States**: 29 sections of 26 U.S.C. as printed in
 from 1994 to 2024 (GovInfo has no 2004 edition; 444 versions, about **2.8M tokens** per request).
 
 The site opens on a globe: drag it, click a country, and a plane flies there. France, the United States,
-the Netherlands, Switzerland and Australia are live; India's corpus is in review. Each country page (`/#fr`, `/#us`,
-`/#nl`, `/#ch`, `/#au`, `/#in`) is where you ask.
+the Netherlands, Switzerland and Australia have dated law; every other country is asked live. Each country page (`/#fr`, `/#us`,
+`/#nl`, `/#ch`, `/#au`) is where you ask.
 
 ## Updates after the contest entry (from 24 December 2026)
 

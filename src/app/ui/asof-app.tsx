@@ -8,7 +8,7 @@ import { Logo, Sky, Skyline, THEMES, type Tab } from "./cities";
 import { Stage, type Fill } from "./stage";
 import { Globe, type Finding } from "./globe";
 import { CreditTimeline } from "./credit";
-import { LiveAsk, LivePage } from "./live";
+import { LivePage } from "./live";
 import { Proof } from "./proof";
 import { AuditSection } from "./audit";
 
@@ -26,35 +26,6 @@ export type Catalog = {
   until?: string;
 };
 
-const TABS: Tab[] = [...COUNTRIES, "in"];
-
-function IndiaReview() {
-  return (
-    <section className="review arrive" aria-label="Corpus in review">
-      <div>
-        <h2>Not ready to answer yet</h2>
-        <p>To check an answer for a past date, we need the law’s text as it stood that day.
-          India Code publishes the current text only, so there is nothing yet to check a past date against.
-          Today’s text you can ask about now, just below.</p>
-        <ul>
-          <li><b>✓</b><span><strong>Official source found.</strong> India Code publishes the Income-tax Act.</span></li>
-          <li><b>✗</b><span><strong>Past versions with dates.</strong> The changes in each year’s Finance Act need to be traced section by section.</span></li>
-          <li><b>?</b><span><strong>Licence to redistribute.</strong> Still to confirm.</span></li>
-          <li><b>○</b><span><strong>Reviewers.</strong> We need readers to check the text against the source.</span></li>
-        </ul>
-      </div>
-      <aside>
-        <h3>How a country goes live</h3>
-        <ol>
-          <li>The agent collects versions from the official source.</li>
-          <li>Checks look for gaps, overlapping dates and licence restrictions.</li>
-          <li>Readers compare figures with the official text and report errors.</li>
-          <li>Each answer shows the evidence behind its checks.</li>
-        </ol>
-      </aside>
-    </section>
-  );
-}
 
 function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (tab: Tab) => void }) {
   const theme = THEMES[tab];
@@ -63,11 +34,9 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
   const pending = useRef<Promise<Catalog> | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const india = tab === "in";
-  const french = tab !== "in" && langOf(tab) === "fr";
+  const french = langOf(tab) === "fr";
 
   useEffect(() => {
-    if (tab === "in") return;
     const controller = new AbortController();
     const { signal } = controller;
     async function load() {
@@ -90,14 +59,14 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
       <div className="hero" style={{
         background: `linear-gradient(180deg, ${theme.sky[0]}, ${theme.sky[1]} 55%, ${theme.sky[2]})`,
       }}>
-        <Sky india={india} />
+        <Sky />
         <div className="heroInner">
           <header>
             <a className="brand" href="#" aria-label="ilovelegal home: the globe">
               <Logo /><span>ilovelegal<span>.dev</span></span>
             </a>
             <nav id="countries" aria-label="Countries">
-              {TABS.map(key => (
+              {COUNTRIES.map(key => (
                 <button key={key} type="button" aria-pressed={tab === key}
                   onClick={() => select(key)}>
                   {THEMES[key].countryName}
@@ -114,13 +83,12 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
               </div>
               <h1>{theme.city}</h1>
               <div className="law">
-                {india ? "Income-tax Act" : catalog?.law}
-                {(india || catalog) && <span style={{ background: theme.badgeBg, color: theme.badgeFg }}>{theme.badge}</span>}
+                {catalog?.law}
+                {catalog && <span style={{ background: theme.badgeBg, color: theme.badgeFg }}>{theme.badge}</span>}
               </div>
             </div>
             <div className="corpus" role="status">
-              {india ? "India Code · Dated past versions still to be rebuilt" :
-                catalog ? <>
+              {catalog ? <>
                   <strong>{catalog.articles.length} {tab === "us" ? "sections" : tab === "au" ? "provisions" : "articles"} · {catalog.versions.toLocaleString("en-US")} dated versions{catalog.from && ` since ${catalog.from.slice(0, 4)}`}</strong>
                   <br /><a href={catalog.source.url} target="_blank" rel="noopener noreferrer">{catalog.source.publisher} ↗</a>
                   <details><summary>Licence</summary>{catalog.source.licence}</details>
@@ -131,14 +99,7 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
         <Skyline tab={tab} />
       </div>
       <main>
-        {india ? <>
-          <IndiaReview />
-          <section className="indiaLive" aria-label="Ask India's law live">
-            <h2>Meanwhile, ask live</h2>
-            <LiveAsk country="India" intro="An agent fetches today's official text (India Code and other government sources) through Monid, and Savant reads all of it. Today's text only, not a dated history."
-              questions={["What is the standard rate of GST?", "What is the income-tax rate for a domestic company?", "What is the basic exemption limit under the new tax regime?"]} />
-          </section>
-        </> : !failed ?
+        {!failed ?
           <>
             <Stage country={tab} catalog={catalog} getCatalog={() => pending.current!}
               link={rest.startsWith("?") ? rest : undefined} fillRef={fill} />
@@ -152,7 +113,7 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
             <button className="back" onClick={() => { setFailed(false); setAttempt(attempt + 1); }}>Try again</button>
           </section>}
         <footer>
-          <span>{india ? "India · In review" : catalog?.law}</span>
+          <span>{catalog?.law}</span>
           <span className="aiFoot" lang={french ? "fr" : "en"}>{french
             ? "Réponses générées par IA (SubQ Savant), contrôlées sur le texte source. Pas un conseil juridique ou fiscal."
             : "AI-generated answers (SubQ Savant), checked against the source text. Not legal or tax advice."}</span>
@@ -165,7 +126,7 @@ function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (t
 
 // The page follows the URL hash: none is the globe, #fr, #us, #nl… a country (links can point straight at one),
 // #us/audit the US page at its audit, #us?q=…&d=… (or #fr?…) a question link.
-const HASH = /^#(fr|us|nl|ch|au|in)(\/audit|\?.*)?$/;
+const HASH = /^#(fr|us|nl|ch|au)(\/audit|\?.*)?$/;
 const subscribe = (onChange: () => void) => {
   window.addEventListener("hashchange", onChange);
   return () => window.removeEventListener("hashchange", onChange);
@@ -174,6 +135,7 @@ const tabOfHash = (): Tab | null => (window.location.hash.match(HASH)?.[1] as Ta
 const restOfHash = (): string => window.location.hash.match(HASH)?.[2] ?? "";
 /** #live/<Country>: a live agent answer for a country without a dated corpus. */
 const liveOfHash = (): string | null => {
+  if (window.location.hash === "#in") return "India"; // its old page
   const m = window.location.hash.match(/^#live\/(.+)$/);
   try { return m ? decodeURIComponent(m[1]) : null; } catch { return null; }
 };
