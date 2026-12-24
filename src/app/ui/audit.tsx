@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AuditResult, Finding } from "@/lib/asof/audit";
 
 type Audit = Omit<AuditResult, "raw">;
@@ -28,12 +28,19 @@ function Item({ f }: { f: Finding }) {
 }
 
 /** US page: the saved whole-code audit, every rule written to apply only for a limited period. */
-export function AuditSection() {
+export function AuditSection({ open = false }: { open?: boolean }) {
   const [a, setA] = useState<Audit | null>(null);
   const [failed, setFailed] = useState(false);
+  const self = useRef<HTMLElement>(null);
   useEffect(() => {
     fetch("/api/audit").then((r) => (r.ok ? r.json() : Promise.reject())).then(setA, () => setFailed(true));
   }, []);
+  // #us/audit: once it has loaded, bring the audit into view and move focus to its heading.
+  useEffect(() => {
+    if (!open || !a || !self.current) return;
+    self.current.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    self.current.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+  }, [open, a]);
   if (failed) return null;
   if (!a) return <section className="audit"><h2>Whole-code audit</h2><p>Loading…</p></section>;
   const ok = a.findings.filter((f) => f.status === "verified");
@@ -44,9 +51,9 @@ export function AuditSection() {
   for (const f of ok) groups.set(group(f), [...(groups.get(group(f)) ?? []), f]);
   const order = [...groups.keys()].sort((x, y) => (x.startsWith("Written") ? 0 : 1) - (y.startsWith("Written") ? 0 : 1) || x.localeCompare(y));
   return (
-    <section className="audit" aria-labelledby="auditTitle">
+    <section className="audit" id="audit" ref={self} aria-labelledby="auditTitle">
       <p className="auditKicker">Whole-code audit · one read of {a.versions} versions</p>
-      <h2 id="auditTitle">What was scheduled to run out, as of the 2024 edition?</h2>
+      <h2 id="auditTitle" tabIndex={-1}>What was scheduled to run out, as of the 2024 edition?</h2>
       <p>
         Savant read every version of all {a.sections} sections, as printed in the 1994–2024 editions
         ({(a.usage.promptTokens / 1e6).toFixed(2)}M tokens, {a.usage.cachedTokens ? `${(a.usage.cachedTokens / 1e6).toFixed(2)}M from cache` : "one request"}),

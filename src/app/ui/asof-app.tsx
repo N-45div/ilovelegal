@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import type { CatalogArticle } from "@/lib/present/facts";
 import type { Country } from "./answer-parts.types";
 import { Logo, Sky, Skyline, THEMES, type Tab } from "./cities";
-import { Stage } from "./stage";
-import { Globe } from "./globe";
+import { Stage, type Fill } from "./stage";
+import { Globe, type Finding } from "./globe";
+import { CreditTimeline } from "./credit";
 import { LiveAsk, LivePage } from "./live";
 import { Proof } from "./proof";
 import { AuditSection } from "./audit";
@@ -17,6 +18,8 @@ export type Catalog = {
   source: { publisher: string; url: string; licence: string };
   articles: CatalogArticle[];
   versions: number;
+  /** US: the annual editions held (no 2004) */
+  editions?: number[];
 };
 
 function IndiaReview() {
@@ -46,8 +49,9 @@ function IndiaReview() {
   );
 }
 
-function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) {
+function CountryPage({ tab, rest, select }: { tab: Tab; rest: string; select: (tab: Tab) => void }) {
   const theme = THEMES[tab];
+  const fill = useRef<Fill | null>(null);
   const [catalog, setCatalog] = useState<Catalog>();
   const pending = useRef<Promise<Catalog> | null>(null);
   const [failed, setFailed] = useState(false);
@@ -128,8 +132,12 @@ function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) 
           </section>
         </> : !failed ?
           <>
-            <Stage country={tab} catalog={catalog} getCatalog={() => pending.current!} />
-            {tab === "us" && <AuditSection />}
+            <Stage country={tab} catalog={catalog} getCatalog={() => pending.current!}
+              link={rest.startsWith("?") ? rest : undefined} fillRef={fill} />
+            {tab === "us" && <>
+              <CreditTimeline catalog={catalog} onAsk={(question, date) => fill.current?.(question, date)} />
+              <AuditSection open={rest === "/audit"} />
+            </>}
           </> :
           <section className="flow loading">
             <h2>We couldn’t load the law for {theme.countryName}.</h2>
@@ -147,21 +155,24 @@ function CountryPage({ tab, select }: { tab: Tab; select: (tab: Tab) => void }) 
   );
 }
 
-// The page follows the URL hash: none is the globe, #fr / #us / #in a country (links can point straight at one).
-const TABS: readonly Tab[] = ["fr", "us", "in"];
+// The page follows the URL hash: none is the globe, #fr / #us / #in a country (links can point straight at one),
+// #us/audit the US page at its audit, #us?q=…&d=… (or #fr?…) a question link.
+const HASH = /^#(fr|us|in)(\/audit|\?.*)?$/;
 const subscribe = (onChange: () => void) => {
   window.addEventListener("hashchange", onChange);
   return () => window.removeEventListener("hashchange", onChange);
 };
-const tabOfHash = (): Tab | null => TABS.find((t) => window.location.hash === `#${t}`) ?? null;
+const tabOfHash = (): Tab | null => (window.location.hash.match(HASH)?.[1] as Tab | undefined) ?? null;
+const restOfHash = (): string => window.location.hash.match(HASH)?.[2] ?? "";
 /** #live/<Country>: a live agent answer for a country without a dated corpus. */
 const liveOfHash = (): string | null => {
   const m = window.location.hash.match(/^#live\/(.+)$/);
   try { return m ? decodeURIComponent(m[1]) : null; } catch { return null; }
 };
 
-export default function AsOfApp() {
+export default function AsOfApp({ finding }: { finding?: Finding }) {
   const tab = useSyncExternalStore(subscribe, tabOfHash, () => null);
+  const rest = useSyncExternalStore(subscribe, restOfHash, () => "");
   const live = useSyncExternalStore(subscribe, liveOfHash, () => null);
   const restoreFocus = useRef(false);
   const last = useRef<string | undefined>(undefined);
@@ -174,8 +185,8 @@ export default function AsOfApp() {
   }, [tab, live]);
   if (live) return <LivePage key={live} country={live} />;
   // eslint-disable-next-line react-hooks/refs -- read once, for where the globe starts
-  if (!tab) return <Globe from={last.current} onEnter={(next) => { window.location.hash = next; }} />;
-  return <CountryPage key={tab} tab={tab} select={next => {
+  if (!tab) return <Globe from={last.current} finding={finding} onEnter={(next) => { window.location.hash = next; }} />;
+  return <CountryPage key={tab} tab={tab} rest={rest} select={next => {
     restoreFocus.current = next !== tab;
     window.location.hash = next;
   }} />;

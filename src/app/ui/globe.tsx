@@ -52,8 +52,11 @@ const NARROW = "(max-width: 760px)";
 const onResize = (cb: () => void) => { const m = matchMedia(NARROW); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
 const pt = (q: [number, number, boolean]) => q[0].toFixed(1) + "," + q[1].toFixed(1);
 
+/** The audit's headline counts, from data/demo/audit-us.json (see page.tsx). */
+export type Finding = { rules: number; sections: number; missed: number };
+
 /** `from`: the country page (tab, or a live country's name) the visitor came back from; the globe starts over it. */
-export function Globe({ from, onEnter }: { from?: string; onEnter: (tab: Tab) => void }) {
+export function Globe({ from, finding, onEnter }: { from?: string; finding?: Finding; onEnter: (tab: Tab) => void }) {
   const start = Object.keys(COUNTRIES).find((name) => COUNTRIES[name].tab === from) ?? (from && CAPITALS[from] ? from : "France");
   const narrow = useSyncExternalStore(onResize, () => matchMedia(NARROW).matches, () => false);
   const [outlines, setOutlines] = useState<Outline[] | null>(null);
@@ -236,6 +239,14 @@ export function Globe({ from, onEnter }: { from?: string; onEnter: (tab: Tab) =>
       <section className="globeIntro">
         <h1>The law as it stood, on any date.</h1>
         <p>Click a country. Fly there. Ask its law about any date.</p>
+        {finding && (
+          <a className="globeFinding" href="#us/audit">
+            {narrow ? <><strong>{finding.rules} expiring US tax rules found.</strong> <b>See them →</b></> : <>
+              <strong>We read the 1994–2024 editions of {finding.sections} US tax sections in one go and found {finding.rules} expiring rules.</strong>
+              {" "}<span>Text search misses {finding.missed} of the sections. <b>See the audit →</b></span>
+            </>}
+          </a>
+        )}
       </section>
 
       <div className="globeLegend">

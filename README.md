@@ -2,6 +2,10 @@
 
 > *"What was the farm-loss threshold in article 156 of the French tax code on 3 August 2005?"*
 
+**We read the 1994–2024 editions of 29 US tax sections in one go and found 28 expiring rules. A text search for
+the date misses 7 of the sections.** One Savant read of all 444 versions, with every quote checked word for word
+by code: see the [whole-code audit](#whole-code-audit-what-was-written-to-run-out) (and `/#us/audit` on the site).
+
 Tax law is rewritten constantly. Article 156 of the French Code général des impôts has **75 versions**, and
 most of them change at least one number. To get the right answer you need the **one version in force on that date**,
 not today's, and not the one from the year before.
@@ -20,6 +24,25 @@ from 1994 to 2024 (GovInfo has no 2004 edition; 444 versions, about **2.8M token
 
 The site opens on a globe: drag it, click a country, and a plane flies there. France and the United States are
 live; India's corpus is in review. Each country page (`/#fr`, `/#us`, `/#in`) is where you ask.
+
+## Updates after the contest entry (from 24 December 2026)
+
+1. **Same figures before and after.** US law is held as yearly editions, so a date inside a year in which a
+   section's text changed cannot be confirmed. When the edition of the year before and the edition of that year
+   both exist and state exactly the same money amounts and rates, the answer now shows its figure and quote with a
+   middle verdict, "Same figures in the 2010 and 2011 editions", and says the exact date is not confirmed. It stays
+   "flagged", never "verified" ([`bracketOn`](src/lib/asof/corpus.ts); `npx tsx scripts/check-bracket.ts` counts it
+   over the corpus).
+2. **The law's text at once.** While Savant reads, the page shows the section the question names (or whose heading
+   it spells out, such as "child tax credit" for § 24) as printed in the edition for that date, from
+   `GET /api/text`, with no model. It is the source text, not the answer.
+3. **The finding first.** The homepage and this README lead with the audit's result, counted from
+   `data/demo/audit-us.json`; `/#us/audit` opens the US page at the audit.
+4. **The child tax credit by tax year.** The US page charts § 24 per child for tax years 1998–2024, each step
+   quoted word for word from the corpus ([`data/demo/credit-us.json`](data/demo/credit-us.json), checked by
+   `npx tsx scripts/check-credit.ts`). "Ask Savant about this year" fills in the question; it does not send it.
+5. **Links to a question.** "Copy link" gives `/#us?q=…&d=…`. A recorded answer opens at once; any other question
+   only fills in the form (`POST /api/ask` with `peek: true` never starts a live read).
 
 ## Why this needs Savant's 4M-token window
 
